@@ -7,6 +7,11 @@ description: Definitions-only reference for Markdown issue files in the reposito
 
 ## Reference contract
 
+1. This file and the `templates/` folder are the single source of truth for every definition about issue files. Consumer skills - skills that create or edit issue files, such as create-issue - must apply all definitions in this file as written, without filtering.
+2. A consumer skill must load this file before acting, resolving `issue-rules/` as a sibling of its own skill directory; if it is missing, **stop** and report the missing dependency. Never act on remembered or invented rules.
+3. Consumer skills carry procedures only. A definition restated inside a consumer skill is a maintenance defect: on conflict this file wins, and the conflicting text must be reported to the user.
+4. New definitions belong in this file, never in consumer skills. This skill performs no actions itself; editing these definitions is the user's task.
+
 ## Issue folder location
 
 1. The issues folder is `issues/` at the project root: use only this exact folder name; `issue/`, `todos/` or other variants do not count.
