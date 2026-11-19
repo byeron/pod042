@@ -29,6 +29,18 @@ Templates live in this skill's own `templates/` folder (resolve the path against
 
 ## frontmatter values
 
+1. The template's frontmatter literal is the default value and the key list. Consumers fill only `{{ }}` placeholders; every other key keeps its literal default.
+2. Keys and semantics:
+
+| key | allowed values | meaning |
+|---|---|---|
+| title | one line stating the expected end state | short form of the Goal section |
+| status | `open` | more values are introduced only by updating this file |
+| created / updated | `YYYY-MM-DD` | creation date / date of the last edit |
+| commit | full git SHA or `""` | the commit that resolves the issue; always `""` at creation |
+
+3. At creation, the computed keys are title, created and updated, plus the number in the file name.
+
 ## Fixed wording
 
 Never omit a template section - where one does not apply, write in it the fixed wording the template specifies for that case instead of removing it; if the template specifies no such wording, write *Not applicable*.
