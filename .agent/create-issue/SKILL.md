@@ -1,25 +1,27 @@
 ---
 name: create-issue
-description: Use when the project manages issues as Markdown files in a repository folder (issues/) and a new issue should be opened: the user or agent asks to "issue を作成して", "issue を起票して" or "バグを登録して", requests "機能追加したい", or a defect found during work needs recording ("この件をメモして") . Open only: locate the issues folder, check duplicates, and create the new file from a template in this skill's templates/ folder. Not for editing, closing, or triaging existing issues, or Github/external trackers. 
+description: Use when the project manages issues as Markdown files in a repository folder (issues/) and a new issue should be opened: the user or agent asks to "issue を作成して", "issue を起票して" or "バグを登録して", requests "機能追加したい", or a defect found during work needs recording ("この件をメモして") . Open only: locate the issues folder, check duplicates, and create the new file from the project's issue template. Not for editing, closing, or triaging existing issues, or Github/external trackers. 
 ---
 
 # create-issue
 
-**Create issues only from templates in this skill's `templates/` folder. If that folder holds no applicable template, stop: report which template is missing and create nothing.**
+**Create issues only from the templates of the required skill. If none of them applies, stop: report which template is missing and create nothing.**
 
 ## Load the required skill (issue-rules)
 
 1. Read `issue-rules/SKILL.md`, resolving `issue-rules/` as a sibling of the skill directory this file was loaded from; apply all definitions in that file before doing anything in the steps below.
-2. if it is missing, **stop**: report that the required skill is not installed and create nothing. Never invent rules or substitute rules remembered from other projects.
+2. If it is missing, **stop**: report that the required skill is not installed and create nothing. Never invent rules or substitute rules remembered from other projects.
 3. Where the text of this skill conflicts with the definitions loaded in step 1, those definitions win; report the conflicting text to the user as a maintenance defect.
 
 ## Choose the template
 
-2. if it is missing, **stop**: report the missing template and ask the user to add it under `create-issue/templates/`. Never invent a structure, never create a file and never substitute an old issue file as a template.
+1. Select the template designated by the required skill's template definitions.
+2. If it is missing, **stop**: report the missing template and ask the user to add it to the required skill's `templates/` folder. Never invent a structure, never create a file and never substitute an old issue file as a template.
 
 ## Locate the issue folder
 
-2. if none exists, **stop**: report that no issues folder was found. Do not create one; deciding where issues should live is the user's call.
+1. Resolve the issues folder per the required skill's folder-location definition.
+2. If none exists, **stop**: report that no issues folder was found. Do not create one; deciding where issues should live is the user's call.
 
 ## Create the issue
 
