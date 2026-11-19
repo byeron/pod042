@@ -9,6 +9,10 @@ description: Use when the project manages issues as Markdown files in a reposito
 
 ## Load the issue-rules
 
+1. Read `issue-rules/SKILL.md`, resolving `issue-rules/` as a sibling of the skill directory this file was loaded from; apply all definitions in that file before doing anything in the steps below.
+2. if it is missing, **stop**: report that the issue-rules skill is not installed and create nothing. Never invent rules or substitute rules remembered from other projects.
+3. Where the text of this skill conflicts with the definitions in issue-rules, issue-rules wins.
+
 ## Choose the template
 
 2. if it is missing, **stop**: report the missing template and ask the user to add it under `create-issue/templates/`. Never invent a structure, never create a file and never substitute an old issue file as a template.
