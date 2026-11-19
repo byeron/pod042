@@ -25,7 +25,7 @@ description: Use when the project manages issues as Markdown files in a reposito
 
 1. Check duplicates first: grep the issues folder for key terms from the report and for similar titles. If an existing issue covers it, report that file instead of creating a second one.
 2. Create the new file by filling the selected template: keep its frontmatter keys and **every** section heading, and replace placeholders. Replace each `{{ ... }}` expression — **including its curly braces** — with the actual value; no `{{` or `}}` marker may survive anywhere in the created file.
-3. Assign the number: list the existing issue files, take the highest numeric prefix, and use the next one. Name the file `<NNNN>-<kebab-slug>.md` with the number zero-padded to 4 digits (e.g. `0012-login-timeout.md`); the slug is a short ASCII kebab-case summary. If the chosen number is already taken, use the next free one.
+3. Assign the number: list the existing issue files, take the highest numeric prefix, and use the next one. Name the file per the File naming definitions in issue-rules. If the chosen number is already taken, use the next free one.
 
 ## Check and deliver
 
