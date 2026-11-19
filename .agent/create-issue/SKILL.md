@@ -10,8 +10,8 @@ description: Use when the project manages issues as Markdown files in a reposito
 ## Load the required skill (issue-rules)
 
 1. Read `issue-rules/SKILL.md`, resolving `issue-rules/` as a sibling of the skill directory this file was loaded from; apply all definitions in that file before doing anything in the steps below.
-2. if it is missing, **stop**: report that the issue-rules skill is not installed and create nothing. Never invent rules or substitute rules remembered from other projects.
-3. Where the text of this skill conflicts with the definitions in issue-rules, issue-rules wins; report the conflicting text to the user as a maintenance defect.
+2. if it is missing, **stop**: report that the required skill is not installed and create nothing. Never invent rules or substitute rules remembered from other projects.
+3. Where the text of this skill conflicts with the definitions loaded in step 1, those definitions win; report the conflicting text to the user as a maintenance defect.
 
 ## Choose the template
 
@@ -25,7 +25,7 @@ description: Use when the project manages issues as Markdown files in a reposito
 
 1. Check duplicates first: grep the issues folder for key terms from the report and for similar titles. If an existing issue covers it, report that file instead of creating a second one.
 2. Create the new file by filling the selected template: keep its frontmatter keys and **every** section heading, and replace placeholders. Replace each `{{ ... }}` expression — **including its curly braces** — with the actual value; no `{{` or `}}` marker may survive anywhere in the created file.
-3. Assign the number: list the existing issue files, take the highest numeric prefix, and use the next one. Name the file per the File naming definitions in issue-rules. If the chosen number is already taken, use the next free one.
+3. Assign the number: list the existing issue files, take the highest numeric prefix, and use the next one. Name the file per the File naming definitions of the required skill. If the chosen number is already taken, use the next free one.
 
 ## Check and deliver
 
