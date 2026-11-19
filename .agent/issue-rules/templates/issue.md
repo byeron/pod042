@@ -1,6 +1,6 @@
 ---
 title: {{ 期待される状態を記載する。(例) A が解決されている/ B の問題が明らかになっている / C が実装されている }}
-status: {{ open }}
+status: {{ open / done / close }}
 created: {{YYYY-MM-DD}}
 updated: {{YYYY-MM-DD}}
 commit: {{ コミットのhash / 空 }}
