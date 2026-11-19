@@ -25,6 +25,7 @@ Templates live in this skill's own `templates/` folder (resolve the path against
 ## File naming
 
 1. Name the file `<NNNN>-<kebab-slug>.md` with the number zero-padded to 4 digits (e.g. `0012-login-timeout.md`); the slug is a short ASCII kebab-case summary.
+2. The number once assigned to a file never changes; renumbering is a user decision.
 
 ## frontmatter values
 
