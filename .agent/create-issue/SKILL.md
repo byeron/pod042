@@ -7,22 +7,20 @@ description: Use when the project manages issues as Markdown files in a reposito
 
 **Create issues only from templates in this skill's `templates/` folder. If that folder holds no applicable template, stop: report which template is missing and create nothing.**
 
+## Load the issue-rules
+
 ## Choose the template
 
-Templates live in this skill's own `templates/` folder (resolve the path against the skill directory this file was loaded from)
-
-1. `templates/issue.md` is the template to fill
 2. if it is missing, **stop**: report the missing template and ask the user to add it under `create-issue/templates/`. Never invent a structure, never create a file and never substitute an old issue file as a template.
 
 ## Locate the issue folder
 
-1. The issues folder is `issues/` at the project root: use only this exact folder name; `issue/`, `todos/` or other variants do not count.
 2. if none exists, **stop**: report that no issues folder was found. Do not create one; deciding where issues should live is the user's call.
- 
+
 ## Create the issue
 
 1. Check duplicates first: grep the issues folder for key terms from the report and for similar titles. If an existing issue covers it, report that file instead of creating a second one.
-2. Create the new file by filling the selected template: keep its frontmatter keys and **every** section heading, and replace placeholders. Replace each `{{ ... }}` expression — **including its curly braces** — with the actual value; no `{{` or `}}` marker may survive anywhere in the created file. Never omit a template section - where one does not apply, write in it the fixed wording the template specifies for that case instead of removing it; if the template specifies no such wording, write *Not applicable*. Do not add sections the template lacks; ask the user first and add one only with their approval. Match the body language to the selected template: write the body in the template's language, regardless of the language of the folder's existing files.
+2. Create the new file by filling the selected template: keep its frontmatter keys and **every** section heading, and replace placeholders. Replace each `{{ ... }}` expression — **including its curly braces** — with the actual value; no `{{` or `}}` marker may survive anywhere in the created file.
 3. Assign the number: list the existing issue files, take the highest numeric prefix, and use the next one. Name the file `<NNNN>-<kebab-slug>.md` with the number zero-padded to 4 digits (e.g. `0012-login-timeout.md`); the slug is a short ASCII kebab-case summary. If the chosen number is already taken, use the next free one.
 
 ## Check and deliver
