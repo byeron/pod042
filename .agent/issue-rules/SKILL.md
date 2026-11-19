@@ -27,17 +27,17 @@ Templates live in this skill's own `templates/` folder (resolve the path against
 1. Name the file `<NNNN>-<kebab-slug>.md` with the number zero-padded to 4 digits (e.g. `0012-login-timeout.md`); the slug is a short ASCII kebab-case summary.
 2. The number a file was created with never changes afterwards; renumbering is a user decision.
 
-## frontmatter values
+## frontmatter default values
 
-1. The template's frontmatter literal is the default value and the key list. Consumers fill only `{{ }}` placeholders; every other key keeps its literal default.
-2. Keys and semantics:
+1. The template is the source of the key list and, inside each placeholder, of the allowed choices. This section is the source of default values. Consumers fill placeholders using the default for that key unless told otherwise; literal keys keep their literal.
+2. Keys and defaults:
 
-| key | allowed values | meaning |
+| key | default at creation | meaning |
 |---|---|---|
-| title | one line stating the expected end state | short form of the Goal section |
-| status | `open` | more values are introduced only by updating this file |
-| created / updated | `YYYY-MM-DD` | creation date / date of the last edit |
-| commit | full git SHA or `""` | the commit that resolves the issue; always `""` at creation |
+| title | computed | one line stating the expected end state; short form of the Goal section |
+| status | `open` | allowed choices live in the template placeholder; new choices are added only by editing the template |
+| created / updated | computed `YYYY-MM-DD` | creation date / date of the last edit |
+| commit | `""` | the commit that carries this issue's changes; choices live in the template placeholder |
 
 3. At creation, the computed keys are title, created and updated, plus the number in the file name.
 

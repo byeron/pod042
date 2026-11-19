@@ -1,9 +1,9 @@
 ---
 title: {{ 期待される状態を記載する。(例) A が解決されている/ B の問題が明らかになっている / C が実装されている }}
-status: open
+status: {{ open }}
 created: {{YYYY-MM-DD}}
 updated: {{YYYY-MM-DD}}
-commit: ""
+commit: {{ コミットのhash / 空 }}
 ---
 ## Background
 {{ なぜ issue を解決したいか。達成すると何が改善されるか。1-3 文 }}
