@@ -1,6 +1,6 @@
 ---
 name: issue-rules
-description:
+description: Definitions-only reference for Markdown issue files in the repository; consult it when creating or editing issues.
 ---
 
 # issue-rules
