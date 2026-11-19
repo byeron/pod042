@@ -11,7 +11,7 @@ description: Use when the project manages issues as Markdown files in a reposito
 
 1. Read `issue-rules/SKILL.md`, resolving `issue-rules/` as a sibling of the skill directory this file was loaded from; apply all definitions in that file before doing anything in the steps below.
 2. if it is missing, **stop**: report that the issue-rules skill is not installed and create nothing. Never invent rules or substitute rules remembered from other projects.
-3. Where the text of this skill conflicts with the definitions in issue-rules, issue-rules wins.
+3. Where the text of this skill conflicts with the definitions in issue-rules, issue-rules wins; report the conflicting text to the user as a maintenance defect.
 
 ## Choose the template
 
