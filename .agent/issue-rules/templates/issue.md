@@ -4,7 +4,6 @@ status: open
 created: {{YYYY-MM-DD}}
 updated: {{YYYY-MM-DD}}
 commit: ""
-weight: ""
 ---
 ## Background
 {{ なぜ issue を解決したいか。達成すると何が改善されるか。1-3 文 }}
