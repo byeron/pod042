@@ -7,7 +7,7 @@ description: Use when the project manages issues as Markdown files in a reposito
 
 **Create issues only from templates in this skill's `templates/` folder. If that folder holds no applicable template, stop: report which template is missing and create nothing.**
 
-## Load the issue-rules
+## Load the required skill (issue-rules)
 
 1. Read `issue-rules/SKILL.md`, resolving `issue-rules/` as a sibling of the skill directory this file was loaded from; apply all definitions in that file before doing anything in the steps below.
 2. if it is missing, **stop**: report that the issue-rules skill is not installed and create nothing. Never invent rules or substitute rules remembered from other projects.
