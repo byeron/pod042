@@ -34,7 +34,7 @@ The table declares what each kind covers; deciding which kind an entry gets is t
 
 4. When the kind of a base entry becomes settled later, settling it is a user decision; the kind skill then updates the entry's `template-type` key and inserts that kind's specific sections.
 5. A new entry kind is added by adding a template with its own `template-type` value and a row in this table; consumer skills need no edit beyond the entry router picking the new row up.
-6. The intentional base duplication is maintained under the maintenance skill `diff-issue-tmpl`, which reports only and edits nothing.
+6. The intentional base duplication must be kept in sync: whenever the base or a derived template changes, compare their `## ` section headings and report the differences in both directions.
 
 ## File naming
 
