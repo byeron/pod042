@@ -67,3 +67,29 @@ grep -n '<kind>' SKILL.md ../create-issue/SKILL.md
 ```
 
 SKILL.md への編集自体はコマンド化しない。
+
+## チェック用プロンプト
+
+変更後にエージェントへ検査させるための指示プロンプト。そのまま貼り付けて使用する。
+
+```text
+issue-rules/doc/add_new_template.md を読み、その検査コマンドのみを実施せよ。
+ファイルの作成・編集は一切行ってはならない。
+
+対象: templates/ のうち issue.md を除く全ファイル（各派生テンプレ）。
+
+各派生テンプレについて実施:
+1. 見出し同期検査:
+   diff <(grep '^## ' templates/issue.md) <(grep '^## ' templates/<file>)
+   脱落（< 行）は即 defect。追加（> 行）は SKILL.md の kind 表の covers 文言に
+   照らして意図の裏付けがあれば pass、なければ「判断要」として報告。
+2. frontmatter キー統一検査（doc の該当コマンド）: 差分 0 行で pass。
+3. プレースホルダ形状確認: grep -c '{{' の数を報告のみ（判定しない）。
+4. 反映検査: 各 kind について
+   grep -n '<kind>' SKILL.md ../create-issue/SKILL.md
+   で kind 表と dispatch の双方に行が立っていることを確認。
+
+報告形式: 1 テンプレ 1 検査で 1 行（pass / fail / 判断要 + 差分の要約）。
+fail と判断要にはファイル名と該当行を添える。停止条件: templates/ か
+SKILL.md が読めない場合はそこで停止し、欠落を報告する。
+```
