@@ -36,6 +36,8 @@
 │   └── SKILL.md          (スケルトン: セクション骨格のみ)
 └── issue-rules/
     ├── SKILL.md
+    ├── doc/
+    │   └── add_new_template.md
     └── templates/
         ├── issue.md      (base)
         ├── dev.md        (base + 検証系4セクション)
