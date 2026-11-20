@@ -22,14 +22,15 @@ Templates live in this skill's own `templates/` folder (resolve the path against
 
 1. The `templates/` folder contains self-contained issue templates; each lists its own frontmatter keys and sections, and its `template-type` key names its kind.
 2. `templates/issue.md` is the base: it holds the sections common to every kind, and it also serves entries that fit neither other kind. The other templates repeat the base's common content on purpose; the sections each adds over the base are that kind's specific interface.
-3. Entry kind assignment is this table:
+3. The defined kinds, their templates and what each covers:
 
-| nature of the entry | template |
-|---|---|
-| work that changes state (fixing a defect, implementing a request) | dev |
-| knowledge acquisition as the goal | research |
-| fits neither kind | base |
-| nature unclear | base |
+| kind | template | covers |
+|---|---|---|
+| dev | `dev.md` | work that changes state (fixing a defect, implementing a request) |
+| research | `research.md` | knowledge acquisition as the goal |
+| base | `issue.md` | entries that fit neither other kind, and entries of unclear nature |
+
+The table declares what each kind covers; deciding which kind an entry gets is the assigning skill's procedure.
 
 4. When the kind of a base entry becomes settled later, settling it is a user decision; the kind skill then updates the entry's `template-type` key and inserts that kind's specific sections.
 5. A new entry kind is added by adding a template with its own `template-type` value and a row in this table; consumer skills need no edit.
