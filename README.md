@@ -25,6 +25,8 @@
 ## 現在のフォルダ構成
 
 ```text
+doc/
+└── test_issue_creation.md   (作成連鎖の検証手順とテスト課題・プロンプト)
 skills/
 ├── create-issue/
 │   └── SKILL.md

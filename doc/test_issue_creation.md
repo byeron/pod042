@@ -1,0 +1,60 @@
+# issue 作成が使えるかの検証手順
+
+このリポジトリのスキル一式を、クリーンな環境に導入して create-issue 連鎖（router → kind skill → 記入 → check）が通るかを確認する手順。テスト用の課題文と、そのまま貼れる作成プロンプトを含む。
+
+## 前提: テスト用サンドボックスの準備
+
+1. 新しい空のプロジェクトフォルダを作る（git 管理は任意）
+2. その中に空の `issues/` を作る
+3. このリポジトリのスキルをサンドボックスへ導入する:
+
+   ```bash
+   npx skills add <このリポジトリのパスまたは owner/repo> --skill '*' -y
+   ```
+
+   （CLI を使わない環境では、`skills/` 配下の5フォルダをエージェントのスキルフォルダへコピーする。sibling 解決のため5つは同じ階層に並列で置くこと）
+
+導入後、サンドボックスでエージェントに以下のプロンプトを**この順に**実行させる。順守で採番（001→002→003）と重複検出も一緒に検証できる。
+
+## テスト課題1: base（どちらにも当たらない entry）
+
+```text
+決裁の記録として issue を作成してください: 「このワークスペースのドキュメント類のライセンスは CC-BY を採用する。作業でも知識収集でもなく、決定の記録を残すための entry です。」
+```
+
+期待: kind = `base` で `issue.md` テンプレから作成される。frontmatter の `template-type` は `base`。検証系セクションも Conclusion も存在しない。
+
+## テスト課題2: dev（状態を変える作業・再現手順あり）
+
+```text
+バグとして issue を作成してください: 「issues/ フォルダに数値プレースホルダのないファイル（例: notes.md）があると、create-issue の採番工程が最高番号の特定に失敗する。」再現手順: issues/ に notes.md を置き、任意の issue 作成を実行する。期待される動作: 数値プレースホルダを持たないファイルは無視され、採番は継続する。検証コマンドとしては ls と再実行を使う。
+```
+
+期待: kind = `dev` で `dev.md` テンプレから作成される。`template-type` は `dev`。検証スコープ表の全セルが 〇/× に解決済み（× なら該当セルに対応する固定文言）。After Fix は open 時文言「修正待ち」。再現手順・期待が Problem/Goal 系に記入済みで、blocking items の質問が発生していない。
+
+## テスト課題3: research（目的が知識の獲得）
+
+```text
+調査 issue を作成してください: 「npx skills の目次レイアウト探索は skills/ 配下を最大3階層までと聞くが、skills/a/b/<skill>/SKILL.md の4階層目が検出されるのかを確かめたい。目的は答えを得ることで、状態の変更は伴わない。」
+```
+
+期待: kind = `research` で `research.md` テンプレから作成される。`template-type` は `research`。Conclusion は `pending`。Problem と調査アプローチが記入済み。
+
+## 全 kind 共通の検査（各作成後）
+
+```bash
+ls issues/                        # 001_... 002_... 003_... と連番、1ファイル1 kind
+grep -l '{{' issues/*.md          # どのファイルでもヒットなし
+grep -n 'template-type' issues/*.md   # 001: base / 002: dev / 003: research
+grep -n '^status' issues/*.md    # 全て open
+```
+
+## 追加テスト: 重複検出
+
+テスト課題1のプロンプトをそのまま再実行する。期待: 新しいファイルは作られず、001 のファイルが報告される（dup check が先に走る）。
+
+## 失敗時の切り分け
+
+- skill が見つからない/読み込まれない → 導入階層の確認（sibling 配置）
+- kind が期待と違う → router の Choose the kind 手順と kind 表の covers 文言を見る
+- テンプレのセクションが増減している → `doc/add_new_template.md` の同期検査コマンドでテンプレ側を確認（この doc の期待が古い可能性もあるので両方向で見る）
