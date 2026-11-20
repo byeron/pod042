@@ -1,6 +1,6 @@
 ---
 name: create-issue-dev
-description: dev-kind half of issue creation, run by create-issue when the router assigns dev: applies create-issue's common pipeline, then fills and checks the dev template's verification sections. Not the entry point; kind assignment lives in create-issue's Choose the kind procedure.
+description: dev-kind half of issue creation, run by `create-issue` when the router assigns dev: applies `create-issue`'s common pipeline, then fills and checks the dev template's verification sections. Not the entry point; kind assignment lives in `create-issue`'s `Choose the kind` procedure.
 ---
 
 # create-issue-dev
@@ -14,11 +14,11 @@ description: dev-kind half of issue creation, run by create-issue when the route
 
 ## Confirm the kind
 
-1. Assign the entry kind following create-issue's Choose the kind procedure. If the result is not dev, **stop** and hand the entry back to `create-issue`; this skill never acts for another kind.
+1. Assign the entry kind following `create-issue`'s `Choose the kind` procedure. If the result is not dev, **stop** and hand the entry back to `create-issue`; this skill never acts for another kind.
 
 ## Run the common pipeline
 
-1. Apply create-issue's Locate, Common pipeline and numbering steps with the dev template, filling only the sections the base template defines; leave the dev-specific placeholders untouched.
+1. Apply `create-issue`'s `Locate the issue folder` and `Common pipeline` steps with the dev template, filling only the sections the base template defines; leave the dev-specific placeholders untouched.
 
 ## Fill the dev sections
 
@@ -28,4 +28,4 @@ description: dev-kind half of issue creation, run by create-issue when the route
 ## Check and deliver
 
 1. Verify the entry is actionable: a defect has repro steps and an expectation, and the verification-scope table is resolved. If the defect's repro steps are missing, mark the reproduction cell with the template's negative choice for that cell, fill in the fallback fixed wording of the template's before-fix section as the template defines it, and record the reproduction question in the template's blocking-items placeholder; approve the created file only when that blocking item is present. A request states the desired outcome.
-2. Then apply create-issue's Common check and deliver steps to the completed file.
+2. Then apply `create-issue`'s `Common check and deliver` steps to the completed file.
