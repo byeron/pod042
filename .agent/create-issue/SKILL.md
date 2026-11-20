@@ -15,7 +15,7 @@ description: Use when the project manages issues as Markdown files in a reposito
 
 ## Choose the kind
 
-1. Assign the entry kind with the required skill's kind-assignment table; the kind selects the template.
+1. Read the required skill's kind table and assign the kind that covers the entry's nature; when neither of the other kinds covers it, or the nature is unclear, assign base.
 2. Dispatch by kind:
    - `dev` → apply the full procedure of the sibling skill `create-issue-dev`
    - `research` → apply the full procedure of the sibling skill `create-issue-research`
