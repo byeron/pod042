@@ -20,7 +20,18 @@ description: Definitions-only reference for Markdown issue files in the reposito
 
 Templates live in this skill's own `templates/` folder (resolve the path against the skill directory this file was loaded from)
 
-1. `templates/issue.md` is the template to fill
+1. The `templates/` folder contains self-contained issue templates; each lists its own frontmatter keys and sections, and its `template-type` key names its kind.
+2. `templates/issue.md` is the base: it holds the sections common to every kind and is never used directly to create an issue. The other templates repeat the base's common content on purpose; the sections each adds over the base are that kind's specific interface.
+3. Entry kind assignment is this table:
+
+| nature of the entry | template |
+|---|---|
+| work that changes state (fixing a defect, implementing a request) | dev |
+| knowledge acquisition as the goal | research |
+| nature unclear | dev |
+
+4. A new entry kind is added by adding a template with its own `template-type` value and a row in this table; consumer skills need no edit.
+5. The intentional base duplication is maintained under the maintenance skill `diff-issue-tmpl`, which reports only and edits nothing.
 
 ## File naming
 
