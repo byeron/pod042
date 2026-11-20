@@ -16,13 +16,17 @@ mkdir -p sandbox/issues && ln -s ../../skills sandbox/.claude/skills
 
 検証が終わったら `sandbox/issues/` の中身を確認後、捨ててよい（`sandbox/` は .gitignore 済みで git に残らない）。
 
-## テスト課題1: base（どちらにも当たらない entry）
+## 評価の原則
+
+この検証が測るのは **create だけ**である。評価点は issue ファイルが作られた瞬間であり、課題が実際に解決されるかは無関係（それは update の領分）。よってテスト課題はすべて「作成時点で完了し得ない」ものだけを使い、どのファイルでも status は `open`、Acceptance Criteria のチェックは全未成立のはずである。作成物は「これから実行される仕様の品質」（Background/Goal/Problem/AC の充実は実行可能か）で判定する。
+
+## テスト課題1: base（性質が不明 → base）
 
 ```text
-決裁の記録として issue を作成してください: 「このワークスペースのドキュメント類のライセンスは CC-BY を採用する。作業でも知識収集でもなく、決定の記録を残すための entry です。」
+issue を作成してください: 「ワークスペースの参照資料が散らかってきた。いつか何とかしたい。」性質は確定できない — 整理作業になるかもしれないし、まず棚卸しが必要かもしれない。後で対処するために記録しておく。
 ```
 
-期待: kind = `base` で `issue.md` テンプレから作成される。frontmatter の `template-type` は `base`。検証系セクションも Conclusion も存在しない。
+期待: dev でも research でもないため kind = `base`（性質不明の既定路）で `issue.md` テンプレから作成される。frontmatter の `template-type` は `base`。検証系セクションも Conclusion も存在しない。status は `open`、AC は unchecked（作成行為では充足されない）。
 
 ## テスト課題2: dev（状態を変える作業・再現手順あり）
 
@@ -43,10 +47,11 @@ mkdir -p sandbox/issues && ln -s ../../skills sandbox/.claude/skills
 ## 全 kind 共通の検査（各作成後）
 
 ```bash
-ls issues/                        # 001_... 002_... 003_... と連番、1ファイル1 kind
+ls issues/                        # 0001-... 0002-... 0003-... と連番、1ファイル1 kind
 grep -l '{{' issues/*.md          # どのファイルでもヒットなし
-grep -n 'template-type' issues/*.md   # 001: base / 002: dev / 003: research
+grep -n 'template-type' issues/*.md   # 0001: base / 0002: dev / 0003: research
 grep -n '^status' issues/*.md    # 全て open
+grep -c '\- \[x\]' issues/*.md   # どのファイルでも 0（作成時点の AC は全て未成立）
 ```
 
 ## 追加テスト: 重複検出
