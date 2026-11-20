@@ -16,8 +16,12 @@ description: Use when the project manages issues as Markdown files in a reposito
 ## Choose the kind
 
 1. Assign the entry kind with the required skill's kind-assignment table; the kind selects the template.
-2. If the kind is dev or research, apply the full procedure of that kind's skill (`create-issue-dev` or `create-issue-research`, resolved as a sibling of the skill directory this file was loaded from); if the kind skill is missing, **stop**: report the missing skill and create nothing.
-3. For the kind base, run the sections below with the base template.
+2. Dispatch by kind:
+   - `dev` → apply the full procedure of the sibling skill `create-issue-dev`
+   - `research` → apply the full procedure of the sibling skill `create-issue-research`
+   - `base` → run the sections below (Locate the issue folder, Common pipeline, Common check and deliver)
+
+   Kind skills are resolved as siblings of the skill directory this file was loaded from; if the kind skill is missing, **stop**: report the missing skill and create nothing.
 
 ## Locate the issue folder
 
