@@ -47,6 +47,7 @@ Templates live in this skill's own `templates/` folder (resolve the path against
 |---|---|---|
 | title | computed | one line stating the expected end state; short form of the Goal section |
 | status | `open` | allowed choices live in the template placeholder; new choices are added only by editing the template |
+| template-type | each template's own literal | the kind of the entry; set at creation; changing it later is a user decision |
 | created / updated | computed `YYYY-MM-DD` | creation date / date of the last edit |
 | commit | `""` | the commit that carries this issue's changes; choices live in the template placeholder |
 
