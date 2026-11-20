@@ -1,6 +1,10 @@
 ---
 name: create-issue-research
-description: research-kind half of issue creation, run by `create-issue` when the router assigns research: applies `create-issue`'s common pipeline, then fills and checks the research template's conclusion section. Not the entry point; kind assignment lives in `create-issue`'s `Choose the kind` procedure.
+description: >-
+  research-kind half of issue creation, run by `create-issue` when the router assigns research:
+  applies `create-issue`'s common pipeline, then fills and checks the research template's
+  conclusion section. Not the entry point; kind assignment lives in `create-issue`'s
+  `Choose the kind` procedure.
 ---
 
 # create-issue-research

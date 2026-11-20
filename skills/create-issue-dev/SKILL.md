@@ -1,6 +1,10 @@
 ---
 name: create-issue-dev
-description: dev-kind half of issue creation, run by `create-issue` when the router assigns dev: applies `create-issue`'s common pipeline, then fills and checks the dev template's verification sections. Not the entry point; kind assignment lives in `create-issue`'s `Choose the kind` procedure.
+description: >-
+  dev-kind half of issue creation, run by `create-issue` when the router assigns dev: applies
+  `create-issue`'s common pipeline, then fills and checks the dev template's verification
+  sections. Not the entry point; kind assignment lives in `create-issue`'s `Choose the kind`
+  procedure.
 ---
 
 # create-issue-dev

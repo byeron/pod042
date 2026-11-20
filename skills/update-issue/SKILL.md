@@ -1,6 +1,8 @@
 ---
 name: update-issue
-description:
+description: >-
+  Update and maintain existing Markdown issue files: status transitions, verification records,
+  and conclusion updates. Work in progress — the procedure sections are not filled yet.
 ---
 
 # update-issue

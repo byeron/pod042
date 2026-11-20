@@ -1,6 +1,12 @@
 ---
 name: create-issue
-description: Use when the project manages issues as Markdown files in a repository folder (issues/) and a new issue should be opened: the user or agent asks to "issue を作成して", "issue を起票して" or "バグを登録して", requests "機能追加したい", or a defect found during work needs recording ("この件をメモして") . Open only: assign the entry kind, locate the issues folder, check duplicates, and create the new file from the project's issue template. Not for editing, closing, or triaging existing issues, or Github/external trackers. 
+description: >-
+  Use when the project manages issues as Markdown files in a repository folder (issues/) and a
+  new issue should be opened: the user or agent asks to "issue を作成して", "issue を起票して" or
+  "バグを登録して", requests "機能追加したい", or a defect found during work needs recording
+  ("この件をメモして") . Open only: assign the entry kind, locate the issues folder, check duplicates,
+  and create the new file from the project's issue template. Not for editing, closing, or triaging
+  existing issues, or Github/external trackers.
 ---
 
 # create-issue
