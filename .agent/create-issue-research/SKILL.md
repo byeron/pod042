@@ -1,6 +1,6 @@
 ---
 name: create-issue-research
-description: research-kind half of issue creation, run by create-issue when the router assigns research: applies create-issue's common pipeline, then fills and checks the research template's conclusion section. Not the entry point; kind assignment lives in create-issue's Choose the kind procedure.
+description: research-kind half of issue creation, run by `create-issue` when the router assigns research: applies `create-issue`'s common pipeline, then fills and checks the research template's conclusion section. Not the entry point; kind assignment lives in `create-issue`'s `Choose the kind` procedure.
 ---
 
 # create-issue-research
@@ -14,11 +14,11 @@ description: research-kind half of issue creation, run by create-issue when the 
 
 ## Confirm the kind
 
-1. Assign the entry kind following create-issue's Choose the kind procedure. If the result is not research, **stop** and hand the entry back to `create-issue`; this skill never acts for another kind.
+1. Assign the entry kind following `create-issue`'s `Choose the kind` procedure. If the result is not research, **stop** and hand the entry back to `create-issue`; this skill never acts for another kind.
 
 ## Run the common pipeline
 
-1. Apply create-issue's Locate, Common pipeline and numbering steps with the research template, filling only the sections the base template defines; leave the research-specific placeholder untouched.
+1. Apply `create-issue`'s `Locate the issue folder` and `Common pipeline` steps with the research template, filling only the sections the base template defines; leave the research-specific placeholder untouched.
 
 ## Fill the research section
 
@@ -27,4 +27,4 @@ description: research-kind half of issue creation, run by create-issue when the 
 ## Check and deliver
 
 1. Verify the entry is actionable: a knowledge entry has its Problem and its investigation approaches filled in.
-2. Then apply create-issue's Common check and deliver steps to the completed file.
+2. Then apply `create-issue`'s `Common check and deliver` steps to the completed file.
