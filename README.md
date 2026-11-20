@@ -1,21 +1,27 @@
-# issue スキル開発ワークスペース（issue-rules / create-issue / update-issue）
+# issue スキル開発ワークスペース（issue-rules / create-issue / create-issue-dev / create-issue-research / update-issue）
 
-3つのスキルを独立リポジトリへ分割するまでの間、整合性を保ちながら開発するための一時ワークスペース。
+複数のスキルを独立リポジトリへ分割するまでの間、整合性を保ちながら開発するための一時ワークスペース。
 
 ## スキルの状態
 
 | スキル | 状態 | 役割 |
 |---|---|---|
-| issue-rules | 開発中 | issue 運用の定義をすべて持つ（フォルダ位置・テンプレート・命名・frontmatter・固定文言・公式Invariant） |
-| create-issue | 開発中 | issue の新規作成手順のみを持つ |
-| update-issue（仮称） | 計画中 | issue の更新・status 遷移・検証記録の手順を持つ |
+| issue-rules | 開発中 | issue 運用の定義をすべて持つ（フォルダ位置・kind 表・テンプレート3種・命名・frontmatter・固定文言・Invariant） |
+| create-issue | 開発中 | 入口: kind の割当と kind skill への dispatch、共通パイプライン（base kind は自前で作成） |
+| create-issue-dev | 開発中 | dev kind: 検証系セクションの記入と check |
+| create-issue-research | 開発中 | research kind: Conclusion セクションの記入と check |
+| update-issue（仮称） | 計画中（スケルトン） | issue の更新・status 遷移・検証記録・kind promotion の手順を持つ |
+| diff-issue-tmpl（仮称） | 計画中 | テンプレと base の差分を報告する保守用スキル（読み取り専用） |
 
 ## 配置の制約
 
-導入時は create-issue と issue-rules を **同じ skills フォルダに並列**に配置する
-（例: `~/.agent/skills/`）。
-create-issue は sibling として issue-rules を解決して定義を読み込むため、
-issue-rules が無い場合 create-issue は停止し、何も作成しない。
+導入時はすべてのスキルを **同じ skills フォルダに並列**に配置する（例: `~/.agent/skills/`）。
+スキル間は sibling 解決で依存し合う:
+
+- create-issue は issue-rules と kind skills（create-issue-dev / create-issue-research）を解決する
+- create-issue-dev / create-issue-research は issue-rules と create-issue を解決する
+
+依存が欠けている場合、各スキルは停止し、何も作成しない。
 
 ## 現在のフォルダ構成
 
@@ -23,15 +29,23 @@ issue-rules が無い場合 create-issue は停止し、何も作成しない。
 .agent/
 ├── create-issue/
 │   └── SKILL.md
+├── create-issue-dev/
+│   └── SKILL.md
+├── create-issue-research/
+│   └── SKILL.md
+├── update-issue/
+│   └── SKILL.md          (スケルトン: セクション骨格のみ)
 └── issue-rules/
     ├── SKILL.md
     └── templates/
-        └── issue.md
+        ├── issue.md      (base)
+        ├── dev.md        (base + 検証系4セクション)
+        └── research.md   (base + Conclusion)
 ```
 
 ## リポジトリ分割の計画
 
-- 最終的に 3 スキルはそれぞれ独立リポジトリへ分割する
+- 最終的に各スキルは独立リポジトリへ分割する（create 系の分割粒度 — create-issue と kind skills を同一リポジトリにまとめるかは分割時に決定）
 - 各リポジトリに同一 format の README を配置する
   （format: タイトル / 概要 / description と日本語自由訳 / 導入方法 / フォルダ構成 / ファイル構成 / 備考）
 - 導入方法には依存スキルの導入を併記する枠を format 側に定型化する
@@ -39,6 +53,6 @@ issue-rules が無い場合 create-issue は停止し、何も作成しない。
 
 ## description の日本語訳（create-issue・文字数制限なしの自由訳）
 
-> このプロジェクトがリポジトリ内の `issues/` フォルダに Markdown ファイルとして issue を管理しており、かつ新しい issue を開くべき状況のときに使用してください。具体的には、ユーザーが「issue を作成して」「issue を起票して」「バグを登録して」のいずれかを言い、「機能追加したい」と要望し、あるいは作業の途中で見つかった、後で記録しておく価値のある欠陥（バグ）について「この件メモっておいて」のように記録が必要になると判断した場合です。このスキルは issue の「オープン（新規作成）」専用です。手順としては、まず issues フォルダを特定し、既存 issue と重複していないかを確認し、新しいファイルはプロジェクトの issue テンプレートから作成します。既存 issue の編集、クローズ、トリアージ（割り当て・分類）には使用しないでください。また GitHub やそのほかの外部トラッカー（Issue Tracker API など）を対象とする作業にも使用しないでください。
+> このプロジェクトがリポジトリ内の `issues/` フォルダに Markdown ファイルとして issue を管理しており、かつ新しい issue を開くべき状況のときに使用してください。具体的には、ユーザーが「issue を作成して」「issue を起票して」「バグを登録して」のいずれかを言い、「機能追加したい」と要望し、あるいは作業の途中で見つかった、後で記録しておく価値のある欠陥（バグ）について「この件メモっておいて」のように記録が必要になると判断した場合です。このスキルは issue の「オープン（新規作成）」専用です。手順としては、まず entry の kind（dev / research / base）を割り当てて対応する kind skill へ振り向け、issues フォルダを特定し、既存 issue と重複していないかを確認し、新しいファイルはプロジェクトの issue テンプレートから作成します。既存 issue の編集、クローズ、トリアージ（割り当て・分類）には使用しないでください。また GitHub やそのほかの外部トラッカー（Issue Tracker API など）を対象とする作業にも使用しないでください。
 
 （分割時に create-issue の README へ移す）
