@@ -62,3 +62,5 @@ Never omit a template section - where one does not apply, write in it the fixed 
 Match the body language to the selected template: write the body in the template's language, regardless of the language of the folder's existing files.
 
 Do not add sections the template lacks; ask the user first and add one only with their approval.
+
+Frontmatter keys and fixed wordings are the reference interface: consumer procedures may name them directly. Sections are referenced descriptively only, never by exact heading.
