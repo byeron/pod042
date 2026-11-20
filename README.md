@@ -25,7 +25,7 @@
 ## 現在のフォルダ構成
 
 ```text
-.agent/
+skills/
 ├── create-issue/
 │   └── SKILL.md
 ├── create-issue-dev/
@@ -46,6 +46,7 @@
 
 ## リポジトリ分割の計画
 
+- `skills/` というフォルダ名は `npx skills` の標準発見位置に基づく（この中ならどの深さでも発見される）
 - 最終的に各スキルは独立リポジトリへ分割する（create 系の分割粒度 — create-issue と kind skills を同一リポジトリにまとめるかは分割時に決定）
 - 各リポジトリに同一 format の README を配置する
   （format: タイトル / 概要 / description と日本語自由訳 / 導入方法 / フォルダ構成 / ファイル構成 / 備考）
