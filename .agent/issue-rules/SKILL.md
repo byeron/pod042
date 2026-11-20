@@ -21,17 +21,19 @@ description: Definitions-only reference for Markdown issue files in the reposito
 Templates live in this skill's own `templates/` folder (resolve the path against the skill directory this file was loaded from)
 
 1. The `templates/` folder contains self-contained issue templates; each lists its own frontmatter keys and sections, and its `template-type` key names its kind.
-2. `templates/issue.md` is the base: it holds the sections common to every kind and is never used directly to create an issue. The other templates repeat the base's common content on purpose; the sections each adds over the base are that kind's specific interface.
+2. `templates/issue.md` is the base: it holds the sections common to every kind, and it also serves entries that fit neither other kind. The other templates repeat the base's common content on purpose; the sections each adds over the base are that kind's specific interface.
 3. Entry kind assignment is this table:
 
 | nature of the entry | template |
 |---|---|
 | work that changes state (fixing a defect, implementing a request) | dev |
 | knowledge acquisition as the goal | research |
-| nature unclear | dev |
+| fits neither kind | base |
+| nature unclear | base |
 
-4. A new entry kind is added by adding a template with its own `template-type` value and a row in this table; consumer skills need no edit.
-5. The intentional base duplication is maintained under the maintenance skill `diff-issue-tmpl`, which reports only and edits nothing.
+4. When the kind of a base entry becomes settled later, settling it is a user decision; the kind skill then updates the entry's `template-type` key and inserts that kind's specific sections.
+5. A new entry kind is added by adding a template with its own `template-type` value and a row in this table; consumer skills need no edit.
+6. The intentional base duplication is maintained under the maintenance skill `diff-issue-tmpl`, which reports only and edits nothing.
 
 ## File naming
 
