@@ -11,7 +11,6 @@
 | create-issue-dev | 開発中 | dev kind: 検証系セクションの記入と check |
 | create-issue-research | 開発中 | research kind: Conclusion セクションの記入と check |
 | update-issue（仮称） | 計画中（スケルトン） | issue の更新・status 遷移・検証記録・kind promotion の手順を持つ |
-| diff-issue-tmpl（仮称） | 計画中 | テンプレと base の差分を報告する保守用スキル（読み取り専用） |
 
 ## 配置の制約
 
