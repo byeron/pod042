@@ -53,6 +53,7 @@ The table declares what each kind covers; deciding which kind an entry gets is t
 | template-type | each template's own literal | the kind of the entry; set at creation; changing it later is a user decision |
 | created / updated | computed `YYYY-MM-DD` | creation date / date of the last edit |
 | commit | `""` | the commit that carries this issue's changes; choices live in the template placeholder |
+| parent | `""` | path of the parent issue file when this entry is a component of another entry; recorded on the child only, and the set of children is always derived by searching links. `""` means no parent |
 
 3. At creation, the computed keys are title, created and updated, plus the number in the file name.
 

@@ -5,6 +5,7 @@ template-type: research
 created: {{YYYY-MM-DD}}
 updated: {{YYYY-MM-DD}}
 commit: {{ コミットのhash / 空 }}
+parent: {{ 親 issue ファイルのパス / 空 }}
 ---
 ## Background
 {{ なぜ issue を解決したいか。達成すると何が改善されるか。1-3 文 }}
