@@ -11,6 +11,7 @@
 | create-issue-dev | 開発中 | dev kind: 検証系セクションの記入と check |
 | create-issue-research | 開発中 | research kind: Conclusion セクションの記入と check |
 | update-issue | 開発中（手順実装済み・sandbox 検証済み） | issue の更新・status 遷移・reopen・検証記録・blocking item 解決の手順を持つ（kind promotion の担当は未定） |
+| decomp-issue | 開発中（手順実装済み・検証待ち） | open な親 entry を独立した子 entry 群へ分割: mapping 表による 100%担保、create 手順の委譲、`parent` による链接 |
 
 ## 配置の制約
 
