@@ -57,6 +57,18 @@ The table declares what each kind covers; deciding which kind an entry gets is t
 
 3. At creation, the computed keys are title, created and updated, plus the number in the file name.
 
+## Status
+
+| status | meaning |
+|---|---|
+| open | the Goal's end state has not been reached or verified; the entry represents work that can be pursued |
+| done | the Goal's end state has been verified as achieved; the verification lives inside the entry itself |
+| closed | no further work occurs on this entry. It says nothing about whether the Goal was achieved. Reaching it is always a user decision: rejecting an entry, moving its work to child entries, or retiring the record of a done entry |
+
+done is evidence-based; closed is bookkeeping-based. A closed entry that never went through done records a decision not to pursue, not a completion.
+
+done transitions when the entry kind's verification gate is satisfied; the gate is a mechanical check, so an agent may make the transition and must report it. An entry that has child entries is excluded: its done stays a user decision. closed transitions only on explicit user instruction, and the agent may only report the conditions.
+
 ## Fixed wording
 
 Never omit a template section - where one does not apply, write in it the fixed wording the template specifies for that case instead of removing it; if the template specifies no such wording, write *Not applicable*.
