@@ -69,6 +69,14 @@ done is evidence-based; closed is bookkeeping-based. A closed entry that never w
 
 done transitions when the entry kind's verification gate is satisfied; the gate is a mechanical check, so an agent may make the transition and must report it. An entry that has child entries is excluded: its done stays a user decision. closed transitions only on explicit user instruction, and the agent may only report the conditions.
 
+## Parent link
+
+- The link lives on the child side only: a child's `parent` key names the path of the parent file. A parent entry holds no child fields.
+- The set of children of any entry is always derived: search all issue files for `parent` values naming that entry's path. Child lists are never stored.
+- File names carry no hierarchy (`File naming`): parent and child files sit side by side in the same folder; hierarchy exists only inside links.
+- Parent and child are independent entries: their statuses move independently. A closed parent with open children is a legal state that reopen and close procedures must report.
+- A parent link is created only when a child is created, only under a parent that is not done or closed, and an entry must never become its own ancestor through links.
+
 ## Fixed wording
 
 Never omit a template section - where one does not apply, write in it the fixed wording the template specifies for that case instead of removing it; if the template specifies no such wording, use the fallback below.
