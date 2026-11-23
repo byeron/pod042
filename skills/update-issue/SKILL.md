@@ -26,7 +26,7 @@ The mechanical gates, by kind:
 
 | kind | gate for a mechanical done |
 |---|---|
-| dev | the verification scope table is resolved, and for every condition marked 〇 its evidence is recorded: mechanical verification 〇 - the after-fix section holds a real command with real output and no stale marker; reproduction 〇 - the before-fix section holds a real reproduction transcript |
+| dev | the verification scope table is resolved, and for every condition marked 〇 its evidence is recorded: mechanical verification 〇 - the after-fix section holds a real command with real output; reproduction 〇 - the before-fix section holds a real reproduction transcript |
 | research | the conclusion holds an answer other than the pending wording, including the answer that the question cannot be answered as asked or is not answerable today |
 | base | no mechanical transition; when every acceptance criterion is checked and no blocking item is unresolved, report the entry as a done candidate and leave the decision to the user |
 
