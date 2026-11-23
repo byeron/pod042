@@ -71,9 +71,10 @@ done transitions when the entry kind's verification gate is satisfied; the gate 
 
 ## Fixed wording
 
-Never omit a template section - where one does not apply, write in it the fixed wording the template specifies for that case instead of removing it; if the template specifies no such wording, write *Not applicable*.
+Never omit a template section - where one does not apply, write in it the fixed wording the template specifies for that case instead of removing it; if the template specifies no such wording, use the fallback below.
 
-When a done entry is reopened, prefix the marker `stale: pre-reopen record, not evidence for the done gate` to the kind's evidence section (dev: the after-fix section; research: the conclusion). New evidence written after the reopen replaces the marker by removing it.
+- `Not applicable`: the fallback wording for a section whose template specifies no case wording
+- `stale: pre-reopen record, not evidence for the done gate`: marks a record that predates a reopen, so it no longer counts as done-gate evidence; new evidence written after the reopen replaces it by removing the marker
 
 ## Invariants
 
