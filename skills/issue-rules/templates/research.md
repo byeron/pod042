@@ -32,7 +32,7 @@ parent: {{ 親 issue ファイルのパス / 空 }}
 {{ エージェントの作業において、ユーザーに問い合わせる必要がある項目 (list) }}
 
 ## Conclusion
-{{ 調査で得られた結論を記載する (list)。他の work が参照できる形で記載する。作成時は "pending" と記載。 }}
+{{ 調査で得られた結論を記載する (list)。他の work が参照できる形で記載する。作成時は "pending" と記載。reopen 以前の記録を示す場合は行頭に "stale: pre-reopen record, not evidence for the done gate" を接頭する。 }}
 
 ## Target Files
 {{ 新規作成 / 修正 / 追記 を行ったファイルを列挙する (list) }}
