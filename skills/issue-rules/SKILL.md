@@ -32,7 +32,7 @@ Templates live in this skill's own `templates/` folder (resolve the path against
 
 The table declares what each kind covers; deciding which kind an entry gets is the assigning skill's procedure.
 
-4. When the kind of a base entry becomes settled later, settling it is a user decision; the kind skill then updates the entry's `template-type` key and inserts that kind's specific sections.
+4. When the kind of a base entry becomes settled later, settling it is a user decision; the entry is then updated by changing its `template-type` key and inserting that kind's specific sections. No skill owns this task yet - until one does, the update is performed on explicit user instruction.
 5. A new entry kind is added by adding a template with its own `template-type` value and a row in this table; consumer skills need no edit beyond the entry router picking the new row up.
 6. The intentional base duplication must be kept in sync: whenever the base or a derived template changes, compare their `## ` section headings and report the differences in both directions.
 
