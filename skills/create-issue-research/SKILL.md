@@ -30,5 +30,5 @@ description: >-
 
 ## Check and deliver
 
-1. Verify the entry is actionable: a knowledge entry has its Problem and its investigation approaches filled in.
+1. Verify the entry is actionable: the Problem list is filled, and every acceptance criterion item carries its approach with procedure sub-items — the problem-and-approach pairs the template defines.
 2. Then apply `create-issue`'s `Common check and deliver` steps to the completed file.
