@@ -10,7 +10,7 @@
 | create-issue | 開発中 | 入口: kind の割当と kind skill への dispatch、共通パイプライン（base kind は自前で作成） |
 | create-issue-dev | 開発中 | dev kind: 検証系セクションの記入と check |
 | create-issue-research | 開発中 | research kind: Conclusion セクションの記入と check |
-| update-issue（仮称） | 計画中（スケルトン） | issue の更新・status 遷移・検証記録の手順を持つ（kind promotion の担当は未定） |
+| update-issue | 開発中（手順実装済み・検証待ち） | issue の更新・status 遷移・reopen・検証記録・blocking item 解決の手順を持つ（kind promotion の担当は未定） |
 
 ## 配置の制約
 
