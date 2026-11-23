@@ -20,6 +20,7 @@
 
 - create-issue は issue-rules と kind skills（create-issue-dev / create-issue-research）を解決する
 - create-issue-dev / create-issue-research は issue-rules と create-issue を解決する
+- update-issue と decomp-issue は issue-rules を解決する（decomp-issue はさらに create-issue を解決する）
 
 依存が欠けている場合、各スキルは停止し、何も作成しない。
 
