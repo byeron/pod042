@@ -73,7 +73,7 @@ SKILL.md への編集自体はコマンド化しない。
 変更後にエージェントへ検査させるための指示プロンプト。そのまま貼り付けて使用する。
 
 ```text
-issue-rules/doc/add_new_template.md を読み、その検査コマンドのみを実施せよ。
+issue-rules/docs/add_new_template.md を読み、その検査コマンドのみを実施せよ。
 ファイルの作成・編集は一切行ってはならない。
 
 対象: templates/ のうち issue.md を除く全ファイル（各派生テンプレ）。
