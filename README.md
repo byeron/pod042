@@ -1,4 +1,4 @@
-# issue スキル開発ワークスペース（issue-rules / create-issue / create-issue-dev / create-issue-research / update-issue）
+# issue スキル開発ワークスペース（issue-rules / create-issue / create-issue-dev / create-issue-research / update-issue / decomp-issue）
 
 複数のスキルを独立リポジトリへ分割するまでの間、整合性を保ちながら開発するための一時ワークスペース。
 
@@ -36,7 +36,13 @@ skills/
 ├── create-issue-research/
 │   └── SKILL.md
 ├── update-issue/
-│   └── SKILL.md          (スケルトン: セクション骨格のみ)
+│   ├── SKILL.md
+│   └── docs/
+│       └── ja.md            (全文直訳)
+├── decomp-issue/
+│   ├── SKILL.md
+│   └── docs/
+│       └── ja.md            (全文直訳)
 └── issue-rules/
     ├── SKILL.md
     ├── doc/
