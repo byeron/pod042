@@ -6,7 +6,7 @@
 ## Install
 
 ```
-npx skills add <owner>/issue-skills --skill '*'
+npx skills add byeron/issue-skills --skill '*'
 ```
 
 インストールされた全スキルは同一の skills フォルダ（例: `~/.agent/skills/`）に並列で配置される。スキル間は sibling 解決で依存し合うため、常にまとめて導入する（`--skill '*'` は全スキル導入）。依存が欠けている場合、各スキルは停止し、何も作成しない。
