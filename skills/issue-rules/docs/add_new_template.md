@@ -9,6 +9,10 @@
 
 手順中の rules 参照は item 番号での参照にとどめ、定義の再記述は行わない（contract item 3）。
 
+## テンプレを変えた後の entry 側
+
+上の手順で base か既存 kind のテンプレのセクションや frontmatter キーを変えた場合、既存 entry は旧構造のまま残る。新規 kind を追加しただけでは既存 entry はずれない（kind の割当は作成時の行為であり、既存 entry の `template-type` は変わらない）。テンプレの構造を変えたら、同ディレクトリの `sync_entries.md` の scan を走らせ、挿入のみで寄せる。削除・改名・値のマッピングは entry 側の別の判断としてユーザーに尋ねる。
+
 ## コマンドで実施する場合
 
 `templates/` への作業は issue の consumer 作業ではないため rules の自動ロードは走らない。この doc を読んだエージェントが実施する場合、以下のコマンドを使い、判定を要する箇所（kind の covers 文言・kind 固有セクションと fallback 文言）では必ずユーザーに確認を取る。ブロック番号は上の手順の番号と対応する。

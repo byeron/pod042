@@ -36,6 +36,7 @@ issue ファイルの機械的に参照される面は frontmatter キー（titl
 
 - docs/test_issue_creation.md: 作成連鎖の検証手順とテスト課題・プロンプト
 - docs/add_new_template.md は skills/issue-rules/docs/ にある（テンプレート追加手順）
+- skills/issue-rules/docs/sync_entries.md: テンプレ変更後に既存 issue へ scan を掛け、挿入だけで現行構造へ寄せる手順（削除・改名は報告のみ。skill ではなく手順 doc で、起動はユーザー起点か add_new_template.md からの連鎖）
 - skills/update-issue/docs/ja.md・skills/decomp-issue/docs/ja.md: 英語正本の全文直訳
 
 ## リポジトリ構成
