@@ -64,8 +64,10 @@ restating what was asked inside the decision sentence, and then remove the item.
 
 ## Check and deliver
 
-After every edit: all template sections still exist; the frontmatter key set is unchanged; no
-placeholder markers remain; no stale marker remains while the entry claims done. The file name
-and number never change in this skill; change `title` only to follow a changed Goal. Report the
-file path, what changed, and for every transition the gate evidence or the user instruction
-that authorized it.
+After every edit, check what this edit could have broken: every section and every frontmatter key
+that existed before the edit still exists; no placeholder marker remains; no stale marker remains
+while the entry claims done. A section or a key that the current template holds and the entry
+lacks, or that the entry holds and the template no longer holds, predates this edit: report it as
+a definition-maintenance condition and repair nothing here. The file name and number never change
+in this skill; change `title` only to follow a changed Goal. Report the file path, what changed,
+and for every transition the gate evidence or the user instruction that authorized it.
