@@ -83,6 +83,7 @@ Never omit a template section - where one does not apply, write in it the fixed 
 
 - `Not applicable`: the fallback wording for a section whose template specifies no case wording
 - `stale: pre-reopen record, not evidence for the done gate`: marks a record that predates a reopen, so it no longer counts as done-gate evidence; new evidence written after the reopen replaces it by removing the marker
+- `Blocking Items に列挙された確証のない事項がすべて「ユーザーへの問い合わせにより確定」または「未確定のまま維持」と決定されている`: the fixed Acceptance Criteria item the research template always carries; the wording is interface, so consumer checks may name it verbatim. A research entry cannot pass its done gate while this item is unchecked
 
 ## Invariants
 

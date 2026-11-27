@@ -30,5 +30,5 @@ description: >-
 
 ## Check and deliver
 
-1. Verify the entry is actionable: the Problem list is filled, and every acceptance criterion item carries its approach with procedure sub-items — the problem-and-approach pairs the template defines.
+1. Verify the entry is actionable: the Problem list is filled, and every problem-and-approach acceptance criterion item carries its approach with procedure sub-items. The fixed uncertainty-resolution item (issue-rules `Fixed wording`) must be present verbatim as an acceptance criterion; it takes no approach sub-items.
 2. Then apply `create-issue`'s `Common check and deliver` steps to the completed file.
