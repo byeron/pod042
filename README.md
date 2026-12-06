@@ -16,7 +16,7 @@
 
 ## 概要
 
-issue の作成・更新・status 遷移・reopen・検証記録・分割を、ファイル規則だけで運用するスキル 6 個。入力は自然言語の依頼（「issue を作成して」等）で、出力は `issues/` に作られる番号付き Markdown entry（frontmatter とセクションを持つ）である。定義の正本は `skills/issue-rules/SKILL.md` と `templates/` にあり、他のスキルは手順だけを持つ。GitHub issue・Issue Tracker API など外部トラッカーを対象とする作業は本スコープ外。
+issue の作成・更新・status 遷移・reopen・検証記録・分割・意味の磨き上げを、ファイル規則だけで運用するスキル 7 個。入力は自然言語の依頼（「issue を作成して」等）で、出力は `issues/` に作られる番号付き Markdown entry（frontmatter とセクションを持つ）である。定義の正本は `skills/issue-rules/SKILL.md` と `templates/` にあり、他のスキルは手順だけを持つ。GitHub issue・Issue Tracker API など外部トラッカーを対象とする作業は本スコープ外。
 
 ## インストール
 
@@ -39,14 +39,14 @@ npx skills add path/to/skills --skill '*'
 
 インストールは既定で project 導入（`.agents/skills/` がエージェント間で共通の置き場。エージェントを選ぶと `.claude/skills/` のようにそのエージェントの skills フォルダから共通場所へ link が張られる）にあり、全スキルは同一フォルダに並ぶ。既定は symlink で、正本 1 部へ link されるため sibling 解決が保たれる。symlink を扱えない環境は `--copy`、ユーザー側ディレクトリへ導入するのが `-g`。remote 導入では `npx skills check` で更新の有無を確認して `npx skills update` で反映する（local source の更新は同じ `add` コマンドの再実行が確実）。
 
-CLI を使わず手動で配置することもできる。共通場所へ 6 個すべてを並べることが条件で、エージェント別のフォルダへは CLI が link を張るのと同じ形にできる。プロジェクトルートから実行する（`path/to/skills` は clone 位置の実パスに置き換える。例: `../issue-skills/skills`）:
+CLI を使わず手動で配置することもできる。共通場所へ 7 個すべてを並べることが条件で、エージェント別のフォルダへは CLI が link を張るのと同じ形にできる。プロジェクトルートから実行する（`path/to/skills` は clone 位置の実パスに置き換える。例: `../issue-skills/skills`）:
 
 ```bash
 mkdir -p .agents/skills
 for d in path/to/skills/*/; do ln -sfn "$(realpath "$d")" .agents/skills/; done
 ```
 
-`realpath` を噛ませるのは、source がプロジェクトの内外どちらでも link 先が絶対パスになって切れないため。`-n` は既に link が張られている実行先フォルダへ link を入れ込まないため、`-f` は再実行で既存 link を張り替えて無エラーにする（3 回実行しても 6 link のまま）。source を相対で渡しても絶対で渡しても結果は同じで、`issue-rules` を隣として読解できることを実測した。local source の link は clone を指したままなので、clone を動かすと link は切れる（実測で全 link が broken）。clone を残せない場所へ導入するなら `--copy` でコピーを張る。開発中の版を push せずに検証だけしたい場合は、[開発](#開発) のサンドボックス（リポジトリ内 symlink）を使う方が速い。
+`realpath` を噛ませるのは、source がプロジェクトの内外どちらでも link 先が絶対パスになって切れないため。`-n` は既に link が張られている実行先フォルダへ link を入れ込まないため、`-f` は再実行で既存 link を張り替えて無エラーにする（3 回実行しても 7 link のまま）。source を相対で渡しても絶対で渡しても結果は同じで、`issue-rules` を隣として読解できることを実測した。local source の link は clone を指したままなので、clone を動かすと link は切れる（実測で全 link が broken）。clone を残せない場所へ導入するなら `--copy` でコピーを張る。開発中の版を push せずに検証だけしたい場合は、[開発](#開発) のサンドボックス（リポジトリ内 symlink）を使う方が速い。
 
 導入したかは `npx skills list` で確認する（`-g` 導入なら `npx skills list -g`）。全スキルが同一の skills フォルダに揃っていない状態でスキルが起動すると、各スキルは依存の欠落を報告して停止し、何も作成しない。
 
@@ -72,6 +72,12 @@ issue を作成してください: 「ログイン後にセッションが切れ
 0003 が大きいので、独立に着手できる単位に分割して
 ```
 
+磨き上げは open な entry の Goal・Problem・Acceptance Criteria の意味を精緻化する。変更は entry 自身の文かユーザーの回答で根拠づけられるものだけ。純粋な文章修正・構造の修理（セクション欠落など）・status や検証記録は polish のレーンではない（報告のみ）。
+
+```text
+0006 は Problem が曖昧で着手できない。Goal を終端状態の表現に直し、AC を課題とアプローチの組に磨いて
+```
+
 スキルと役割:
 
 | スキル | 役割 |
@@ -82,8 +88,9 @@ issue を作成してください: 「ログイン後にセッションが切れ
 | `create-issue-research` | research kind。Conclusion セクションの記入と check |
 | `update-issue` | 既存 entry の更新手順（status 遷移・reopen・stale マーカー・検証記録・blocking item 解決） |
 | `decomp-issue` | open な親の子 entry 群への分割。mapping 表による網羅担保、create 手順の委譲、`parent` 記録 |
+| `polish-issue` | open な entry の意味の磨き上げ。Goal/Problem/AC の改善を improvement table で根拠づけ適用し、証拠系セクションと checked AC は不変。純文章修正と構造修理は報告のみ（まだ存在しない兄弟 skill の領分） |
 
-sibling 依存の向きは create 系 ⇄ issue-rules、update-issue → issue-rules、decomp-issue → issue-rules・create-issue。循環はない。
+sibling 依存の向きは create 系 ⇄ issue-rules、update-issue → issue-rules、decomp-issue → issue-rules・create-issue、polish-issue → issue-rules。循環はない。
 
 issue ファイルで機械的に参照される面は frontmatter キーと固定文言のみで、本文は自由文。git や外部トラッカーは要求しない。
 
@@ -130,7 +137,7 @@ grep -n '^status' issues/*.md  # 作成直後は全て open
 - [docs/test_issue_creation.md](docs/test_issue_creation.md): 作成連鎖の検証手順とテスト課題・プロンプト
 - [skills/issue-rules/docs/add_new_template.md](skills/issue-rules/docs/add_new_template.md): テンプレート追加手順と同期検査
 - [skills/issue-rules/docs/sync_entries.md](skills/issue-rules/docs/sync_entries.md): テンプレ変更後に既存 issue へ scan を掛け、挿入だけで現行構造へ寄せる手順（削除・改名は報告のみ）
-- [skills/update-issue/docs/ja.md](skills/update-issue/docs/ja.md)・[skills/decomp-issue/docs/ja.md](skills/decomp-issue/docs/ja.md): 英語正本の全文直訳
+- [skills/update-issue/docs/ja.md](skills/update-issue/docs/ja.md)・[skills/decomp-issue/docs/ja.md](skills/decomp-issue/docs/ja.md)・[skills/polish-issue/docs/ja.md](skills/polish-issue/docs/ja.md): 英語正本の全文直訳
 
 リポジトリ構成:
 
@@ -142,6 +149,7 @@ skills/
 ├── create-issue-dev/
 ├── create-issue-research/
 ├── decomp-issue/
+├── polish-issue/
 ├── update-issue/
 └── issue-rules/
     ├── SKILL.md
