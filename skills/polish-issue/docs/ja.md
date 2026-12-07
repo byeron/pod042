@@ -10,9 +10,9 @@
 
 # polish-issue
 
-**entry 自身の文・ユーザー回答・この run が実際に参照した出典のいずれかで根拠づけられた場所だけの意味の変更を行い、improvement table の外側はバイト単位で不変に保つ。**
+**entry 自身の文・ユーザー回答・この run が実際に参照した出典のいずれかで根拠づけられた場所だけの意味の変更を行い、improvement table の行と `updated` と `title` の更新以外では entry をバイト単位で不変に保つ。**
 
-名指しされた entry に対し、このスキルは 3 つの操作を提供する: Goal・Problem 項目・Acceptance Criteria への変更を提起する expert-persona レビュー、参照 identifier を自己完結させるインライン定義、approach が互いにトレードオフのときユーザーに提示する段階付きの選択肢。
+名指しされた entry に対し、このスキルは 3 つの操作を提供する: Goal・Problem 項目・Acceptance Criteria への変更候補を提起する expert-persona レビュー、参照 identifier を自己完結させるインライン定義、approach が互いにトレードオフのときユーザーに提示する段階付きの選択肢。
 
 ## 必須スキルを読み込む (issue-rules, issue-reviewer-persona)
 
@@ -21,47 +21,47 @@
 
 ## 対象 entry を特定する
 
-1. ユーザーが entry を名指す（パスか番号。ファイル名頭部で解決し、一致が 0 件または複数の場合は尋ねる）。
+1. ユーザーが entry を名指す（パスか番号。むき出しの番号はまず rules `File naming` に従いフォルダの桁幅に zero-pad してからファイル名頭部で解決し、一致が 0 件または複数の場合は尋ねる）。
 2. entry を読み、`template-type` キーから kind を取る。
 3. 磨くのは open な entry のみ: done や closed の entry は報告し、何も変えない。その Goal と証拠は一体であり、一方の書き換えはもう一方が検証した内容を黙って書き換える。
 4. 1 つの依頼が複数 entry にまたがるなら、1 つずつ処理し、各々を個別に報告する。
-5. 何も計画する前に、このスキルの証拠系セクション列挙（Apply: dev の verification scope table と 3 つの検証記録セクション、research: conclusion、base: なし）を、その kind の現行テンプレ定義と照合する: 列挙された全セクションが現行テンプレに存在し、内容が計画内容ではなく検証済み作業の記録である現行テンプレの全セクションが列挙されていなければならない。いずれかの方向が失敗するなら、このスキルのテキストはテンプレからずれている: 停止し、不一致を報告して、どちらが現在正しいのかユーザーに尋ねること; 回答の前に何も編集しない。
+5. 何も計画する前に、このスキルの証拠系セクション列挙（Apply: dev の verification scope table と 3 つの検証記録セクション、research: conclusion、base: なし）を、その kind の現行テンプレ定義と照合する: 列挙された全セクションが現行テンプレに存在し、Goal の検証を記録する現行テンプレの全セクション - 検証出力、トランスクリプト、結論 - が列挙されていなければならない。Goal の検証を記録しないセクション（触ったファイルの記録、参照資料の記録）は照合の対象外。いずれかの方向が失敗するなら、このスキルのテキストはテンプレからずれている: 停止し、不一致を報告して、どちらが現在正しいのかユーザーに尋ねること; 回答の前に何も編集しない。
 
 ## domain expert として entry をレビューする
 
 1. persona registry から domain が entry に適合する persona を選び、それを通して entry をレビューする。
 2. registry に適合する persona がいない場合、レビューのために 1 つ作成する。作成した persona はこの run 内の使い捨てであり、ユーザーが名指しで承認した場合にのみ registry に加わる。
-3. レビューは Goal・Problem 項目・Acceptance Criteria への変更候補を提起する。候補が適用可能になるのは improvement table の grounding を通じたときだけだ; 参照した出典を伴わない persona の意見は提案のまま留まる。
+3. レビューは Goal・Problem 項目・Acceptance Criteria への変更候補を提起する。候補は審査に加わり、他のすべてと同じく grounding を必要とする; 尋ねた後も grounding が欠ける候補は dropped される。
 
 ## 編集前に improvement table を作る
 
-1. 以下を、rules の `Templates` にある kind のテンプレ guidance に照らして審査する — 審査基準は、審査時点でテンプレが述べている guidance のままであり、記憶したコピーではない:
+1. 以下を、kind のテンプレ guidance - rules `Templates` が指すテンプレの guidance 本文 - 審査時点のままの正確な形で審査する。記憶したコピーではない:
    - Goal
    - Background
    - Problem 項目すべて
-   - Acceptance Criteria 項目すべて
-   persona の候補も同じ審査に加える。
-2. 本文が他の資料で定義されている identifier（`0001-...`、条件A、…）を名乗るとき、その資料を読まずに entry を把握できるよう、初出の箇所に短い定義を追加する行を計画する。
+   - Acceptance Criteria 項目すべて（checked 項目は記録である: 計上されても書き換えられることはない）
+   persona の候補も同じ審査に加える。Background は根拠を供給するために審査される; 書き換え対象では決してない（Apply item 1）。ただしインライン定義の挿入（item 2）は中に着地してよい。
+2. 本文の中で他の資料により定義されている identifier（`0001-...`、条件A、…）が名指されるとき、その資料を読まずに entry を把握できるよう、初出の箇所に短い定義を追加する行を計画する。初出が Apply item 3 の触ることを禁じるテキストの中にあるなら、定義を最初に許される箇所に計画する。
 3. ファイルに触る前、計画した変更 1 件につき table に 1 行書く: 項目、現在の文言、提案文言、そして grounding — (a) 暗示された意味を載せている entry 自身の文、(b) この run に記録したユーザー回答、(c) live citation: この run が実際に読んだ出典 — issues フォルダ内の別の entry、entry の Reference セクションが名指すか persona レビューが参照した一次情報。
 4. citation で根拠づける行は出典が述べる内容を再掲し、新しい本文の中で出典を名指す（例 `0001 の条件A: ...`）。到達できない出典は報告し、記憶から言い換えない。
-5. 改善が entry の本文では支持できない決定を要求するとき（どの approach か、scope を広げるか狭めるか）、その決定を名指ししてユーザーに尋ねる。決定が互いにトレードオフの approach 同士の選択なら、段階付きの選択肢を提示して 1 つを選ばせる:
+5. 改善が entry では support できない決定を要求するとき（どの approach か、scope を広げるか狭めるか）、その決定を名指ししてユーザーに尋ねる。決定が互いにトレードオフの approach 同士の選択なら、段階付きの選択肢を提示して 1 つを選ばせる:
    - 松: 時間・金・人のリソースが無制限で先の見通しがついている: 100% 満点の選択を提案する
    - 竹: リソースに限りがあり、調査や実装のフィードバックで計画が変わる可能性がある: より良い選択（80%）を提案する
    - 梅: 限られたリソースと情報しかない: 課題解決の最短経路を提案する（60%）。entry は修正そのものより後続 issue の礎として働くことを受け入れる
    回答はその行の grounding として記録する。尋ねた後も grounding が欠ける行は dropped: 項目はそのまま残り、報告される。
-6. 元の Problem 項目と Acceptance Criteria 項目のすべてが、table に carried（保持か書き換え）、split（分割後の children を名指す 1 行）、untouched のいずれかとしてちょうど 1 度現れる; 元の項目は決して消えない。新しい項目は独自の grounding を持つ独自の行でのみ追加する。
+6. 元の Problem 項目と元の unchecked な Acceptance Criteria 項目のすべてが、table に carried（保持か書き換え）、split（分割後の children を名指す 1 行）、untouched（提案文言も grounding もない bookkeeping 行）のいずれかとしてちょうど 1 度計上される; 元の項目は決して消えない。checked な acceptance-criterion 項目は行ではない: entry にそのまま触れず残る（Apply item 3）。item 5 で dropped された候補も行ではない - 項目はそのまま残り、dropped 候補は Check item 3 で報告される。新しい項目は独自の grounding を持つ独自の行でのみ追加する。
 
 ## table を適用する
 
-1. table が名指す項目だけを、table の提案文言で書き換える。`updated` を更新する。
+1. table が名指す項目だけを、table の提案文言で書き換える; Background は決して書き換えない - インライン定義の挿入だけが中に着地してよい。書き換え行とインライン定義行が同じテキストを名指すなら、書き換えを先に適用し、定義を書き換え後のテキストに置く。`updated` は、carried か added の行が実際に 1 つ以上適用されたときだけ更新する; bookkeeping 行と dropped 行は引き金を引かない。
 2. `title` は Goal が変わったときだけ変え、Goal の短縮形のままでいるようにする（rules `frontmatter default values`）。
-3. 決して触らない: `status`、`created`、`commit`、`parent`、`template-type`; ファイル名と番号; kind の証拠系セクションとその固定文言（dev: verification scope table と 3 つの検証記録セクション、research: conclusion、base: なし）。チェック済みの acceptance-criterion 項目とその sub-item — checked 項目は検証済み作業の記録である。
-4. run の中に persona registry へ決して書き込まない; persona の追加はユーザー承認を要う別作業だ。
-5. research entry では、審査が未確認の仮定や未検証の点を表面化させたら、research テンプレの該列挙要求に従い、それを未確認と明示して blocking-items セクションに加える; 各追加は審査を grounding とする table の行である。その解消はこのスキルの任務ではない。
+3. 決して触らない: `status`、`created`、`commit`、`parent`、`template-type`; ファイル名と番号; kind の証拠系セクションとその固定文言（dev: verification scope table と 3 つの検証記録セクション、research: conclusion、base: なし）; Target Files セクションと Reference セクション - これらは entry が作業対象にしたものと参照した資料の記録であり、意味を磨く run はどちらも変えない; チェック済みの acceptance-criterion 項目とその sub-item - checked 項目は検証済み作業の記録である; research entry の固定不確実項目（rules `Fixed wording`）- そしてこの run の前にすでに欠落しているなら欠落のまま（報告のみの所見であり、決して追加ではない）。
+4. run の中に persona registry へ決して書き込まない; persona の追加はユーザー承認を要する別作業だ。
+5. research entry では、審査が未確認の仮定や未検証の点を表面化させたら、research テンプレの該当する列挙要求に従い、それを未確認と明示して blocking-items セクションに加える。追加は未解決の問いを記録する; 意味を変えないので、table の行ではない: 点を提起した entry の文か参照した出典を 1 文で明示し、報告に載せる。その解消はこのスキルの任務ではない。
 6. セクションを追加せず削除せず、決して連番を振り直しせず、改名しない。
 
 ## チェックして納品する
 
-1. 適用後、チェックする: 触れないキーとファイル名がバイト単位で不変。セクション見出しの集合が以前のものとぴったり一致。チェック済み acceptance-criterion 項目が不変で、table が触れた unchecked 項目はすべてまだ unchecked。research entry なら固定不確実項目（rules `Fixed wording`）がまだ逐語で存在。この run が書き換えた項目の中に `{{` マーカーが残存していない。
+1. 適用後、チェックする: この run の前の entry テキストと比べ、差分があるのは適用された行が名指す項目、`updated` キー、Apply item 2 で変えた `title` だけだ。触れないキーとファイル名がバイト単位で不変。セクション見出しの集合が以前のものとぴったり一致。チェック済み acceptance-criterion 項目が不変で、table が触れた unchecked 項目はすべてまだ unchecked。research entry なら、固定不確実項目（rules `Fixed wording`）がまだ逐語で存在する - そしてこの run の前にすでに欠落していたなら、その欠落は既存のものだ: 何も失敗させず、Check item 3 で報告され、ここで修理されることはない。この run が書き換えた項目の中に `{{` マーカーが残存していない。
 2. grounding の連鎖をチェックする: 適用した全行が grounding を名指す（entry 本文、ユーザー回答、citation）。citation はこの run で実際に参照した出典を名指す。インライン定義はすべて出典を名指す。承認なしに persona が registry に入っていない。
-3. ファイルパス、適用後の improvement table（各行: before、after、grounding）、使用または作成した persona、そして見つけたが変更しなかった所見すべて（綴り、テンプレ適合、状態の異常 — 純文章修正と構造修理はまだ存在しない skill の領分、状態と記録の変更は `update-issue` の領分）を報告する。
+3. ファイルパス、適用後の improvement table（意味行: before、after、grounding; bookkeeping 行: 項目と状態のみ）、dropped 候補を別に、使用または作成した persona、そして見つけたが変更しなかった所見すべて（綴り、テンプレ適合、状態の異常 - 純文章修正と構造修理はまだ存在しない skill の領分、状態と記録の変更は `update-issue` の領分）を報告する。
