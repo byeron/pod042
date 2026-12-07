@@ -35,7 +35,12 @@
 
 ## 編集前に improvement table を作る
 
-1. Goal・Background・Problem 項目すべて・Acceptance Criteria 項目すべてを、rules の `Templates` にある kind のテンプレ guidance に照らして審査する: 審査基準は、審査時点でテンプレが述べている guidance のままであり、記憶したコピーではない。persona の候補も同じ審査に加える。
+1. 以下を、rules の `Templates` にある kind のテンプレ guidance に照らして審査する — 審査基準は、審査時点でテンプレが述べている guidance のままであり、記憶したコピーではない:
+   - Goal
+   - Background
+   - Problem 項目すべて
+   - Acceptance Criteria 項目すべて
+   persona の候補も同じ審査に加える。
 2. 本文が他の資料で定義されている identifier（`0001-...`、条件A、…）を名乗るとき、その資料を読まずに entry を把握できるよう、初出の箇所に短い定義を追加する行を計画する。
 3. ファイルに触る前、計画した変更 1 件につき table に 1 行書く: 項目、現在の文言、提案文言、そして grounding — (a) 暗示された意味を載せている entry 自身の文、(b) この run に記録したユーザー回答、(c) live citation: この run が実際に読んだ出典 — issues フォルダ内の別の entry、entry の Reference セクションが名指すか persona レビューが参照した一次情報。
 4. citation で根拠づける行は出典が述べる内容を再掲し、新しい本文の中で出典を名指す（例 `0001 の条件A: ...`）。到達できない出典は報告し、記憶から言い換えない。
