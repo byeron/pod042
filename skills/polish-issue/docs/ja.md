@@ -12,7 +12,7 @@
 
 **entry 自身の文・ユーザー回答・この run が実際に参照した出典のいずれかで根拠づけられた場所だけの意味の変更を行い、improvement table の行と `updated` と `title` の更新以外では entry をバイト単位で不変に保つ。**
 
-名指しされた entry に対し、このスキルは 3 つの操作を提供する: Goal・Problem 項目・Acceptance Criteria への変更候補を提起する expert-persona レビュー、参照 identifier を自己完結させるインライン定義、approach が互いにトレードオフのときユーザーに提示する段階付きの選択肢。
+対象 entry に対し、このスキルは 3 つの操作を提供する: Goal・Problem 項目・Acceptance Criteria への変更候補を提起する expert-persona レビュー、参照 identifier を自己完結させるインライン定義、approach が互いにトレードオフのときユーザーに提示する段階付きの選択肢。
 
 ## 必須スキルを読み込む (issue-rules, issue-reviewer-persona)
 
