@@ -88,9 +88,9 @@ issue を作成してください: 「ログイン後にセッションが切れ
 | `create-issue-research` | research kind。Conclusion セクションの記入と check |
 | `update-issue` | 既存 entry の更新手順（status 遷移・reopen・stale マーカー・検証記録・blocking item 解決） |
 | `decomp-issue` | open な親の子 entry 群への分割。mapping 表による網羅担保、create 手順の委譲、`parent` 記録 |
-| `polish-issue` | open な entry の意味の磨き上げ。Goal/Problem/AC の改善を improvement table で根拠づけ適用し、証拠系セクションと checked AC は不変。純文章修正と構造修理は報告のみ（まだ存在しない兄弟 skill の領分） |
+| `polish-issue` | open な entry の意味の磨き上げ。persona レビューで Goal/Problem/AC の候補を出し、improvement table で根拠づけ適用（根拠は entry 本文・ユーザー回答・この run が読んだ出典の 3 種）。参照 identifier のインライン定義と松竹梅の approach 提示を含む。証拠系セクションと checked AC は不変。純文章修正と構造修理は報告のみ（まだ存在しない兄弟 skill の領分） |
 
-sibling 依存の向きは create 系 ⇄ issue-rules、update-issue → issue-rules、decomp-issue → issue-rules・create-issue、polish-issue → issue-rules。循環はない。
+sibling 依存の向きは create 系 ⇄ issue-rules、update-issue → issue-rules、decomp-issue → issue-rules・create-issue、polish-issue → issue-rules・issue-reviewer-persona。循環はない。`issue-reviewer-persona`（レビュー用 persona の definitions-only registry）はまだ未作成で、作成されるまで polish-issue は sibling 欠落で停止し欠落依存を報告する。
 
 issue ファイルで機械的に参照される面は frontmatter キーと固定文言のみで、本文は自由文。git や外部トラッカーは要求しない。
 
