@@ -174,7 +174,7 @@ skills/
 
 ## コントリビューション
 
-issue は本リポジトリ自身の `issues/` に、このスキル群で作る（dogfooding）。定義を変えるのは `skills/issue-rules/SKILL.md` と `templates/` の編集であり、それはユーザーの作業として切り出す。consumer skill には手順だけを載せる — consumer skill 内に定義を再記述した文は保守欠陥であり、競合すれば rules が勝ち、その文は報告する。英語正本（SKILL.md 本文）を変えたら、同じ commit で `docs/ja.md` の全文直訳を合わせる。テンプレのセクションか frontmatter キーを変えたら、`skills/issue-rules/docs/sync_entries.md` の scan を既存 issue に走らせて插入側を揃える。
+issue は本リポジトリ自身の `issues/` に、このスキル群で作る（dogfooding）。定義を変えるのは `skills/issue-rules/SKILL.md` と `templates/` の編集であり、それはユーザーの作業として切り出す。consumer skill には手順だけを載せる — consumer skill 内に定義を再記述した文は保守欠陥であり、競合すれば rules が勝ち、その文は報告する。英語正本（SKILL.md 本文）を変えたら、同じ commit で `docs/ja.md` の全文直訳を合わせる。`docs/ja.md` は規則変更の下書き場としても使える: skill は doc を読まないため、下書きとして直訳から逸脱しても導入済み skill の動作は変わらない。逸脱には各箇所に変更の意図を 1 行添え、確認を受けてから英語正本へ反映する — 反映したら同じ commit で直訳を正本へ戻し、下書きを解消する。英語側を変えないなら逸脱した記述を消す。直訳と正本が恒久的に食い違った状態は置かない。テンプレのセクションか frontmatter キーを変えたら、`skills/issue-rules/docs/sync_entries.md` の scan を既存 issue に走らせて插入側を揃える。
 
 ## ライセンス
 
