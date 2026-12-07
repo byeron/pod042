@@ -83,7 +83,7 @@ issue を作成してください: 「ログイン後にセッションが切れ
 | スキル | 役割 |
 |---|---|
 | `issue-rules` | 定義の正本（フォルダ位置・kind 表・テンプレ 3 種・命名・frontmatter・Status・Parent link・固定文言・Invariant）。単独では起動せず、他スキルが参照する |
-| `issue-reviewer-persona` | レビュー用 persona の definitions-only registry（正本文字通り4 field: domain・standing questions・treats as concrete・red flags）。単独では起動せず、レビュー用 lens を求めるスキルが読む。persona の追加・削除はユーザー承認を要する別作業 |
+| `issue-reviewer-persona` | レビュー用 persona の definitions-only registry（各 persona は lower-case slug 見出しで domain・character の 2 field。character は entry の決め事に対して作用し実装ではない）。単独では起動せず、レビュー用 lens を求めるスキルが読む。persona の追加・削除はユーザー承認を要する別作業 |
 | `create-issue` | 入口。kind を割当して kind skill へ dispatch。base kind は自前で作成 |
 | `create-issue-dev` | dev kind。検証系 4 セクション（スコープ表・検証コマンド・Before / After Fix）の記入と check |
 | `create-issue-research` | research kind。Conclusion セクションの記入と check |
