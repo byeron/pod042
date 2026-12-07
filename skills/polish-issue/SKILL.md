@@ -32,6 +32,7 @@ Against the named entry this skill offers three operations: an expert-persona re
 2. Read the entry and take its kind from the `template-type` key.
 3. Only an open entry is polished: report a done or closed entry and change nothing. Its Goal and its evidence belong together, and rewording one silently rewrites what the other verified.
 4. When one request spans several entries, process them one at a time and report each one separately.
+5. Before planning anything, reconcile this skill's evidence-section enumeration (Apply: dev's verification-scope table and three verification record sections; research: the conclusion; base: none) against that kind's current template definition: every enumerated section must exist in the current template, and every template section whose content is a record of verified work rather than planned content must be enumerated. If either direction fails, this skill's text has drifted from the template: stop, report the mismatch and ask the user which is current; edit nothing before an answer.
 
 ## Review the entry as a domain expert
 
