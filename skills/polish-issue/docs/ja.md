@@ -25,12 +25,6 @@
 3. 磨くのは open な entry のみ: done や closed の entry は報告し、何も変えない。その Goal と証拠は一体であり、一方の書き換えはもう一方が検証した内容を黙って書き換える。
 4. 1 つの依頼が複数 entry にまたがるなら、1 つずつ処理し、各々を個別に報告する。
 
-## 編集前に 3 つのレーンを判別する
-
-1. 意味を変える改善がこのスキルのレーンであり、変更するのはそれだけだ。
-2. 意味を変えない修正（綴り、言い回し、書式、Goal が変わらないままとの対応が崩れた `title`）と、現行テンプレが要求する構造の修理（欠落セクション、欠落 frontmatter キー、残存プレースホルダマーカー、誤った条件文言のセクション、形が崩れたファイル名）はこのスキルのレーンではない: まだそれを担う skill は存在しない。そのような所見は 1 つずつ報告し、何も変えない。
-3. 状態や記録の変更（status、検証記録、blocking item への回答）は `update-issue` の領分: 報告し、実行はしない。
-
 ## domain expert として entry をレビューする
 
 1. persona registry から domain が entry に適合する persona を選び、それを通して entry をレビューする。
@@ -57,10 +51,10 @@
 3. 決して触らない: `status`、`created`、`commit`、`parent`、`template-type`; ファイル名と番号; kind の証拠系セクションとその固定文言（dev: verification scope table と 3 つの検証記録セクション、research: conclusion、base: なし）。チェック済みの acceptance-criterion 項目とその sub-item — checked 項目は検証済み作業の記録である。
 4. run の中に persona registry へ決して書き込まない; persona の追加はユーザー承認を要う別作業だ。
 5. research entry では、審査が未確認の仮定や未検証の点を表面化させたら、research テンプレの該列挙要求に従い、それを未確認と明示して blocking-items セクションに加える; 各追加は審査を grounding とする table の行である。その解消はこのスキルの任務ではない。
-6. セクションを追加せず削除せず、決して連番を振り直しせず、改名しない: 構造と命名はこのレーンではない。
+6. セクションを追加せず削除せず、決して連番を振り直しせず、改名しない。
 
 ## チェックして納品する
 
 1. 適用後、チェックする: 触れないキーとファイル名がバイト単位で不変。セクション見出しの集合が以前のものとぴったり一致。チェック済み acceptance-criterion 項目が不変で、table が触れた unchecked 項目はすべてまだ unchecked。research entry なら固定不確実項目（rules `Fixed wording`）がまだ逐語で存在。この run が書き換えた項目の中に `{{` マーカーが残存していない。
 2. grounding の連鎖をチェックする: 適用した全行が grounding を名指す（entry 本文、ユーザー回答、citation）。citation はこの run で実際に参照した出典を名指す。インライン定義はすべて出典を名指す。承認なしに persona が registry に入っていない。
-3. ファイルパス、適用後の improvement table（各行: before、after、grounding）、使用または作成した persona、報告したが変更しなかったレーン外所見をすべて報告する。
+3. ファイルパス、適用後の improvement table（各行: before、after、grounding）、使用または作成した persona、そして見つけたが変更しなかった所見すべて（綴り、テンプレ適合、状態の異常 — 純文章修正と構造修理はまだ存在しない skill の領分、状態と記録の変更は `update-issue` の領分）を報告する。

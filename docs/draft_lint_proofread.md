@@ -53,7 +53,7 @@ polish-issue 実装に伴い、「純文章修正」と「構造修理」を報�
 
 ## 作るときの連動修正（未実施）
 
-- polish lane-2 の「まだそれを担う skill は存在しない」を兄弟への handoff に置換（報告 + 再依頼の案内。実行委譲はしない — decomp が create を委譲するのとは違い、レーンは相互排他）。
+- polish の Check and deliver 納品行の括弧（「まだ存在しない skill の領分」）を兄弟への handoff に置換（報告 + 再依頼の案内。実行委譲はしない — decomp が create を委譲するのとは違い、レーンは相互排他）。※三レーン判別節は削除され、報告義務は納品行のみが担う（英語正本 2026-12-07 版）。
 - README: スキル表 2 行・sibling 依存（lint → issue-rules、proofreading → issue-rules）・導入個数。
 - update-issue の Check and deliver の報告-only 文は変更不要（報告の行き先が変わるだけ）。
 

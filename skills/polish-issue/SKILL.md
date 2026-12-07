@@ -32,12 +32,6 @@ Against the named entry this skill offers three operations: an expert-persona re
 3. Only an open entry is polished: report a done or closed entry and change nothing. Its Goal and its evidence belong together, and rewording one silently rewrites what the other verified.
 4. When one request spans several entries, process them one at a time and report each one separately.
 
-## Tell the three lanes apart before editing
-
-1. Meaning-changing improvement is this skill's lane and the only thing it changes.
-2. A fix that changes no meaning (spelling, phrasing, formatting, a `title` that no longer matches its unchanged Goal) and a repair of structure the current template requires (a missing section, a missing frontmatter key, a leftover placeholder marker, a section holding the wrong case wording, a file name out of shape) are not this skill's lane: no skill owns them yet. Report each such finding and change nothing about it.
-3. A state or record change (status, verification records, blocking-item answers) belongs to `update-issue`: report it, never act on it.
-
 ## Review the entry as a domain expert
 
 1. Pick from the persona registry the persona whose domain fits the entry, and review the entry through it.
@@ -64,10 +58,10 @@ Against the named entry this skill offers three operations: an expert-persona re
 3. Never touch: `status`, `created`, `commit`, `parent`, `template-type`; the file name and number; the kind's evidence sections and their fixed wordings (dev: the verification-scope table and the three verification record sections; research: the conclusion; base: none); any checked acceptance-criterion item and its sub-items - a checked item is a record of verified work.
 4. Never write to the persona registry during the run; adding a persona is a separate, user-approved act.
 5. In a research entry, when the audit surfaces an unconfirmed assumption or unverified point, add it to the blocking-items section explicitly marked as unconfirmed, per the research template's requirement for that enumeration; each addition is a table row grounded in the audit. Resolving it is not this skill's task.
-6. Add no section and remove none, never renumber, never rename: structure and naming are not this lane.
+6. Add no section and remove none, never renumber, never rename.
 
 ## Check and deliver
 
 1. After applying, check: every untouchable key and the file name are byte-for-byte unchanged; the set of section headings is exactly what it was; every checked acceptance-criterion item is unchanged, and every unchecked item the table touched is still unchecked; for a research entry the fixed uncertainty item (rules `Fixed wording`) is still present verbatim; no `{{` marker survives inside any item this run rewrote.
 2. Check the grounding trail: every applied row names its grounding (entry text, user answer, or citation); every citation names a source actually consulted in this run; every inline definition names its source; no persona entered the registry without approval.
-3. Report the file path, the improvement table as applied (each row: before, after, grounding), the persona used or created, and every out-of-lane finding that was reported but not changed.
+3. Report the file path, the improvement table as applied (each row: before, after, grounding), the persona used or created, and every finding noticed but not changed (spelling, template-conformance, state anomalies: wording-only fixes and structural repairs belong to skills that do not exist yet, and state and record changes to `update-issue`).
