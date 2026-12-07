@@ -53,7 +53,7 @@
 
 ## table を適用する
 
-1. table が名指す項目だけを、table の提案文言で書き換える; Background は決して書き換えない - インライン定義の挿入だけが中に着地してよい。書き換え行とインライン定義行が同じテキストを名指すなら、書き換えを先に適用し、定義を書き換え後のテキストに置く。`updated` は、carried か added の行が実際に 1 つ以上適用されたときだけ更新する; bookkeeping 行と dropped 行は引き金を引かない。
+1. table が名指す項目だけを、table の提案文言で書き換える; Background は決して書き換えない - インライン定義の挿入だけが中に着地してよい。書き換え行とインライン定義行が同じテキストを名指すなら、書き換えを先に適用し、定義を書き換え後のテキストに置く。`updated` は、carried か added の行が実際に 1 つ以上適用されたときだけ更新する; bookkeeping 行と dropped 候補は引き金を引かない。
 2. `title` は Goal が変わったときだけ変え、Goal の短縮形のままでいるようにする（rules `frontmatter default values`）。
 3. 決して触らない: `status`、`created`、`commit`、`parent`、`template-type`; ファイル名と番号; kind の証拠系セクションとその固定文言（dev: verification scope table と 3 つの検証記録セクション、research: conclusion、base: なし）; Target Files セクションと Reference セクション - これらは entry が作業対象にしたものと参照した資料の記録であり、意味を磨く run はどちらも変えない; チェック済みの acceptance-criterion 項目とその sub-item - checked 項目は検証済み作業の記録である; research entry の固定不確実項目（rules `Fixed wording`）- そしてこの run の前にすでに欠落しているなら欠落のまま（報告のみの所見であり、決して追加ではない）。
 4. run の中に persona registry へ決して書き込まない; persona の追加はユーザー承認を要する別作業だ。
