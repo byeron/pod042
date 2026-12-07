@@ -41,7 +41,7 @@ Against the named entry this skill offers three operations: an expert-persona re
 
 ## Build the improvement table before editing
 
-1. Audit the Goal, the Background, every Problem item and every Acceptance Criterion item against the kind's template guidance: the Goal states the expected end state, Problem items are actionable units of work, and every acceptance criterion is a concrete problem-and-approach pair carrying its procedure sub-items. Add the persona's candidates to the same audit.
+1. Audit the Goal, the Background, every Problem item and every Acceptance Criterion item against the kind's template guidance in the rules (`Templates`): the audit criterion is that guidance exactly as the templates state it at audit time, never a remembered copy. Add the persona's candidates to the same audit.
 2. When the body names an identifier defined in other material (`0001-...`, 条件A, ...), plan a row adding its short definition at the first occurrence, so the entry can be understood without reading that material.
 3. Before touching the file, write one table row per planned change: the item, its current text, the proposed text, and the grounding - (a) the entry's own sentences that carry the implied meaning, (b) a user answer recorded in this run, or (c) a live citation: a source this run actually read - another entry in the issues folder, or a primary source named by the entry's Reference section or consulted by the persona review.
 4. A row grounded on a citation restates what the source states and names the source inside the new text (e.g. `0001 の条件A: ...`); a source that cannot be reached is reported, never paraphrased from memory.
