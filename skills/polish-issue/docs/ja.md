@@ -16,7 +16,8 @@
 
 ## 必須スキルを読み込む (issue-rules, issue-reviewer-persona)
 
-1. いずれかの操作を行う前に、兄弟スキル `issue-rules` と `issue-reviewer-persona` を読み、その定義を終始適用する。後者はレビュー用 persona の definitions-only registry である。欠落しているなら、**停止**して欠落依存を報告すること — 記憶の中の persona で代用しない。
+1. いずれかの操作を行う前に、兄弟スキル `issue-rules` を読み、その定義を終始適用する。
+2. 兄弟スキル `issue-reviewer-persona` を読む。これはレビュー用 persona の definitions-only registry である。欠落しているなら、**停止**して欠落依存を報告すること — 記憶の中の persona で代用しない。
 
 ## 対象 entry を特定する
 

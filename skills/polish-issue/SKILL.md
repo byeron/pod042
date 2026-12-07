@@ -23,7 +23,8 @@ Against the named entry this skill offers three operations: an expert-persona re
 
 ## Load the required skills (issue-rules, issue-reviewer-persona)
 
-1. Read the sibling skills `issue-rules` and `issue-reviewer-persona` before any action and apply their definitions throughout. The latter is a definitions-only registry of reviewer personas; if it is missing, **stop** and report the missing dependency - do not substitute remembered personas.
+1. Read the sibling skill `issue-rules` before any action and apply its definitions throughout.
+2. Read the sibling skill `issue-reviewer-persona`, a definitions-only registry of reviewer personas; if it is missing, **stop** and report the missing dependency - do not substitute remembered personas.
 
 ## Locate the target entry
 
