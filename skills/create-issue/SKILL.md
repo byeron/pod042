@@ -11,7 +11,7 @@ description: >-
 
 **`issue-rules` が定めるテンプレからのみ issue を作成する。どれの一つも当てはまらない場合は停止し、どのテンプレが不足しているかを報告して、何も作成しない。**
 
-## Load the required skills (issue-rules, create-issue-dev, create-issue-research)
+## Load the required skills
 
 以下のスキルを読む (すべてこのファイルが読み込まれたスキルディレクトリの兄弟として解決する)
 - `issue-rules/SKILL.md` : このファイルの全定義を、以下の手順で何かを行う前に適用する。

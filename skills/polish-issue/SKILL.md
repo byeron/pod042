@@ -21,10 +21,11 @@ description: >-
 
 このスキルは名指しされた entry に対して 3 つの操作を提供する。Goal、Problem 項目、Acceptance Criteria への変更候補を提起する expert-persona レビュー、参照された識別子を自己完結させるインライン定義、approach が互いにトレードオフになるときにユーザーへ提示する段階付きの approach 選択肢。
 
-## Load the required skills (issue-rules, issue-reviewer-persona)
+## Load the required skills
 
-1. いずれの操作の前に、兄弟スキル `issue-rules` を読み、その定義を終始適用する。
-2. 兄弟スキル `issue-reviewer-persona` を読む。これは reviewer persona の definitions-only registry である。欠落していたら、**停止**して欠落した依存を報告すること。記憶した persona で代用しない。
+いずれの操作の前に、以下のスキルを読む (両方このファイルが読み込まれたスキルディレクトリの兄弟として解決する)
+- `issue-rules/SKILL.md` : その定義を終始適用する。
+- `issue-reviewer-persona/SKILL.md` : reviewer persona の definitions-only registry である。欠落していたら **停止** して欠落した依存を報告すること。記憶した persona で代用しない。
 
 ## Locate the target entry
 

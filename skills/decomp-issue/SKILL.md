@@ -7,10 +7,13 @@ description: >-
 
 # decomp-issue
 
-## Load the required skills (issue-rules, create-issue)
+## Load the required skills
 
-操作を始める前に必ず、兄弟スキル `issue-rules` と `create-issue` を読む。
-`create-issue` の手順（およびそれが導く kind skill）が entry の作成方法を定義している。
+操作を始める前に必ず、以下のスキルを読む (両方このファイルが読み込まれたスキルディレクトリの兄弟として解決する)
+- `issue-rules/SKILL.md`
+- `create-issue/SKILL.md`
+
+`create-issue` の手順 (およびそれが導く kind skill) が entry の作成方法を定義している。
 このスキルはその手順を再掲せず再利用する。
 
 ## Locate the parent entry

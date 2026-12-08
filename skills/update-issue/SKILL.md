@@ -7,9 +7,10 @@ description: >-
 
 # update-issue
 
-## Load the required skill (issue-rules)
+## Load the required skills
 
-操作を始める前に必ず、兄弟スキル `issue-rules` を読み、その定義を終始適用する。
+操作を始める前に必ず、以下のスキルを読む (このファイルが読み込まれたスキルディレクトリの兄弟として解決する)
+- `issue-rules/SKILL.md` : その定義を終始適用する。
 
 ## Locate the target issue
 
