@@ -12,9 +12,13 @@ description: >-
 
 # polish-issue
 
-**entry 自身の本文、ユーザー回答、またはこの run が実際に参照した出典によって根拠づけられた場所でだけ entry の意味を変える変更を行い、improvement table の行、`updated` と `title` の更新、およびその会話スレッドコメントを含む `owner` のバトン渡しを除いて、entry はバイト単位で不変のまま保たれる。**
+**entry 自身の本文、ユーザー回答、またはこの run が実際に参照した出典によって根拠づけられた場所でだけ entry の意味を変える変更を行う。improvement table の行、`updated` と `title` の更新、およびその会話スレッドコメントを含む `owner` のバトン渡しを除いて、entry はバイト単位で不変のまま保たれる。**
 
-このスキルは名指しされた entry に対して 3 つの操作を提供する。Goal、Problem 項目、Acceptance Criteria への変更候補を提起する expert-persona レビュー、参照された識別子を自己完結させるインライン定義、approach が互いにトレードオフになるときにユーザーへ提示する段階付きの approach 選択肢。
+このスキルは名指しされた entry に対して 3 つの操作を提供する:
+
+- Goal、Problem 項目、Acceptance Criteria への変更候補を提起する expert-persona レビュー
+- 参照された識別子を自己完結させるインライン定義
+- approach が互いにトレードオフになるときにユーザーへ提示する段階付きの approach 選択肢
 
 ## Load the required skills
 
