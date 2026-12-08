@@ -1,14 +1,13 @@
 ---
 name: create-issue-research
 description: >-
-  issue 作成のうち research kind を担う側。`create-issue` が research に dispatch したときに走る:
-  `create-issue` の共通パイプラインを適用したあと、research テンプレの Conclusion セクションを記入して
-  check する。入口ではない。kind の割当は `create-issue` の `Choose the kind` 手順が持つ。
+  `create-issue` が research に dispatch したときにだけ走る側である。
+  入口ではない。
 ---
 
 # create-issue-research
 
-**記入と check を行うのは research テンプレの kind 固有セクションだけ。共通パイプラインは create-issue の側に残る。**
+**記入と検証を行うのは research テンプレの kind 固有セクションだけである。共通パイプラインは create-issue の側に残る。**
 
 ## Load the required skills
 
@@ -16,15 +15,15 @@ description: >-
 - `issue-rules/SKILL.md`
 - `create-issue/SKILL.md`
 
-1. どちらかが欠けていれば **停止** し、不足を報告する。記憶した手順で作業してはならない。
+1. どちらかが欠けていれば、**停止** して欠けた依存を報告する。記憶した手順で作業してはならない。
 
 ## Confirm the kind
 
-1. `create-issue` の `Choose the kind` 手順に従って entry の kind を割り当てる。結果が research でなければ **停止** して entry を `create-issue` に戻す。このスキルが他の kind のために働くことは絶対にない。
+1. `create-issue` の `Choose the kind` 手順に従って entry の kind を割り当てる。結果が research でないなら、**停止** して entry を `create-issue` に戻す。このスキルは他の kind のために決して働かない。
 
 ## Run the common pipeline
 
-1. research テンプレを使って `create-issue` の `Locate the issue folder` と `Common pipeline` の各ステップを適用する。記入するのは base テンプレが定義するセクションだけにし、research 固有の placeholder は触れずに残す。
+1. research テンプレを用いて `create-issue` の `Locate the issue folder` と `Common pipeline` の各ステップを適用し、base テンプレが定義するセクションだけを記入して、research 固有の placeholder には手を入れない。
 
 ## Fill the research section
 
@@ -32,5 +31,9 @@ description: >-
 
 ## Check and deliver
 
-1. entry が着手可能な状態かを検証する。Problem の list が記入済みで、課題とアプローチの組である Acceptance Criteria 項目はすべて、そのアプローチを手順のサブ項目つきで携えていること。固定の不確実性解決項目（issue-rules の `Fixed wording`）は Acceptance Criteria として原文どおり存在しなければならない。この項目はアプローチのサブ項目を取らない。
-2. その後、完成したファイルに対して `create-issue` の `Common check and deliver` の各ステップを適用する。
+1. entry が着手可能であることを検証する:
+   - Problem の list が記入済みである
+   - すべての Acceptance Criteria 項目（課題とアプローチの組）が、そのアプローチを手順のサブ項目つきで携えている
+   - 固定の不確実性解決項目（issue-rules の `Fixed wording`）が Acceptance Criteria として原文どおり存在する
+2. 固定項目はアプローチのサブ項目を取らない
+3. 完成済みのファイルへ `create-issue` の `Common check and deliver` の各ステップを適用する
