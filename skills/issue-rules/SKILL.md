@@ -1,108 +1,109 @@
 ---
 name: issue-rules
-description: Definitions-only reference for Markdown issue files in the repository; consult it when creating or editing issues.
+description: >-
+  Markdown の issue ファイルに関する定義専用のリファレンス。issue の作成や編集の際に参照すること。
 ---
 
 # issue-rules
 
 ## Reference contract
 
-1. This file and the `templates/` folder are the single source of truth for every definition about issue files. Consumer skills - skills that create or edit issue files, such as create-issue - must apply all definitions in this file as written, without filtering.
-2. A consumer skill must load this file before acting, resolving `issue-rules/` as a sibling of its own skill directory; if it is missing, **stop** and report the missing dependency. Never act on remembered or invented rules.
-3. Consumer skills carry procedures only. A definition restated inside a consumer skill is a maintenance defect: on conflict this file wins, and the conflicting text must be reported to the user.
-4. New definitions belong in this file, never in consumer skills. This skill performs no actions itself; editing these definitions is the user's task.
+1. このファイルと `templates/` フォルダは、issue ファイルに関するあらゆる定義の唯一の正本である。consumer スキル（issue ファイルの作成や編集を担うスキル。create-issue など）は、このファイルの全定義を選別せずに文言どおり適用しなければならない。
+2. consumer スキルは作業を始める前に必ずこのファイルを読み込む。読み込み時は `issue-rules/` を自分のスキルディレクトリの兄弟として解決し、存在しない場合は **停止** して不足を報告する。記憶した規則や発明した規則で作業してはならない。
+3. consumer スキルが持ってよいのは手順だけである。consumer スキルの中で定義を再掲するのはメンテナンス欠陥だ。食い違えばこのファイルが勝ち、食い違った文章はユーザーへ報告しなければならない。
+4. 新しい定義は常にこのファイルへ書き、consumer スキルへは書かない。このスキル自体はいかなる操作も実行しない。これらの定義の編集はユーザーの仕事である。
 
 ## Issue folder location
 
-1. The issues folder is `issues/` at the project root: use only this exact folder name; `issue/`, `todos/` or other variants do not count.
+1. issues フォルダはプロジェクトルートの `issues/` である。フォルダ名はこの正確な文字列に限る。`issue/`、`todos/` などの変種は認めない。
 
 ## Templates
 
-Templates live in this skill's own `templates/` folder (resolve the path against the skill directory this file was loaded from)
+テンプレはこのスキル自身の `templates/` フォルダに置く（パスはこのファイルが読み込まれたスキルディレクトリを基準に解決する）
 
-1. The `templates/` folder contains self-contained issue templates; each lists its own frontmatter keys and sections, and its `template-type` key names its kind.
-2. `templates/issue.md` is the base: it holds the sections common to every kind, and it also serves entries that fit neither other kind. The other templates repeat the base's common content on purpose; the sections each adds over the base are that kind's specific interface.
-3. The defined kinds, their templates and what each covers:
+1. `templates/` フォルダには自己完結の issue テンプレが入る。各テンプレは自身の frontmatter キーとセクションを列挙し、`template-type` キーが自身の kind を示す。
+2. `templates/issue.md` が base である。全 kind 共通のセクションを含み、他のどちらの kind にも当てはまらない entry にも使う。他のテンプレは base の共通内容を意図的に複製している。base に対して各テンプレが追加するセクションこそが、その kind 固有のインターフェースである。
+3. 定義済み kind、そのテンプレ、各自がカバーする対象:
 
 | kind | template | covers |
 |---|---|---|
-| dev | `dev.md` | work that changes state (fixing a defect, implementing a request) |
-| research | `research.md` | knowledge acquisition as the goal |
-| base | `issue.md` | entries that fit neither other kind, and entries of unclear nature |
+| dev | `dev.md` | 状態を変える作業（不具合の修正、依頼の実装） |
+| research | `research.md` | 知識の獲得そのものを目的とする作業 |
+| base | `issue.md` | 他のどちらの kind にも当てはまらない entry と、性質が不明な entry |
 
-The table declares what each kind covers; deciding which kind an entry gets is the assigning skill's procedure.
+この表は各 kind のカバー範囲を宣言する。entry にどの kind を割り当てるかの決定は、kind を割り当てる側スキルの手順である。
 
-4. When the kind of a base entry becomes settled later, settling it is a user decision; the entry is then updated by changing its `template-type` key and inserting that kind's specific sections. No skill owns this task yet - until one does, the update is performed on explicit user instruction.
-5. A new entry kind is added by adding a template with its own `template-type` value and a row in this table; consumer skills need no edit beyond the entry router picking the new row up.
-6. The intentional base duplication must be kept in sync: whenever the base or a derived template changes, compare their `## ` section headings and report the differences in both directions.
+4. base entry の kind が後から確定したときは、その確定はユーザー決定である。entry は `template-type` キーの書き換えと、その kind 固有セクションの挿入で更新する。この作業を担うスキルはまだない。担い手が現れるまでは、ユーザーの明示的な指示でのみ更新を行う。
+5. 新しい entry kind は、固有の `template-type` 値を持つテンプレとこの表の行を追加することで導入する。consumer スキルには、kind の振り分けが新しい行を拾う以外の変更は不要である。
+6. base の意図的な複製は同期を保たなければならない。base か派生テンプレが変わるたびに、両者の `## ` セクション見出しを突き合わせ、差分を双方向で報告する。
 
 ## File naming
 
-1. Name the file `<NNNN>-<kebab-slug>.md` with the number zero-padded to 4 digits (e.g. `0012-login-timeout.md`); the slug is a short ASCII kebab-case summary.
-2. The number a file was created with never changes afterwards; renumbering is a user decision.
+1. ファイル名は `<NNNN>-<kebab-slug>.md`。番号は 4 桁ゼロ埋め（例 `0012-login-timeout.md`）、slug は短い ASCII の kebab-case の要約である。
+2. 作成時に付いた番号はその後絶対に変わらない。番号の振り直しはユーザー決定である。
 
 ## frontmatter default values
 
-1. The template is the source of the key list and, inside each placeholder, of the allowed choices. This section is the source of default values. Consumers fill placeholders using the default for that key unless told otherwise; literal keys keep their literal.
-2. Keys and defaults:
+1. キー一覧の正本はテンプレであり、各 placeholder 内の許される choices もテンプレが持つ。既定値の正本はこの節である。consumer は、別段の指示がない限り placeholder にそのキーの既定値を埋める。literal キーは literal を保つ。
+2. キーと既定値:
 
-| key | default at creation | meaning |
+| key | 作成時の既定 | 意味 |
 |---|---|---|
-| title | computed | one line stating the expected end state; short form of the Goal section |
-| status | `open` | allowed choices live in the template placeholder; new choices are added only by editing the template |
-| template-type | each template's own literal | the kind of the entry; set at creation; changing it later is a user decision |
-| created / updated | computed `YYYY-MM-DD` | creation date / date of the last edit |
-| commit | `""` | the commit that carries this issue's changes; choices live in the template placeholder |
-| parent | `""` | path of the parent issue file when this entry is a component of another entry; recorded on the child only, and the set of children is always derived by searching links. `""` means no parent |
-| owner | `""` | the entry's responsible party: a persona name defined outside this file, never named here. `""` means unassigned; consumer skills assign and reassign it autonomously — editing owner never requires a user decision |
+| title | 計算値 | 期待される終端状態を 1 行で示す、Goal セクションの短縮形 |
+| status | `open` | 許される choices はテンプレの placeholder が正本。新しい choices はテンプレ編集によってのみ追加される |
+| template-type | 各テンプレ自身の literal | entry の kind。作成時に設定し、後から変えるのはユーザー決定 |
+| created / updated | 計算値の `YYYY-MM-DD` | 作成日 / 最終編集日 |
+| commit | `""` | この issue の変更を載せる commit。choices はテンプレの placeholder に置く |
+| parent | `""` | この entry が別 entry の構成要素であるときの親 issue ファイルのパス。子側にだけ記録し、子の集合は常に link 検索から導出する。`""` は親なしを表す |
+| owner | `""` | entry の担当者。このファイルの外で定義された persona 名であり、ここで名前は定めない。`""` は未割当を表す。consumer スキルは自律的に割り当てと再割り当てを行ってよい。owner の編集にユーザー決定は不要 |
 
-3. At creation, the computed keys are title, created and updated, plus the number in the file name.
+3. 作成時に計算されるキーは title、created、updated、そしてファイル名の番号である。
 
 ## Status
 
-| status | meaning |
+| status | 意味 |
 |---|---|
-| open | the Goal's end state has not been reached or verified; the entry represents work that can be pursued |
-| done | the Goal's end state has been verified as achieved; the verification lives inside the entry itself |
-| closed | no further work occurs on this entry. It says nothing about whether the Goal was achieved. Reaching it is always a user decision: rejecting an entry, moving its work to child entries, or retiring the record of a done entry |
+| open | Goal の終端状態にまだ到達も検証もされていない。entry は着手可能な作業を表す |
+| done | Goal の終端状態が達成済みと検証された。検証記録は entry 自身の中に載る |
+| closed | この entry では以後作業を行わない。Goal が達成されたか否かは何も主張しない。到達は常にユーザー決定である。entry の却下、作業を子 entry 群へ移すこと、done entry の記録の退役 |
 
-done is evidence-based; closed is bookkeeping-based. A closed entry that never went through done records a decision not to pursue, not a completion.
+done は証拠に基づき、closed は事務に基づく。done を経ずに closed になった entry は、完了ではなく追及をやめる決定を記録する。
 
-done transitions when the entry kind's verification gate is satisfied; the gate is a mechanical check, so an agent may make the transition and must report it. An entry that has child entries is excluded: its done stays a user decision. closed transitions only on explicit user instruction, and the agent may only report the conditions.
+done は entry の kind の検証ゲートが成立したときに遷移する。ゲートは機械的チェックなので、エージェントは遷移してよいが、その場合は報告しなければならない。子 entry を持つ entry は対象外で、その done はユーザー決定のまま残る。closed への遷移はユーザーの明示的な指示でのみ行い、エージェントは条件の報告だけができる。
 
 ## Parent link
 
-- The link lives on the child side only: a child's `parent` key names the path of the parent file. A parent entry holds no child fields.
-- The set of children of any entry is always derived: search all issue files for `parent` values naming that entry's path. Child lists are never stored.
-- File names carry no hierarchy (`File naming`): parent and child files sit side by side in the same folder; hierarchy exists only inside links.
-- Parent and child are independent entries: their statuses move independently. A closed parent with open children is a legal state that reopen and close procedures must report.
-- A parent link is created only when a child is created, only under a parent that is not done or closed, and an entry must never become its own ancestor through links.
+- link は子側にだけ存在する。子の `parent` キーが親ファイルのパスを指す。親 entry は子用のフィールドを持たない。
+- 任意の entry の子の集合は常に導出である。その entry のパスを指す `parent` 値を全 issue ファイルから検索する。子のリストは保存しない。
+- ファイル名は階層を運ばない（`File naming`）。親も子も同じフォルダに並ぶ。階層は link の中にだけ存在する。
+- 親と子は独立した entry である。status は互いに独立に動く。closed の親と open の子が共存するのは合法な状態で、reopen と close の手順はこれを報告しなければならない。
+- parent link を生成できるのは子を作成するときだけで、しかも done でも closed でもない親の下に限る。entry は link をたどって自分の祖先になってはならない。
 
 ## Conversation thread
 
-- The thread is the entry's append-only handoff log: its comments record what was just done to the entry and what the next editor is asked to do. The comment line form and the thread's fixed wordings are interface (`Fixed wording`).
-- Appending is the only write the thread accepts: an existing comment is never edited, reordered or deleted; changing one is a user decision a skill may carry only on explicit instruction.
-- A unit of work appends as many comments as it has outcomes worth carrying: one comment per settled change or surfaced finding is the norm, and several per unit is normal. The unit's comments close with exactly one request comment carrying the fixed request prefix, naming what the next editor is asked to do - written even when the handover itself misses.
-- A comment's author is the persona that performed the work; unlike `owner`, an author may be a throwaway persona, because a comment records who acted, not who is assigned.
-- Comments are never evidence: they satisfy no done gate, carry no stale marker and move no status; they only inform whoever takes the entry next.
-- Which skill appends and what its comments say beyond the request line is consumer procedure.
+- thread は entry の追記専用のハンドオフログである。コメントは、entry に対して今何をしたかと、次の編集者に何を依頼するかを記録する。コメントの行の形と thread の固定文言はインターフェースである（`Fixed wording`）。
+- 追記は thread が受け付ける唯一の書き込みである。既存コメントの編集、並べ替え、削除は絶対に行わない。変更はユーザー決定であり、スキルは明示的な指示を受けたときだけこれを担える。
+- 1 つの作業単位は、残す価値のある成果 1 件につき 1 コメントを追記するのが標準で、1 作業で複数追記するのが普通である。作業単位のコメントは、固定の依頼接頭辞を携えた依頼コメント 1 件で締め、次の編集者に何を依頼するかを書く。この 1 件は、バトン渡し自体が手落ちだった場合でも必ず書く。
+- コメントの筆者は作業を実行した persona である。`owner` と違い、筆者は使い捨て persona でもよい。コメントが記録するのは「誰が行動したか」であり、「誰に割り当てられたか」ではないからだ。
+- コメントは決して証拠にならない。done ゲートを満たさず、stale マーカーを運ばず、status を動かさない。次の担い手に情報を伝えるだけである。
+- どのスキルが追記し、依頼行以外にコメントへ何を書くかは consumer の手順である。
 
 ## Fixed wording
 
-Never omit a template section - where one does not apply, write in it the fixed wording the template specifies for that case instead of removing it; if the template specifies no such wording, use the fallback below.
+テンプレのセクションを決して省略しないこと。当てはまらない場合は、セクションを削除する代わりに、その場合用にテンプレが指定する固定文言を書く。テンプレにそのような文言がない場合は、下記の fallback を使う。
 
-- `Not applicable`: the fallback wording for a section whose template specifies no case wording
-- `stale: pre-reopen record, not evidence for the done gate`: marks a record that predates a reopen, so it no longer counts as done-gate evidence; new evidence written after the reopen replaces it by removing the marker
-- `Blocking Items に列挙された確証のない事項がすべて「ユーザーへの問い合わせにより確定」または「未確定のまま維持」と決定されている`: the fixed Acceptance Criteria item the research template always carries; the wording is interface, so consumer checks may name it verbatim. A research entry cannot pass its done gate while this item is unchecked
-- `- YYYY-MM-DD persona名: comment`: the fixed line form of every conversation-thread comment; the date is the work's date, the name the acting persona's
-- `none`: the wording of a conversation thread that holds no comments
-- `Next: `: the fixed prefix of the request comment that closes a unit of work's comments; its text states what the next editor is asked to do
-- `user: `: the fixed prefix of a blocking-items line that awaits a user decision. Whether an entry waits on no user decision is derived by reading the section at query time; it is never stored as a marker, comment or status, because a stored claim of readiness goes stale on the next edit
+- `Not applicable`: テンプレがケース専用の文言を持たないセクションのための fallback 文言
+- `stale: pre-reopen record, not evidence for the done gate`: reopen より前の記録であり、done ゲートの証拠として数えられないことを示す標識。reopen 以降に書かれた新しい証拠が、このマーカーを除去して置き換える
+- `Blocking Items に列挙された確証のない事項がすべて「ユーザーへの問い合わせにより確定」または「未確定のまま維持」と決定されている`: research テンプレが常に携える固定の Acceptance Criteria 項目。文言そのものがインターフェースなので、consumer のチェックはこの文言をそのまま名指して照合してよい。この項目が unchecked のあいだ、research entry は done ゲートを通過できない
+- `- YYYY-MM-DD persona名: comment`: 会話スレッドの全コメントの固定行形。date は作業の日付、name は行動した persona 名
+- `none`: コメントを 1 件も持たない会話スレッドの文言
+- `Next: `: 作業単位のコメントを締める依頼コメントの固定接頭辞。後続のテキストには次の編集者への依頼内容を書く
+- `user: `: ユーザー決定を待つ blocking items 行の固定接頭辞。entry がユーザー決定を待たないかどうかは、読み取り時に節を読んで導出する。ready を格納した主張は次の編集で古くなるため、マーカー、コメント、status としては絶対に保存しない
 
 ## Invariants
 
-Match the body language to the selected template: write the body in the template's language, regardless of the language of the folder's existing files.
+本文の言語は選択したテンプレに合わせる。本文はテンプレの言語で書き、フォルダ内の既存ファイルの言語に左右されない。
 
-Do not add sections the template lacks; ask the user first and add one only with their approval.
+テンプレにないセクションを追加してはならない。まずユーザーへ尋ね、承認を得たときだけ追加できる。
 
-Frontmatter keys and fixed wordings are the reference interface: consumer procedures may name them directly. Sections are referenced descriptively only, never by exact heading.
+frontmatter キーと固定文言はリファレンスとしてのインターフェースである。consumer の手順はこれらを直接名乗ってよい。entry のセクションは記述的にだけ参照し、正確な見出し文字列では参照しない。
