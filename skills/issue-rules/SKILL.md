@@ -54,6 +54,7 @@ The table declares what each kind covers; deciding which kind an entry gets is t
 | created / updated | computed `YYYY-MM-DD` | creation date / date of the last edit |
 | commit | `""` | the commit that carries this issue's changes; choices live in the template placeholder |
 | parent | `""` | path of the parent issue file when this entry is a component of another entry; recorded on the child only, and the set of children is always derived by searching links. `""` means no parent |
+| owner | `""` | the entry's responsible party: a persona name defined outside this file, never named here. `""` means unassigned; consumer skills assign and reassign it autonomously — editing owner never requires a user decision |
 
 3. At creation, the computed keys are title, created and updated, plus the number in the file name.
 
@@ -77,6 +78,15 @@ done transitions when the entry kind's verification gate is satisfied; the gate 
 - Parent and child are independent entries: their statuses move independently. A closed parent with open children is a legal state that reopen and close procedures must report.
 - A parent link is created only when a child is created, only under a parent that is not done or closed, and an entry must never become its own ancestor through links.
 
+## Conversation thread
+
+- The thread is the entry's append-only handoff log: its comments record what was just done to the entry and what the next editor is asked to do. The comment line form and the thread's fixed wordings are interface (`Fixed wording`).
+- Appending is the only write the thread accepts: an existing comment is never edited, reordered or deleted; changing one is a user decision a skill may carry only on explicit instruction.
+- A unit of work appends as many comments as it has outcomes worth carrying: one comment per settled change or surfaced finding is the norm, and several per unit is normal. The unit's comments close with exactly one request comment carrying the fixed request prefix, naming what the next editor is asked to do - written even when the handover itself misses.
+- A comment's author is the persona that performed the work; unlike `owner`, an author may be a throwaway persona, because a comment records who acted, not who is assigned.
+- Comments are never evidence: they satisfy no done gate, carry no stale marker and move no status; they only inform whoever takes the entry next.
+- Which skill appends and what its comments say beyond the request line is consumer procedure.
+
 ## Fixed wording
 
 Never omit a template section - where one does not apply, write in it the fixed wording the template specifies for that case instead of removing it; if the template specifies no such wording, use the fallback below.
@@ -84,6 +94,9 @@ Never omit a template section - where one does not apply, write in it the fixed 
 - `Not applicable`: the fallback wording for a section whose template specifies no case wording
 - `stale: pre-reopen record, not evidence for the done gate`: marks a record that predates a reopen, so it no longer counts as done-gate evidence; new evidence written after the reopen replaces it by removing the marker
 - `Blocking Items に列挙された確証のない事項がすべて「ユーザーへの問い合わせにより確定」または「未確定のまま維持」と決定されている`: the fixed Acceptance Criteria item the research template always carries; the wording is interface, so consumer checks may name it verbatim. A research entry cannot pass its done gate while this item is unchecked
+- `- YYYY-MM-DD persona名: comment`: the fixed line form of every conversation-thread comment; the date is the work's date, the name the acting persona's
+- `なし`: the wording of a conversation thread that holds no comments
+- `次へ: `: the fixed prefix of the request comment that closes a unit of work's comments; its text states what the next editor is asked to do
 
 ## Invariants
 

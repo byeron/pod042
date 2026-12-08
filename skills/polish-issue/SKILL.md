@@ -17,7 +17,7 @@ description: >-
 
 # polish-issue
 
-**Change the meaning of an entry only where the entry's own text, a user answer, or a source this run actually consulted grounds the change; beyond the improvement table's rows and the `updated` and `title` refreshes, the entry stays byte-for-byte untouched.**
+**Change the meaning of an entry only where the entry's own text, a user answer, or a source this run actually consulted grounds the change; beyond the improvement table's rows, the `updated` and `title` refreshes and the `owner` handover with its conversation-thread comments, the entry stays byte-for-byte untouched.**
 
 Against the named entry this skill offers three operations: an expert-persona review raising candidate changes to the Goal, the Problem items and the Acceptance Criteria; inline definitions making referenced identifiers self-contained; and graded approach options offered to the user when approaches trade off against each other.
 
@@ -36,9 +36,10 @@ Against the named entry this skill offers three operations: an expert-persona re
 
 ## Review the entry as a domain expert
 
-1. Pick from the persona registry the persona whose domain fits the entry, and review the entry through it.
-2. When the registry holds no fitting persona, create one for the review; it is throwaway in this run and joins the registry only when the user approves it by name.
-3. The review raises candidate changes to the Goal, the Problem items and the Acceptance Criteria. Candidates join the audit and are grounded like everything else; a candidate still lacking grounding after the asking is dropped.
+1. Read the entry's `owner` key. When it names a persona defined in the registry, that persona is the reviewer: review the entry through it. `""` means unassigned - item 2 chooses instead. When `owner` names a name the registry does not define, report the mismatch and let item 2 choose; never invoke an undefined name.
+2. Pick from the persona registry the persona whose domain fits the entry, and review the entry through it.
+3. When the registry holds no fitting persona, create one for the review; it is throwaway in this run and joins the registry only when the user approves it by name.
+4. The review raises candidate changes to the Goal, the Problem items and the Acceptance Criteria. Candidates join the audit and are grounded like everything else; a candidate still lacking grounding after the asking is dropped.
 
 ## Build the improvement table before editing
 
@@ -51,7 +52,7 @@ Against the named entry this skill offers three operations: an expert-persona re
 2. When the body names an identifier defined in other material (`0001-...`, 条件A, ...), plan a row adding its short definition at the first occurrence, so the entry can be understood without reading that material. If the first occurrence lies inside text that Apply item 3 forbids touching, plan the definition for the first permitted occurrence.
 3. Before touching the file, write one table row per planned change: the item, its current text, the proposed text, and the grounding - (a) the entry's own sentences that carry the implied meaning, (b) a user answer or explicit instruction recorded in this run, or (c) a live citation: a source this run actually read - another entry in the issues folder, or a primary source named by the entry's Reference section or consulted by the persona review.
 4. A row grounded on a citation restates what the source states and names the source inside the new text (e.g. `0001 の条件A: ...`); a source that cannot be reached is reported, never paraphrased from memory.
-5. When an improvement needs a decision the entry cannot support (which approach, whether the scope widens or narrows), ask the user that decision by name. When the decision is a choice between approaches that trade off against each other, offer the graded options and ask the user to pick one:
+5. When an improvement needs a decision the entry cannot support (which approach, whether the scope widens or narrows), ask the user that decision by name. Before grading, classify the entry's problem under this skill's `Complexity criteria`: an obvious problem leaves no tradeoff to grade - its best-practice row is asked, when asked at all, without graded options; a complex problem grades by how far each option keeps the parts that may change open to later revision; a chaotic problem, reserved by that section for urgent severe bugs, asks only for the shortest fix that makes the entry work, not a graded set. When the decision is a choice between approaches that trade off against each other, offer the graded options and ask the user to pick one:
    - 松 (pine): resources - time, money, people - are unlimited and the outlook is clear: propose the perfect (100%) choice
    - 竹 (bamboo): resources are limited and investigation or implementation feedback may change the plan: propose the better choice (80%)
    - 梅 (plum): only scarce resources and information; propose the shortest path to solving the problem (60%), accepting that the entry then serves more as a foundation for follow-up issues than as the fix itself
@@ -66,9 +67,30 @@ Against the named entry this skill offers three operations: an expert-persona re
 4. Never write to the persona registry during the run; adding a persona is a separate, user-approved act.
 5. In a research entry, when the audit surfaces an unconfirmed assumption or unverified point, add it to the blocking-items section explicitly marked as unconfirmed, per the research template's requirement for that enumeration. The addition records an open question; it changes no meaning, so it is not a table row: state in one sentence the entry text or consulted source that raised the point, and list it in the report. Resolving it is not this skill's task.
 6. Add no section and remove none, never renumber, never rename.
+7. Hand over the baton: when at least one carried or added row was applied, first append this run's comments to the conversation-thread section per rules `Conversation thread`: one comment per settled change or surfaced finding worth carrying, every comment authored by this run's review persona, and the sequence closes with the request comment naming what this run asks the next editor to do. Then choose the next editor of this entry: from the persona registry, the persona whose domain fits the entry's upcoming work - its remaining unchecked Acceptance Criteria and any approach the user picked; the next editor may differ from the review persona. Write that persona's name into `owner`: only registry-defined names qualify, so a review persona the user did not approve into the registry is never an `owner` value. When no defined persona fits the upcoming work, change no `owner` and report the missed handover - the request comment is still written, addressed to whoever takes the entry.
 
 ## Check and deliver
 
-1. After applying, check: compared against the entry text as it was before this run, nothing differs except the items the applied rows name, the `updated` key, and a `title` changed under Apply item 2; every untouchable key and the file name are byte-for-byte unchanged; the set of section headings is exactly what it was; every checked acceptance-criterion item is unchanged, and every unchecked item the table touched is still unchecked; for a research entry, the fixed uncertainty item (rules `Fixed wording`) is still present verbatim - and if it was already absent before this run, that absence is pre-existing: it fails nothing, it is reported under Check item 3, and it is never repaired here; no `{{` marker survives inside any item this run rewrote.
+1. After applying, check: compared against the entry text as it was before this run, nothing differs except the items the applied rows name, the `updated` key, a `title` changed under Apply item 2, an `owner` written under Apply item 7, and the comments appended under Apply item 7 - inside the conversation-thread section every line that existed before this run is byte-for-byte unchanged; every untouchable key and the file name are byte-for-byte unchanged; the set of section headings is exactly what it was; every checked acceptance-criterion item is unchanged, and every unchecked item the table touched is still unchecked; for a research entry, the fixed uncertainty item (rules `Fixed wording`) is still present verbatim - and if it was already absent before this run, that absence is pre-existing: it fails nothing, it is reported under Check item 3, and it is never repaired here; no `{{` marker survives inside any item this run rewrote.
 2. Check the grounding trail: every applied row names its grounding (entry text, user answer, or citation); every citation names a source actually consulted in this run; every inline definition names its source; no persona entered the registry without approval.
-3. Report the file path, the improvement table as applied (meaning rows: before, after, grounding; bookkeeping rows: item and status only), the dropped candidates separately, the persona used or created, and every finding noticed but not changed (spelling, template-conformance, state anomalies: wording-only fixes and structural repairs belong to skills that do not exist yet, and state and record changes to `update-issue`).
+3. Report the file path, the improvement table as applied (meaning rows: before, after, grounding; bookkeeping rows: item and status only), the dropped candidates separately, the entry's problem classification under `Complexity criteria`, the persona used or created, the `owner` handover as applied (previous value, new value and the fit that selected it) or the missed handover, the conversation-thread comments as appended (the request comment among them), and every finding noticed but not changed (spelling, template-conformance, state anomalies, mutually independent concerns that one entry holds - a split candidate: wording-only fixes and structural repairs belong to skills that do not exist yet, state and record changes to `update-issue`, and splitting the entry belongs to `decomp-issue`).
+
+## Complexity criteria
+Complexity can be evaluated on the basis of the Cynefin framework.
+The problems to be solved are classified as follows:
+- obvious
+- complicated
+- complex
+- chaotic
+
+### obvious
+An obvious problem is one in which everything the specification makes plain is simple, and applying the solution shown by best practice alone solves it.
+
+### complicated
+A complicated problem is one that requires analysis to make the better choice: it is handled by evaluating trade-offs on the basis of expert analysis and introducing good practice.
+
+### complex
+A complex problem is one of the complicated problems whose situation fluctuates over time, so the good practice for it changes. In principle it is processed as a complicated problem on the basis of the information available up to that point, and coped with by keeping the places where change can occur in a state open to later improvement.
+
+### chaotic
+A chaotic problem is one in which all prediction is impossible and a makeshift practice is chosen. What is treated as a chaotic problem is a severe bug that must be fixed quickly (the first proposed fix is not necessarily the best, but the fix must be sufficient for things to work). In principle an entry's problem is not classified as chaotic; treating a problem as chaotic is limited to this urgent severe-bug case.

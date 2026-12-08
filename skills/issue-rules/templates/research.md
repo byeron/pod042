@@ -6,6 +6,7 @@ created: {{YYYY-MM-DD}}
 updated: {{YYYY-MM-DD}}
 commit: {{ コミットのhash / 空 }}
 parent: {{ 親 issue ファイルのパス / 空 }}
+owner: {{ 担当者 persona 名 / 空 }}
 ---
 ## Background
 {{ なぜ issue を解決したいか。達成すると何が改善されるか。1-3 文 }}
@@ -40,3 +41,6 @@ parent: {{ 親 issue ファイルのパス / 空 }}
 
 ## Reference
 {{ 参照した資料 / URL。なるべく1次情報を記載する (list) }}
+
+## Conversation Thread
+{{ entry の作業後に担当者が残すコメントの list。行の形は "- YYYY-MM-DD persona名: comment"。決まった変更・発見 1 件につき 1 件で、1 作業の追記は複数件よい。追記群の最後の 1 件は接頭 "次へ: " で次編集者への依頼を書く。追記のみとし、既存の行は修正・削除しない。作成時は "なし" と記載 }}
