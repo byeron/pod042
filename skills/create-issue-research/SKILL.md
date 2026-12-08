@@ -10,7 +10,7 @@ description: >-
 
 **記入と check を行うのは research テンプレの kind 固有セクションだけ。共通パイプラインは create-issue の側に残る。**
 
-## Load the required skills
+## Load the required skills (issue-rules, create-issue)
 
 1. `issue-rules/SKILL.md` と `create-issue/SKILL.md` を読み込む。両方はこのファイルが読み込まれたスキルディレクトリの兄弟として解決し、その定義とパイプラインを文言どおり適用する。
 2. どちらかが欠けていれば **停止** し、不足を報告する。記憶した手順で作業してはならない。
