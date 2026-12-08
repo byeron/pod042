@@ -72,7 +72,7 @@ issue を作成してください: 「ログイン後にセッションが切れ
 0003 が大きいので、独立に着手できる単位に分割して
 ```
 
-磨き上げは open な entry の Goal・Problem・Acceptance Criteria の意味を精緻化する。変更は entry 自身の文・ユーザーの回答・この run が実際に参照した出典で根拠づけられるものだけ。純粋な文章修正・構造の修理（セクション欠落など）・status や検証記録は polish のレーンではない（報告のみ）。run の終わりはバトン渡しになる: 会話スレッドに変更点と `Next: ` による次編集者への依頼が追記され、`owner` に次編集者の persona 名が書かれ、次の run の reviewer になる。自分の判断待ちも引ける: Blocking Items に `user: ` 行を含む entry はあなたを待っており、行がなければ agent 着手の候補 — 待ちゼロは記載ではなく読み取り時に数える。
+磨き上げは open な entry の Goal・Problem・Acceptance Criteria の意味を精緻化する。変更は entry 自身の文・ユーザーの回答・この run が実際に参照した出典で根拠づけられるものだけ。純粋な文章修正・構造の修理（セクション欠落など）・status や検証記録は polish のレーンではない（報告のみ）。run の終わりはバトン渡しになる: 会話スレッドに変更点と `Next: ` による次編集者への依頼が追記され、`owner` に次編集者の persona 名が書かれ、次の run の reviewer になる。自分の判断待ちも引ける: Blocking Items に `user: ` 行を含む entry はあなたを待っており、行がなければ agent 着手の候補 — 待ちゼロは記載ではなく読み取り時に数える。この view は `scripts/entry_triage.sh` にまとめ済み（`user-blocked` / `ready` / `unpolished` / `asks` の 4 subcommand、既定 dir は `issues/`）。
 
 ```text
 0006 は Problem が曖昧で着手できない。Goal を終端状態の表現に直し、AC を課題とアプローチの組に磨いて
@@ -137,6 +137,7 @@ grep -n '^status' issues/*.md  # 作成直後は全て open
 保守者向け資料:
 
 - [docs/test_issue_creation.md](docs/test_issue_creation.md): 作成連鎖の検証手順とテスト課題・プロンプト
+- [docs/draft_lint_proofread.md](docs/draft_lint_proofread.md): 検討草稿（未決定）— proofreading-issue と lint-issue の需要台帳
 - [skills/issue-rules/docs/add_new_template.md](skills/issue-rules/docs/add_new_template.md): テンプレート追加手順と同期検査
 - [skills/issue-rules/docs/sync_entries.md](skills/issue-rules/docs/sync_entries.md): テンプレ変更後に既存 issue へ scan を掛け、挿入だけで現行構造へ寄せる手順（削除・改名は報告のみ）
 - [skills/update-issue/docs/ja.md](skills/update-issue/docs/ja.md)・[skills/decomp-issue/docs/ja.md](skills/decomp-issue/docs/ja.md)・[skills/polish-issue/docs/ja.md](skills/polish-issue/docs/ja.md)・[skills/issue-reviewer-persona/docs/ja.md](skills/issue-reviewer-persona/docs/ja.md): 英語正本の全文直訳
@@ -145,7 +146,10 @@ grep -n '^status' issues/*.md  # 作成直後は全て open
 
 ```text
 docs/
-└── test_issue_creation.md
+├── test_issue_creation.md
+└── draft_lint_proofread.md
+scripts/
+└── entry_triage.sh
 skills/
 ├── create-issue/
 ├── create-issue-dev/
