@@ -24,8 +24,8 @@ description: >-
 ## Load the required skills
 
 いずれの操作の前に、以下のスキルを読む (両方このファイルが読み込まれたスキルディレクトリの兄弟として解決する)
-- `issue-rules/SKILL.md` : その定義を終始適用する。
-- `issue-reviewer-persona/SKILL.md` : reviewer persona の definitions-only registry である。欠落していたら **停止** して欠落した依存を報告すること。記憶した persona で代用しない。
+- `issue-rules/SKILL.md`：その定義を終始適用する。
+- `issue-reviewer-persona/SKILL.md`：reviewer persona の definitions-only registry である。欠落していたら **停止** して欠落した依存を報告すること。記憶した persona で代用しない。
 
 ## Locate the target entry
 

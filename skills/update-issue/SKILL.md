@@ -10,7 +10,7 @@ description: >-
 ## Load the required skills
 
 操作を始める前に必ず、以下のスキルを読む (このファイルが読み込まれたスキルディレクトリの兄弟として解決する)
-- `issue-rules/SKILL.md` : その定義を終始適用する。
+- `issue-rules/SKILL.md`：その定義を終始適用する。
 
 ## Locate the target issue
 
