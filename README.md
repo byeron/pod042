@@ -72,7 +72,7 @@ issue を作成してください: 「ログイン後にセッションが切れ
 0003 が大きいので、独立に着手できる単位に分割して
 ```
 
-磨き上げは open な entry の Goal・Problem・Acceptance Criteria の意味を精緻化する。変更は entry 自身の文・ユーザーの回答・この run が実際に参照した出典で根拠づけられるものだけ。純粋な文章修正・構造の修理（セクション欠落など）・status や検証記録は polish のレーンではない（報告のみ）。
+磨き上げは open な entry の Goal・Problem・Acceptance Criteria の意味を精緻化する。変更は entry 自身の文・ユーザーの回答・この run が実際に参照した出典で根拠づけられるものだけ。純粋な文章修正・構造の修理（セクション欠落など）・status や検証記録は polish のレーンではない（報告のみ）。run の終わりはバトン渡しになる: 会話スレッドに変更点と `次へ: ` による次編集者への依頼が追記され、`owner` に次編集者の persona 名が書かれ、次の run の reviewer になる。
 
 ```text
 0006 は Problem が曖昧で着手できない。Goal を終端状態の表現に直し、AC を課題とアプローチの組に磨いて
@@ -82,14 +82,14 @@ issue を作成してください: 「ログイン後にセッションが切れ
 
 | スキル | 役割 |
 |---|---|
-| `issue-rules` | 定義の正本（フォルダ位置・kind 表・テンプレ 3 種・命名・frontmatter・Status・Parent link・固定文言・Invariant）。単独では起動せず、他スキルが参照する |
+| `issue-rules` | 定義の正本（フォルダ位置・kind 表・テンプレ 3 種・命名・frontmatter・Status・Parent link・Conversation thread・固定文言・Invariant）。単独では起動せず、他スキルが参照する |
 | `issue-reviewer-persona` | レビュー用 persona の definitions-only registry（各 persona は lower-case slug 見出しで domain・character の 2 field。character は entry の決め事に対して作用し実装ではない）。単独では起動せず、レビュー用 lens を求めるスキルが読む。persona の追加・削除はユーザー承認を要する別作業 |
 | `create-issue` | 入口。kind を割当して kind skill へ dispatch。base kind は自前で作成 |
 | `create-issue-dev` | dev kind。検証系 4 セクション（スコープ表・検証コマンド・Before / After Fix）の記入と check |
 | `create-issue-research` | research kind。Conclusion セクションの記入と check |
 | `update-issue` | 既存 entry の更新手順（status 遷移・reopen・stale マーカー・検証記録・blocking item 解決） |
 | `decomp-issue` | open な親の子 entry 群への分割。mapping 表による網羅担保、create 手順の委譲、`parent` 記録 |
-| `polish-issue` | open な entry の意味の磨き上げ。persona レビューで Goal/Problem/AC の候補を出し、improvement table で根拠づけ適用（根拠は entry 本文・ユーザー回答・この run が読んだ出典の 3 種）。参照 identifier のインライン定義と松竹梅の approach 提示を含む。証拠系セクションと checked AC は不変。純文章修正と構造修理は報告のみ（まだ存在しない兄弟 skill の領分） |
+| `polish-issue` | open な entry の意味の磨き上げ。reviewer は entry の `owner`（バトン）から選び、persona レビューで Goal/Problem/AC の候補を出し、improvement table で根拠づけ適用（根拠は entry 本文・ユーザー回答・この run が読んだ出典の 3 種）。参照 identifier のインライン定義と、Complexity criteria（サイネフィン）で組み立てる松竹梅の approach 提示を含む。適用後、会話スレッドに変更点と `次へ: ` 依頼を追記し、`owner` を次編集者へ渡す。証拠系セクションと checked AC は不変。純文章修正・構造修理・1 entry 内の複数課題（分割候補）は報告のみ — 分割の実行は decomp-issue の領分 |
 
 sibling 依存の向きは create 系 ⇄ issue-rules、update-issue → issue-rules、decomp-issue → issue-rules・create-issue、polish-issue → issue-rules・issue-reviewer-persona。循環はない。`issue-reviewer-persona` はレビュー用 persona の definitions-only registry で、手順を持たず単独起動もしない; persona の追加・変更・削除は run の外で行うユーザー承認を要する別作業である。
 
@@ -111,6 +111,7 @@ issue ファイルで機械的に参照される面は frontmatter キーと固�
 | `created` / `updated` | 計算値 `YYYY-MM-DD` | 作成日 / 最終編集日 |
 | `commit` | `""` | この issue の変更を載せる commit の参考記録。done のゲートではない |
 | `parent` | `""` | 親 entry のパス。子側にだけ記録し、子集合は link 検索から導出する。`""` は親なし |
+| `owner` | `""` | entry の担当を示すバトン。値は persona registry で定義された名のみ（`""` は未割当）。consumer が自律的に割り当て・引き継ぎし、編集にユーザー決定は不要。次の run の reviewer はこれを読む |
 
 issues フォルダの位置はプロジェクトルートの `issues/` 固定（`issue/` や `todos/` は不可）で、設定項目はない。
 
