@@ -30,7 +30,7 @@ description: >-
 
 1. ユーザーが entry をパスか番号で名指す。ファイル名頭部の一致で解決する。番号だけで指定された場合は、まず issue-rules `File naming` に従ってフォルダの桁幅にゼロ埋めしてから解決する。一致が 0 件または複数のときに尋ねる。
 2. entry を読み、`template-type` キーから kind を取る。
-3. 磨くのは open な entry だけである。done や closed の entry は報告し、何も変えない。これは、Goal と検証記録が対になっているからだ。片方を書き換えると、もう片方が記録する「実際に何が検証されたか」が黙ってずれる。
+3. 磨くのは open な entry だけである。done や closed の entry は報告し、何も変えない。
 4. 1 つの依頼が複数の entry にまたがるときは、1 つずつ処理し、各々を個別に報告する。
 5. 何も計画する前に、このスキルの証拠系セクションの列挙（Apply item 3: dev の Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research は Conclusion セクション。base はなし）を、その kind の現行テンプレ定義と照合する。
    - 列挙された全セクションが現行テンプレに存在していなければならない
