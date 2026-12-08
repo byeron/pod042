@@ -1,9 +1,8 @@
 ---
 name: create-issue-dev
 description: >-
-  issue 作成のうち dev kind を担う側。`create-issue` が dev に dispatch したときに走る:
-  `create-issue` の共通パイプラインを適用し、続いて dev テンプレの検証系セクションを記入して検証する。
-  入口ではない。kind の割当は `create-issue` の `Choose the kind` 手順にある。
+  `create-issue` が dev に dispatch したときにだけ走る側である。
+  入口ではない。
 ---
 
 # create-issue-dev
