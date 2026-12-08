@@ -28,6 +28,7 @@ description: >-
    - `dev` → `create-issue-dev` の手順をすべて適用する
    - `research` → `create-issue-research` の手順をすべて適用する
    - `base` → 以下の節を実行する (Locate the issue folder、Common pipeline、Common check and deliver)
+   - 割り当てた kind に上記の dispatch 先がない → **停止** する: kind 表に増えた kind を担当するスキルが未導入であることをメンテナンス欠陥として報告し、何も作成しない
 
 ## Locate the issue folder
 
