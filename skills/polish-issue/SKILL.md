@@ -1,9 +1,9 @@
 ---
 name: polish-issue
 description: >-
-  `issues/` に Markdown ファイルで issue を管理しているプロジェクトで、open な entry
-  磨きが必要なときに使う: ユーザーが「issue を磨いて」または「issue を精緻化して」と
-  頼むか、entry が着手できないほど曖昧だ。
+  `issues/` に Markdown ファイルで issue を管理しているプロジェクトで、open な entry が
+  着手できないほど曖昧なとき、またはユーザーが「issue を磨いて」「issue を精緻化して」と
+  依頼するときに使う。
   文章のみの修正には使わない。欠落したセクションや frontmatter キーの修理には
   使わない。status 遷移、reopen、検証記録、Blocking Items の解決には使わない
   （update-issue）。entry の分割には使わない（decomp-issue）。issue の作成には使わない
