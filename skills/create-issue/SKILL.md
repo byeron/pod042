@@ -25,8 +25,8 @@ description: >-
 
 1. `issue-rules` が定める kind の表を読み、entry の性質をカバーする kind を割り当てる。他の二つの kind のどちらもカバーしない場合、または性質が不明な場合は、base を割り当てる。
 2. kind に応じて dispatch する:
-   - `dev` → 兄弟スキル `create-issue-dev` の手順をすべて適用する
-   - `research` → 兄弟スキル `create-issue-research` の手順をすべて適用する
+   - `dev` → `create-issue-dev` の手順をすべて適用する
+   - `research` → `create-issue-research` の手順をすべて適用する
    - `base` → 以下の節を実行する (Locate the issue folder、Common pipeline、Common check and deliver)
 
 ## Locate the issue folder
