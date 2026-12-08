@@ -32,5 +32,13 @@ description: >-
 
 ## Check and deliver
 
-1. entry が着手可能であることを検証する。不具合には再現手順と期待される結果があり、Verification Scope の表は確定済みである。不具合の再現手順が欠けているなら、再現セルにはそのセル用のテンプレの choices のうち否定側を記入し、Before Fix の fallback の固定文言をテンプレの定めどおりに記入し、再現に関する問いをテンプレの Blocking Items placeholder に記録する。その blocking item が存在するときだけ、作成済みファイルを承認する。依頼は期待される結果を述べている。
-2. 次に、完成済みのファイルへ `create-issue` の `Common check and deliver` の各ステップを適用する。
+1. entry が着手可能であることを検証する:
+   - 不具合に再現手順がある
+   - 期待される結果が依頼に述べられている
+   - Verification Scope の表は確定済みである
+2. 再現手順が欠けているなら:
+   - 再現セルにはそのセルの choices のうち否定側を記入する
+   - Before Fix にはテンプレが定める fallback の固定文言を記入する
+   - 再現に関する問いをテンプレの Blocking Items placeholder に記録する
+3. 手順 2 の blocking item が存在するときだけ、作成済みファイルを承認する
+4. 完成済みのファイルへ `create-issue` の `Common check and deliver` の各ステップを適用する
