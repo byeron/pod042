@@ -72,7 +72,7 @@ issue を作成してください: 「ログイン後にセッションが切れ
 0003 が大きいので、独立に着手できる単位に分割して
 ```
 
-磨き上げは open な entry の Goal・Problem・Acceptance Criteria の意味を精緻化する。変更は entry 自身の文・ユーザーの回答・この run が実際に参照した出典で根拠づけられるものだけ。純粋な文章修正・構造の修理（セクション欠落など）・status や検証記録は polish のレーンではない（報告のみ）。run の終わりはバトン渡しになる: 会話スレッドに変更点と `次へ: ` による次編集者への依頼が追記され、`owner` に次編集者の persona 名が書かれ、次の run の reviewer になる。
+磨き上げは open な entry の Goal・Problem・Acceptance Criteria の意味を精緻化する。変更は entry 自身の文・ユーザーの回答・この run が実際に参照した出典で根拠づけられるものだけ。純粋な文章修正・構造の修理（セクション欠落など）・status や検証記録は polish のレーンではない（報告のみ）。run の終わりはバトン渡しになる: 会話スレッドに変更点と `Next: ` による次編集者への依頼が追記され、`owner` に次編集者の persona 名が書かれ、次の run の reviewer になる。自分の判断待ちも引ける: Blocking Items に `user: ` 行を含む entry はあなたを待っており、行がなければ agent 着手の候補 — 待ちゼロは記載ではなく読み取り時に数える。
 
 ```text
 0006 は Problem が曖昧で着手できない。Goal を終端状態の表現に直し、AC を課題とアプローチの組に磨いて
@@ -89,7 +89,7 @@ issue を作成してください: 「ログイン後にセッションが切れ
 | `create-issue-research` | research kind。Conclusion セクションの記入と check |
 | `update-issue` | 既存 entry の更新手順（status 遷移・reopen・stale マーカー・検証記録・blocking item 解決） |
 | `decomp-issue` | open な親の子 entry 群への分割。mapping 表による網羅担保、create 手順の委譲、`parent` 記録 |
-| `polish-issue` | open な entry の意味の磨き上げ。reviewer は entry の `owner`（バトン）から選び、persona レビューで Goal/Problem/AC の候補を出し、improvement table で根拠づけ適用（根拠は entry 本文・ユーザー回答・この run が読んだ出典の 3 種）。参照 identifier のインライン定義と、Complexity criteria（サイネフィン）で組み立てる松竹梅の approach 提示を含む。適用後、会話スレッドに変更点と `次へ: ` 依頼を追記し、`owner` を次編集者へ渡す。証拠系セクションと checked AC は不変。純文章修正・構造修理・1 entry 内の複数課題（分割候補）は報告のみ — 分割の実行は decomp-issue の領分 |
+| `polish-issue` | open な entry の意味の磨き上げ。reviewer は entry の `owner`（バトン）から選び、persona レビューで Goal/Problem/AC の候補を出し、improvement table で根拠づけ適用（根拠は entry 本文・ユーザー回答・この run が読んだ出典の 3 種）。参照 identifier のインライン定義と、Complexity criteria（サイネフィン）で組み立てる松竹梅の approach 提示を含む。適用後、会話スレッドに変更点と `Next: ` 依頼を追記し、`owner` を次編集者へ渡す。証拠系セクションと checked AC は不変。純文章修正・構造修理・1 entry 内の複数課題（分割候補）は報告のみ — 分割の実行は decomp-issue の領分 |
 
 sibling 依存の向きは create 系 ⇄ issue-rules、update-issue → issue-rules、decomp-issue → issue-rules・create-issue、polish-issue → issue-rules・issue-reviewer-persona。循環はない。`issue-reviewer-persona` はレビュー用 persona の definitions-only registry で、手順を持たず単独起動もしない; persona の追加・変更・削除は run の外で行うユーザー承認を要する別作業である。
 

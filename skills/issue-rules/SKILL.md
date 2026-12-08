@@ -95,8 +95,9 @@ Never omit a template section - where one does not apply, write in it the fixed 
 - `stale: pre-reopen record, not evidence for the done gate`: marks a record that predates a reopen, so it no longer counts as done-gate evidence; new evidence written after the reopen replaces it by removing the marker
 - `Blocking Items に列挙された確証のない事項がすべて「ユーザーへの問い合わせにより確定」または「未確定のまま維持」と決定されている`: the fixed Acceptance Criteria item the research template always carries; the wording is interface, so consumer checks may name it verbatim. A research entry cannot pass its done gate while this item is unchecked
 - `- YYYY-MM-DD persona名: comment`: the fixed line form of every conversation-thread comment; the date is the work's date, the name the acting persona's
-- `なし`: the wording of a conversation thread that holds no comments
-- `次へ: `: the fixed prefix of the request comment that closes a unit of work's comments; its text states what the next editor is asked to do
+- `none`: the wording of a conversation thread that holds no comments
+- `Next: `: the fixed prefix of the request comment that closes a unit of work's comments; its text states what the next editor is asked to do
+- `user: `: the fixed prefix of a blocking-items line that awaits a user decision. Whether an entry waits on no user decision is derived by reading the section at query time; it is never stored as a marker, comment or status, because a stored claim of readiness goes stale on the next edit
 
 ## Invariants
 
