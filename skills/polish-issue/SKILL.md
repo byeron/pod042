@@ -41,7 +41,7 @@ description: >-
 
 ## Review the entry as a domain expert
 
-1. entry の `owner` キーを読む。それが registry で定義されている persona を名指しているなら、その persona を通して entry をレビューする。`""` は未割当を意味し、その場合は item 2 が選ぶ。`owner` の名指す名が registry に定義されていないなら、不一致を報告して item 2 に選ばせる。定義されていない名は呼び出せない。
+1. entry の `owner` キーを読む。それが registry で定義されている persona を名指しているなら、その persona を通して entry をレビューする。`""` は未割当を意味し、その場合はこの節の item 2 が選ぶ。`owner` の名指す名が registry に定義されていないなら、不一致を報告してこの節の item 2 に選ばせる。定義されていない名は呼び出せない。
 2. persona registry の中で専門領域が entry に適合する persona を選び、その persona を通して entry をレビューする。
 3. registry に適合する persona がいないときは、レビューのために 1 つ作成する。作成した persona はこの run 内の使い捨てであり、ユーザーがその名を挙げて承認した場合にのみ registry に加わる。
 4. レビューは Goal、Problem 項目、Acceptance Criteria への変更候補を提起する。候補は他のすべての変更と同じ根拠づけ要求の対象である。尋ねた後も根拠づけが残らない候補は却下される。
