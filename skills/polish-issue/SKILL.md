@@ -1,14 +1,10 @@
 ---
 name: polish-issue
 description: >-
-  プロジェクトがリポジトリ内のフォルダ（issues/）に Markdown ファイルとして issue を
-  管理していて、既存の open な entry を意味のレベルで磨く必要があるときに使う:
-  ユーザーが「issue を磨いて」「issue を磨き上げて」または「issue を精緻化して」と
-  頼むか、その Goal、Problem 項目または Acceptance Criteria が着手できないほど曖昧だ。
-  意味を変える改善のみ。Goal、Problem 項目、Acceptance Criteria の expert-persona レビュー
-  による審査、本文が他の資料から借用した識別子に対する自己完結のインライン定義、approach が
-  互いにトレードオフのときにユーザーへ提示する段階付きの approach 選択肢。しかも変更は
-  entry 自身の本文、ユーザー回答、この run が実際に参照した出典によってのみ根拠づけられる。
+  `issues/` に Markdown ファイルで issue を管理しているプロジェクトで、既存の open な entry を
+  意味のレベルで磨く必要があるときに使う: ユーザーが「issue を磨いて」「issue を磨き上げて」
+  または「issue を精緻化して」と頼むか、その Goal、Problem 項目または Acceptance Criteria が
+  着手できないほど曖昧だ。
   意味を変えない文章のみの修正には使わない。欠落したセクションや frontmatter キーの修理には
   使わない。status 遷移、reopen、検証記録、Blocking Items 項目の解決には使わない
   （update-issue）。entry の分割には使わない（decomp-issue）。issue の作成には使わない
