@@ -19,7 +19,7 @@ description: >-
 
 ## Confirm the kind
 
-1. `create-issue` の `Choose the kind` 手順に従って entry の kind を割り当てる。結果が dev でないなら、**停止** して entry を `create-issue` に戻す。このスキルは他の kind のために決して働かない。
+1. `create-issue` の `Choose the kind` 手順の項目 1 に従って entry の kind を割り当てる。結果が dev でないなら、**停止** して entry を `create-issue` に戻す。このスキルは他の kind のために決して働かない。
 
 ## Run the common pipeline
 
