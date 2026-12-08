@@ -1,96 +1,96 @@
 ---
 name: polish-issue
 description: >-
-  Use when the project manages issues as Markdown files in a repository folder (issues/) and an
-  existing open entry should be refined in meaning: the user asks to "issue を磨いて",
-  "issue を磨き上げて" or "issue を精緻化して", or its Goal, Problem items or Acceptance
-  Criteria are too vague to execute. Meaning-changing improvements only - an expert-persona
-  review of the Goal, Problem items and Acceptance Criteria, self-contained inline definitions
-  for identifiers the body borrows from other material, and graded approach options offered to
-  the user - and only where the entry's own text, a user answer, or a source this run actually
-  consulted grounds the change. Not for wording-only fixes that change no meaning, not for
-  repairing missing sections or frontmatter keys, not for status transitions, reopens,
-  verification records or blocking-item resolution (update-issue), not for splitting entries
-  (decomp-issue), not for creating issues (create-issue), and not for GitHub or external
-  trackers.
+  プロジェクトがリポジトリ内のフォルダ（issues/）に Markdown ファイルとして issue を
+  管理していて、既存の open な entry を意味のレベルで磨く必要があるときに使う:
+  ユーザーが「issue を磨いて」「issue を磨き上げて」または「issue を精緻化して」と
+  頼むか、その Goal、Problem 項目または Acceptance Criteria が着手できないほど曖昧だ。
+  意味を変える改善のみ。Goal、Problem 項目、Acceptance Criteria の expert-persona レビュー
+  による審査、本文が他の資料から借用した識別子に対する自己完結のインライン定義、approach が
+  互いにトレードオフのときにユーザーへ提示する段階付きの approach 選択肢。しかも変更は
+  entry 自身の本文、ユーザー回答、この run が実際に参照した出典によってのみ根拠づけられる。
+  意味を変えない文章のみの修正には使わない。欠落したセクションや frontmatter キーの修理には
+  使わない。status 遷移、reopen、検証記録、Blocking Items 項目の解決には使わない
+  （update-issue）。entry の分割には使わない（decomp-issue）。issue の作成には使わない
+  （create-issue）。GitHub や外部トラッカーには使わない。
 ---
 
 # polish-issue
 
-**Change the meaning of an entry only where the entry's own text, a user answer, or a source this run actually consulted grounds the change; beyond the improvement table's rows, the `updated` and `title` refreshes and the `owner` handover with its conversation-thread comments, the entry stays byte-for-byte untouched.**
+**entry 自身の本文、ユーザー回答、またはこの run が実際に参照した出典によって根拠づけられた場所でだけ entry の意味を変える変更を行い、improvement table の行、`updated` と `title` の更新、およびその会話スレッドコメントを含む `owner` のバトン渡しを除いて、entry はバイト単位で不変のまま保たれる。**
 
-Against the named entry this skill offers three operations: an expert-persona review raising candidate changes to the Goal, the Problem items and the Acceptance Criteria; inline definitions making referenced identifiers self-contained; and graded approach options offered to the user when approaches trade off against each other.
+このスキルは名指しされた entry に対して 3 つの操作を提供する。Goal、Problem 項目、Acceptance Criteria への変更候補を提起する expert-persona レビュー、参照された識別子を自己完結させるインライン定義、approach が互いにトレードオフになるときにユーザーへ提示する段階付きの approach 選択肢。
 
 ## Load the required skills (issue-rules, issue-reviewer-persona)
 
-1. Read the sibling skill `issue-rules` before any action and apply its definitions throughout.
-2. Read the sibling skill `issue-reviewer-persona`, a definitions-only registry of reviewer personas; if it is missing, **stop** and report the missing dependency - do not substitute remembered personas.
+1. いずれの操作の前に、兄弟スキル `issue-rules` を読み、その定義を終始適用する。
+2. 兄弟スキル `issue-reviewer-persona` を読む。これは reviewer persona の definitions-only registry である。欠落していたら、**停止**して欠落した依存を報告すること。記憶した persona で代用しない。
 
 ## Locate the target entry
 
-1. The user names the entry (a path or a number, resolved by file-name prefix; pad a bare number to the folder's digit width first, per rules `File naming`; ask when zero or several files match).
-2. Read the entry and take its kind from the `template-type` key.
-3. Only an open entry is polished: report a done or closed entry and change nothing. Its Goal and its evidence belong together, and rewording one silently rewrites what the other verified.
-4. When one request spans several entries, process them one at a time and report each one separately.
-5. Before planning anything, reconcile this skill's evidence-section enumeration (Apply item 3: dev's Verification Scope table and the Verification Commands, Before Fix and After Fix sections; research: the Conclusion section; base: none) against that kind's current template definition: every enumerated section must exist in the current template, and every template section that records verification of the goal - verification output, transcripts, or conclusions - must be enumerated. Record sections that are not verification of the goal (a list of files touched, a list of consulted material) are outside this reconciliation. If either direction fails, this skill's text has drifted from the template: stop, report the mismatch and ask the user which is current; edit nothing before an answer.
+1. ユーザーが entry を名指す（パスか番号。ファイル名頭部の一致で解決する。むき出しの番号はまず issue-rules `File naming` に従ってフォルダの桁幅にゼロ埋めしてから解決し、一致が 0 件または複数のときに尋ねる）。
+2. entry を読み、`template-type` キーから kind を取る。
+3. 磨くのは open な entry だけである。done や closed の entry は報告し、何も変えない。その Goal とその証拠は一体であり、一方の書き換えはもう一方が検証した内容を黙って書き換えてしまう。
+4. 1 つの依頼が複数の entry にまたがるときは、1 つずつ処理し、各々を個別に報告する。
+5. 何も計画する前に、このスキルの証拠系セクションの列挙（Apply item 3: dev の Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research は Conclusion セクション。base はなし）を、その kind の現行テンプレ定義と照合する。列挙された全セクションが現行テンプレに存在していなければならず、Goal の検証を記録する現行テンプレの全セクション（検証出力、文字起こし、結論）も列挙されていなければならない。Goal の検証を記録しないセクション（触れたファイルのリスト、参照した資料のリスト）はこの照合の対象外である。いずれかの方向が失敗するなら、このスキルのテキストはテンプレからずれている。停止し、不一致を報告して、どちらが現在正しいのかユーザーに尋ねること。回答の前に何も編集しない。
 
 ## Review the entry as a domain expert
 
-1. Read the entry's `owner` key. When it names a persona defined in the registry, that persona is the reviewer: review the entry through it. `""` means unassigned - item 2 chooses instead. When `owner` names a name the registry does not define, report the mismatch and let item 2 choose; never invoke an undefined name.
-2. Pick from the persona registry the persona whose domain fits the entry, and review the entry through it.
-3. When the registry holds no fitting persona, create one for the review; it is throwaway in this run and joins the registry only when the user approves it by name.
-4. The review raises candidate changes to the Goal, the Problem items and the Acceptance Criteria. Candidates join the audit and are grounded like everything else; a candidate still lacking grounding after the asking is dropped.
+1. entry の `owner` キーを読む。それが registry で定義されている persona を名指しているなら、その persona が reviewer である。それを通して entry をレビューする。`""` は未割当を意味し、item 2 が代わりに選ぶ。`owner` が registry が定義していない名を名指しているなら、不一致を報告して item 2 に選ばせる。定義されていない名を呼び出してはならない。
+2. persona registry から、専門領域が entry に適合する persona を選び、それを通して entry をレビューする。
+3. registry に適合する persona がいないときは、レビューのために 1 つ作成する。作成した persona はこの run 内の使い捨てであり、ユーザーが名指しで承認した場合にのみ registry に加わる。
+4. レビューは Goal、Problem 項目、Acceptance Criteria への変更候補を提起する。候補は審査に加えられ、他のすべてと同じく根拠づけを必要とする。尋ねた後も根拠づけが欠けている候補は却下される。
 
 ## Build the improvement table before editing
 
-1. Audit the following against the kind's template guidance - the guidance text of the templates that rules `Templates` points to, exactly as it stands at audit time, never a remembered copy:
-   - the Goal
-   - the Background
-   - every Problem item
-   - every Acceptance Criterion item (checked items are records: they may be accounted for but never rewritten)
-   Add the persona's candidates to the same audit. The Background is audited to supply grounding; it is never a rewrite target (Apply item 1), though inline-definition insertions (item 2) may still land inside it.
-2. When the body names an identifier defined in other material (`0001-...`, 条件A, ...), plan a row adding its short definition at the first occurrence, so the entry can be understood without reading that material. If the first occurrence lies inside text that Apply item 3 forbids touching, plan the definition for the first permitted occurrence.
-3. Before touching the file, write one table row per planned change: the item, its current text, the proposed text, and the grounding - (a) the entry's own sentences that carry the implied meaning, (b) a user answer or explicit instruction recorded in this run, or (c) a live citation: a source this run actually read - another entry in the issues folder, or a primary source named by the entry's Reference section or consulted by the persona review.
-4. A row grounded on a citation restates what the source states and names the source inside the new text (e.g. `0001 の条件A: ...`); a source that cannot be reached is reported, never paraphrased from memory.
-5. When an improvement needs a decision the entry cannot support (which approach, whether the scope widens or narrows), ask the user that decision by name. Before grading, classify the entry's problem under this skill's `Complexity criteria`: an obvious problem leaves no tradeoff to grade - its best-practice row is asked, when asked at all, without graded options; a complex problem grades by how far each option keeps the parts that may change open to later revision; a chaotic problem, reserved by that section for urgent severe bugs, asks only for the shortest fix that makes the entry work, not a graded set. When the decision is a choice between approaches that trade off against each other, offer the graded options and ask the user to pick one:
-   - 松 (pine): resources - time, money, people - are unlimited and the outlook is clear: propose the perfect (100%) choice
-   - 竹 (bamboo): resources are limited and investigation or implementation feedback may change the plan: propose the better choice (80%)
-   - 梅 (plum): only scarce resources and information; propose the shortest path to solving the problem (60%), accepting that the entry then serves more as a foundation for follow-up issues than as the fix itself
-   Record the answer as the row's grounding. A row still lacking its grounding after the asking is dropped: the item stays as it is and is reported.
-6. Every original Problem item and every original unchecked Acceptance Criterion item is accounted for in the table exactly once as carried (kept or rewritten), split (one row naming the split children), or untouched (a bookkeeping row with no proposed text and no grounding); an original item never disappears. Checked acceptance-criterion items are not rows: they stay in the entry untouched (Apply item 3). A candidate dropped under item 5 is not a row either - the item stays as it is, an original item under a dropped candidate is accounted for as untouched, and the dropped candidate is reported under Check item 3. A new item is added only through its own row with its own grounding.
+1. 以下を、kind のテンプレ指針（issue-rules `Templates` が指すテンプレの指針本文）に対して審査する。審査時点に存在するそのままの形であり、記憶したコピーではない:
+   - Goal
+   - Background
+   - すべての Problem 項目
+   - すべての Acceptance Criteria 項目（checked 項目は記録である。計上されても書き換えられることはない）
+   persona の候補も同じ審査に加える。Background は根拠づけを供給するために審査される。書き換え対象では決してない（Apply item 1）が、インライン定義の挿入（item 2）は中に着地してよい。
+2. 本文が他の資料で定義されている識別子（`0001-...`、条件A、...）を名指しているとき、その資料を読まずに entry を理解できるように、初出の箇所に短い定義を追加する行を計画する。初出が Apply item 3 の触ることを禁じるテキストの中にあるなら、定義を最初に許される箇所に計画する。
+3. ファイルに触れる前に、計画した変更 1 件につき table に 1 行書く。項目、その現在の文言、提案文言、そして根拠づけ。根拠づけは (a) 暗示された意味を載せている entry 自身の文、(b) この run に記録されたユーザー回答または明示的な指示、(c) 直接引用（この run が実際に読んだ出典。issues フォルダ内の別の entry、entry の Reference セクションが名指すか persona レビューが参照した一次情報）のいずれかである。
+4. 引用で根拠づける行は、出典が述べる内容を再掲し、新しい本文の中で出典を名指す（例 `0001 の条件A: ...`）。到達できない出典は報告し、記憶から言い換えない。
+5. 改善が entry だけでは支持できない決定を必要とするとき（どの approach か、範囲を広げるか狭めるか）、その決定を名指してユーザーに尋ねる。段階付けの前に、entry の問題をこのスキルの `Complexity criteria` で分類する。obvious な問題には段階付けるトレードオフが残らない。best practice の行は、尋ねられるにせよ段階付き選択肢なしで尋ねられる。complex な問題は、変わりうる箇所を後の改訂に対して開いた状態に各選択肢がどこまで保つかで段階付けられる。chaotic な問題は、その節が緊急重大バグに限定して用いるもので、entry が動く最短の修正だけを尋ねる。段階付き選択肢の組ではない。決定が互いにトレードオフになる approach 同士の選択であるとき、段階付き選択肢を提示してユーザーに 1 つを選ばせる:
+   - 松 (pine): リソース（時間、金、人員）が無制限で見通しが明確である。完璧（100%）の選択を提案する
+   - 竹 (bamboo): リソースに限りがあり、調査や実装のフィードバックで計画が変わりうる。より良い選択（80%）を提案する
+   - 梅 (plum): 希少なリソースと情報しかない。問題解決への最短経路を提案する（60%）。entry はその場合、修正そのものよりも後続 issue の基盤として働くことを受け入れる
+   回答はその行の根拠づけとして記録する。尋ねた後も根拠づけが欠けている行は却下される。項目はそのまま残り、報告される。
+6. すべての元の Problem 項目と、元の unchecked な Acceptance Criteria 項目のすべては、table に carried（保持か書き換え）、split（分割で生じた子項目を名指す 1 行）、untouched（提案文言も根拠づけもない bookkeeping 行）のいずれかとしてちょうど 1 度計上される。元の項目は決して消えない。checked な Acceptance Criteria 項目は行ではない。entry にそのまま触れずに残る（Apply item 3）。item 5 で却下された候補も行ではない。項目はそのまま残り、却下された候補下の元の項目は untouched として計上され、却下された候補は Check item 3 で報告される。新しい項目は、独自の根拠づけを持つ独自の行でのみ追加する。
 
 ## Apply the table
 
-1. Rewrite only the items the table names, with the table's proposed text; the Background is never rewritten - only inline-definition insertions may land inside it. Where a rewrite row and an inline-definition row name the same text, apply the rewrite first and place the definition against the rewritten text. Refresh `updated` only if at least one carried or added row was actually applied; bookkeeping rows and dropped candidates never trigger it.
-2. Change `title` only when the Goal changed, so that it stays the short form of the Goal (rules `frontmatter default values`).
-3. Never touch: `status`, `created`, `commit`, `parent`, `template-type`; the file name and number; the kind's evidence sections and their fixed wordings (dev: the Verification Scope table and the Verification Commands, Before Fix and After Fix sections; research: the Conclusion section; base: none); the Target Files and Reference sections - they record what the entry worked on and consulted, and a meaning-polishing run changes neither; any checked acceptance-criterion item and its sub-items - a checked item is a record of verified work; a research entry's fixed uncertainty item (rules `Fixed wording`), and if it is already absent before this run it stays absent (a report-only finding, never an addition).
-4. Never write to the persona registry during the run; adding a persona is a separate, user-approved act.
-5. In a research entry, when the audit surfaces an unconfirmed assumption or unverified point, add it to the blocking-items section explicitly marked as unconfirmed, per the research template's requirement for that enumeration. Likewise, when a Build item 5 question leaves the run without an answer, add the open decision to the blocking-items section as a line carrying the fixed `user: ` prefix (rules `Fixed wording`), phrased as the decision still open and what it blocks; an answered decision never becomes such a line. The same record-only rule governs both additions: not a table row, one sentence naming what raised it, listed in the report, and resolving the item is never this skill's task.
-6. Add no section and remove none, never renumber, never rename.
-7. Hand over the baton: when at least one carried or added row was applied, first append this run's comments to the conversation-thread section per rules `Conversation thread`: one comment per settled change or surfaced finding worth carrying, every comment authored by this run's review persona, and the sequence closes with the request comment naming what this run asks the next editor to do. Then choose the next editor of this entry: from the persona registry, the persona whose domain fits the entry's upcoming work - its remaining unchecked Acceptance Criteria and any approach the user picked; the next editor may differ from the review persona. Write that persona's name into `owner`: only registry-defined names qualify, so a review persona the user did not approve into the registry is never an `owner` value. When no defined persona fits the upcoming work, change no `owner` and report the missed handover - the request comment is still written, addressed to whoever takes the entry.
+1. table が名指す項目だけを、table の提案文言で書き換える。Background は決して書き換えない。中に着地してよいのはインライン定義の挿入だけである。書き換え行とインライン定義行が同じテキストを名指すとき、書き換えを先に適用し、定義を書き換え後のテキストに対して置く。`updated` の更新は、carried または added の行が実際に 1 つ以上適用されたときにだけ行う。bookkeeping 行と却下された候補は更新の引き金にならない。
+2. `title` は Goal が変わったときだけ変え、Goal の短縮形のままでいられるようにする（issue-rules `frontmatter default values`）。
+3. 決して触らない: `status`、`created`、`commit`、`parent`、`template-type`。ファイル名と番号。kind の証拠系セクションとその固定文言（dev: Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research: Conclusion セクション。base: なし）。Target Files セクションと Reference セクション。これらは entry が作業した対象と参照した資料の記録であり、意味を磨く run はどちらも変えない。checked な Acceptance Criteria 項目とその下位項目。checked 項目は検証済み作業の記録である。research entry の固定不確実項目（issue-rules `Fixed wording`）。そしてこの run の前にすでに欠落しているなら欠落のままにする（報告のみの所見であり、追加では決してない）。
+4. run の途中で persona registry へ決して書き込まない。persona の追加はユーザー承認を要する別作業である。
+5. research entry において、審査が未確認の仮定や未検証の点を顕在化させたら、research テンプレのその列挙に対する要求に従い、それを未確認と明示したうえで Blocking Items セクションに加える。同様に、Build item 5 の問いが答えのないまま run を出るとき、未解決の決定を Blocking Items セクションに固定の接頭辞 `user: `（issue-rules `Fixed wording`）を携えた行として加え、まだ決まっていない決定とそれが止めているものを言い回しに書く。答えられた決定がそのような行になることはない。両方の追加には同じ記録専用規則が及ぶ。table の行にしないこと、提起したものを 1 文で名指すこと、報告に載せること、そして項目の解消はこのスキルの任務ではない。
+6. セクションを追加せず削除せず、連番を決して振り直しせず、決して改名しない。
+7. バトンを渡す: carried または added の行が実際に 1 つ以上適用されたとき、まず issue-rules `Conversation thread` に従ってこの run のコメントを会話スレッドセクションに追記する。運ぶ価値のある確定した変更または顕在化した発見 1 件につき 1 コメント。全コメントの筆者はこの run のレビュー persona であり、追記列は、この run が次の編集者にやってほしいことを名指す依頼コメントで締める。次に、この entry の次の編集者を選ぶ。persona registry から、entry の今後の作業（残っている unchecked の Acceptance Criteria とユーザーが選んだ approach）に専門領域が適合する persona を選ぶ。次の編集者はレビュー persona と異なってよい。その persona の名を `owner` に書く。registry で定義された名だけが該当するので、ユーザーが registry へ承認しなかったレビュー persona は `owner` の値には決してならない。今後の作業に適合する定義済み persona がいないとき、`owner` を変えず、渡せなかったバトン渡しを報告する。依頼コメントは依然として書き込まれ、entry を引き取る者宛てに残る。
 
 ## Check and deliver
 
-1. After applying, check: compared against the entry text as it was before this run, nothing differs except the items the applied rows name, the `updated` key, a `title` changed under Apply item 2, a blocking item appended under Apply item 5, an `owner` written under Apply item 7, and the comments appended under Apply item 7 - inside the conversation-thread section every line that existed before this run is byte-for-byte unchanged; every untouchable key and the file name are byte-for-byte unchanged; the set of section headings is exactly what it was; every checked acceptance-criterion item is unchanged, and every unchecked item the table touched is still unchecked; for a research entry, the fixed uncertainty item (rules `Fixed wording`) is still present verbatim - and if it was already absent before this run, that absence is pre-existing: it fails nothing, it is reported under Check item 3, and it is never repaired here; no `{{` marker survives inside any item this run rewrote.
-2. Check the grounding trail: every applied row names its grounding (entry text, user answer, or citation); every citation names a source actually consulted in this run; every inline definition names its source; no persona entered the registry without approval.
-3. Report the file path, the improvement table as applied (meaning rows: before, after, grounding; bookkeeping rows: item and status only), the dropped candidates separately, the entry's problem classification under `Complexity criteria`, the persona used or created, the `owner` handover as applied (previous value, new value and the fit that selected it) or the missed handover, the conversation-thread comments as appended (the request comment among them), and every finding noticed but not changed (spelling, template-conformance, state anomalies, mutually independent concerns that one entry holds - a split candidate: wording-only fixes and structural repairs belong to skills that do not exist yet, state and record changes to `update-issue`, and splitting the entry belongs to `decomp-issue`).
+1. 適用後、チェックする。この run 前の entry テキストと比較して、差分があるのは適用された行が名指す項目、`updated` キー、Apply item 2 で変えた `title`、Apply item 5 で追記した Blocking Items 項目、Apply item 7 で書いた `owner`、Apply item 7 で追記したコメントだけだ。会話スレッドセクションの中では、この run 前から存在したすべての行がバイト単位で不変である。触れないすべてのキーとファイル名はバイト単位で不変である。セクション見出しの集合は以前とぴったり同じである。すべての checked な Acceptance Criteria 項目は不変であり、table が触れたすべての unchecked 項目は依然 unchecked である。research entry なら、固定不確実項目（issue-rules `Fixed wording`）が依然として逐語で存在する。そしてこの run の前にすでに欠落していたなら、その欠落は既存のものである。何も失敗させず、Check item 3 で報告され、ここで修理されることはない。この run が書き換えたどの項目の中にも `{{` マーカーは残存していない。
+2. 根拠づけの連鎖をチェックする。適用したすべての行が根拠づけを名指す（entry 本文、ユーザー回答、または引用）。すべての引用はこの run で実際に参照した出典を名指す。すべてのインライン定義がその出典を名指す。承認なしに persona が registry に入っていない。
+3. ファイルパス、適用後の improvement table（意味の行：変更前、変更後、根拠づけ。bookkeeping 行：項目と状態のみ）、却下された候補は分けて、`Complexity criteria` に基づく entry の問題の分類、使用または作成した persona、適用された `owner` のバトン渡し（前の値、新しい値、選定根拠となった適合）または渡せなかったバトン渡し、追記された会話スレッドのコメント（依頼コメントを含む）、そして気づいたが変更しなかったすべての所見を報告する（綴り、テンプレ準拠、状態の異常、1 つの entry が抱える相互に独立な懸念、すなわち分割候補。文章のみの修正と構造的修理はまだ存在しないスキルの領域、状態と記録の変更は `update-issue` の領域、entry の分割は `decomp-issue` の領域）。
 
 ## Complexity criteria
-Complexity can be evaluated on the basis of the Cynefin framework.
-The problems to be solved are classified as follows:
+複雑さは Cynefin フレームワークに基づいて評価できる。
+解決すべき問題は以下に分類される:
 - obvious
 - complicated
 - complex
 - chaotic
 
 ### obvious
-An obvious problem is one in which everything the specification makes plain is simple, and applying the solution shown by best practice alone solves it.
+obvious な問題は、仕様が明白にするすべてが単純で、best practice が示す解決策を適用するだけで解決する問題である。
 
 ### complicated
-A complicated problem is one that requires analysis to make the better choice: it is handled by evaluating trade-offs on the basis of expert analysis and introducing good practice.
+complicated な問題は、より良い選択のために分析を必要とする問題である。専門家分析に基づいてトレードオフを評価し、good practice を導入することで対処される。
 
 ### complex
-A complex problem is one of the complicated problems whose situation fluctuates over time, so the good practice for it changes. In principle it is processed as a complicated problem on the basis of the information available up to that point, and coped with by keeping the places where change can occur in a state open to later improvement.
+complex な問題は、complicated な問題のうち時間で状況が変動し、それゆえ good practice が変化するものである。原則としてはその時点までに入手可能な情報に基づいて complicated な問題として処理され、変化が起こりうる箇所を後の改善に対して開いた状態に保つことで対処する。
 
 ### chaotic
-A chaotic problem is one in which all prediction is impossible and a makeshift practice is chosen. What is treated as a chaotic problem is a severe bug that must be fixed quickly (the first proposed fix is not necessarily the best, but the fix must be sufficient for things to work). In principle an entry's problem is not classified as chaotic; treating a problem as chaotic is limited to this urgent severe-bug case.
+chaotic な問題は、あらゆる予測が不可能で、場当たり的な practice が選択される問題である。chaotic として扱われる対象は、速やかに修正すべき重大なバグである（最初に提案された修正は必ずしも最良ではないが、ものが動くには十分な修正である必要がある）。原則として entry の問題を chaotic に分類せず、問題を chaotic として扱うことはこの緊急重大バグの場合に限る。
