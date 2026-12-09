@@ -32,7 +32,7 @@ description: >-
 2. entry を読み、`template-type` キーから kind を取る。
 3. 磨くのは open な entry だけである。done や closed の entry は報告し、何も変えない。
 4. 1 つの依頼が複数の entry にまたがるときは、1 つずつ処理し、各々を個別に報告する。
-5. 計画を始める前に、このスキルの証拠系セクションの列挙（Apply item 3: dev の Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research は Conclusion セクション。base はなし）を、その kind の現行テンプレ定義と照合する。
+5. 計画を始める前に、このスキルの証拠系セクションの列挙（Guards item 2: dev の Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research は Conclusion セクション。base はなし）を、その kind の現行テンプレ定義と照合する。
    - 列挙された全セクションが現行テンプレに存在する必要がある
    - Goal の検証を記録する現行テンプレの全セクション（検証出力、文字起こし、結論）も列挙されている必要がある
    - Goal の検証を記録しないセクション（触れたファイルのリスト、参照した資料のリスト）はこの照合の対象外である
@@ -60,7 +60,7 @@ description: >-
 ### Rows
 1. 本文が他の資料で定義されている識別子（`0001-...`、条件A、...）を名指しているとき、
    その資料を読まずに entry を理解できるように、初出の箇所に短い定義を追加する行を計画する。
-   初出が Apply item 3 の触ることを禁じるテキストの中にあるなら、定義を最初に許される箇所に計画する。
+   初出が Guards item 2 の触ることを禁じるテキストの中にあるなら、定義を最初に許される箇所に計画する。
 2. ファイルに触れる前に、計画した変更 1 件につき table に 1 行書く。
    行の中身は、項目、その現在の文言、提案文言、そして根拠づけである。
    根拠づけは次のいずれかである。
@@ -84,44 +84,48 @@ description: >-
    - split: 分割で生じた子項目を名指す 1 行
    - untouched: 提案文言も根拠づけもない bookkeeping 行
    元の項目は決して消えない。
-   checked な Acceptance Criteria 項目は行ではない。entry にそのまま触れずに残る（Apply item 3）。
+   checked な Acceptance Criteria 項目は行ではない。entry にそのまま触れずに残る（Guards item 2）。
    Rows item 4 で却下された候補も行ではない。項目はそのまま残り、却下された候補がカバーしていた元の項目は untouched として計上され、却下された候補は Check item 3 で報告される。
    新しい項目は、その項目専用の行と専用の根拠づけを持ってだけ追加できる。
 
 ## Apply the table
 
+### Mapping
 table の行から entry への操作の対応は次のとおり（規則の正本は各項目にある）:
-- 書き換え行とインライン定義行: 名指された項目の文言の変更（item 1）
+- 書き換え行とインライン定義行: 名指された項目の文言の変更（Edits item 1）
 - added 行: 項目の追加（Accounting item 1）
 - carried（保持）と bookkeeping 行: なし
-- 行からこない変更: `updated`、`title`、Blocking Items、会話スレッドのコメントと `owner`（items 1、2、5、7）
+- 行からこない変更: `updated`、`title`、Blocking Items、会話スレッドのコメントと `owner`（Edits items 1〜4）
 
+### Edits
 1. table が名指す項目だけを、table の提案文言で書き換える。
-   Background は決して書き換えない。Background の中に許されるのはインライン定義の挿入だけである。
    書き換え行とインライン定義行が同じテキストを名指すとき、書き換えを先に適用し、定義を書き換え後のテキストに対して置く。
    `updated` の更新は、carried または added の行が実際に 1 つ以上適用されたときにだけ行う。bookkeeping 行と却下された候補は更新の引き金にならない。
 2. `title` は Goal が変わったときだけ変え、Goal の短縮形のままでいられるようにする（issue-rules `frontmatter default values`）。
-3. 決して触らない:
-   - `status`、`created`、`commit`、`parent`、`template-type`。ファイル名と番号
-   - kind の証拠系セクションとその固定文言（dev: Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research: Conclusion セクション。base: なし）
-   - Target Files セクションと Reference セクション。これらは entry が作業した対象と参照した資料の記録であり、意味を磨く run はどちらも変えない
-   - checked な Acceptance Criteria 項目とその下位項目。checked 項目は検証済み作業の記録である
-   - research entry の固定不確実項目（issue-rules `Fixed wording`）。この run の前にすでに欠落しているなら欠落のままにする（報告のみの所見であり、追加では決してない）
-4. run の途中で persona registry へ決して書き込まない。persona の追加はユーザー承認を要する別作業である。
-5. research entry において、審査が未確認の仮定や未検証の点を顕在化させたら、research テンプレのその列挙に対する要求に従い、それを未確認と明示したうえで Blocking Items セクションに加える。
+3. research entry において、審査が未確認の仮定や未検証の点を顕在化させたら、research テンプレのその列挙に対する要求に従い、それを未確認と明示したうえで Blocking Items セクションに加える。
    同様に、Rows item 4 の問いが答えられないまま run を去るとき、未解決の決定を Blocking Items セクションに固定の接頭辞 `user: `（issue-rules `Fixed wording`）を携えた行として加え、まだ決まっていない決定とそれが止めているものを言い回しに書く。
    答えられた決定がそのような行になることはない。
    両方の追加には同じ記録専用規則が及ぶ: table の行にしないこと、提起したものを 1 文で名指すこと、報告に載せること、そして項目の解消はこのスキルの任務ではない。
-6. セクションを追加せず削除せず、連番を決して振り直しせず、決して改名しない。
-7. バトンを渡す: carried または added の行が実際に 1 つ以上適用されたとき、まず issue-rules `Conversation thread` に従ってこの run のコメントを会話スレッドセクションに追記する。
+4. バトンを渡す: carried または added の行が実際に 1 つ以上適用されたとき、まず issue-rules `Conversation thread` に従ってこの run のコメントを会話スレッドセクションに追記する。
    引き継ぐ価値のある確定した変更または顕在化した発見 1 件につき 1 コメント。全コメントの筆者はこの run のレビュー persona であり、追記したコメントの列は、この run が次の編集者にやってほしいことを名指す依頼コメントで締める。
    次に、この entry の次の編集者を選ぶ。persona registry から、entry の今後の作業（残っている unchecked の Acceptance Criteria とユーザーが選んだ approach）に専門領域が適合する persona を選ぶ。次の編集者はレビュー persona と異なってよい。
    その persona の名を `owner` に書く。registry で定義された名だけが該当するので、ユーザーが registry へ承認しなかったレビュー persona は `owner` の値には決してならない。
    今後の作業に適合する定義済み persona がいないとき、`owner` を変えず、渡せなかったバトン渡しを報告する。依頼コメントは依然として書き込まれ、entry を引き取る者宛てに残る。
 
+### Guards
+1. Background は決して書き換えない。Background の中に許されるのはインライン定義の挿入だけである。
+2. 決して触らない:
+   - `status`、`created`、`commit`、`parent`、`template-type`。ファイル名と番号
+   - kind の証拠系セクションとその固定文言（dev: Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research: Conclusion セクション。base: なし）
+   - Target Files セクションと Reference セクション。これらは entry が作業した対象と参照した資料の記録であり、意味を磨く run はどちらも変えない
+   - checked な Acceptance Criteria 項目とその下位項目。checked 項目は検証済み作業の記録である
+   - research entry の固定不確実項目（issue-rules `Fixed wording`）。この run の前にすでに欠落しているなら欠落のままにする（報告のみの所見であり、追加では決してない）
+3. run の途中で persona registry へ決して書き込まない。persona の追加はユーザー承認を要する別作業である。
+4. セクションを追加せず削除せず、連番を決して振り直しせず、決して改名しない。
+
 ## Check and deliver
 
-1. 適用後、チェックする。この run 前の entry テキストと比較して、差分があるのは適用された行が名指す項目、`updated` キー、Apply item 2 で変えた `title`、Apply item 5 で追記した Blocking Items 項目、Apply item 7 で書いた `owner`、Apply item 7 で追記したコメントだけだ。会話スレッドセクションの中では、この run 前から存在したすべての行がバイト単位で不変である。触れないすべてのキーとファイル名はバイト単位で不変である。セクション見出しの集合は以前とぴったり同じである。すべての checked な Acceptance Criteria 項目は不変であり、table が触れたすべての unchecked 項目は依然 unchecked である。research entry なら、固定不確実項目（issue-rules `Fixed wording`）が依然として逐語で存在する。そしてこの run の前にすでに欠落していたなら、その欠落は既存のものである。どのチェックも失敗させず、Check item 3 で報告され、ここで修理されることはない。この run が書き換えたどの項目の中にも `{{` マーカーは残存していない。
+1. 適用後、チェックする。この run 前の entry テキストと比較して、差分があるのは適用された行が名指す項目、`updated` キー、Edits item 2 で変えた `title`、Edits item 3 で追記した Blocking Items 項目、Edits item 4 で書いた `owner`、Edits item 4 で追記したコメントだけだ。会話スレッドセクションの中では、この run 前から存在したすべての行がバイト単位で不変である。触れないすべてのキーとファイル名はバイト単位で不変である。セクション見出しの集合は以前とぴったり同じである。すべての checked な Acceptance Criteria 項目は不変であり、table が触れたすべての unchecked 項目は依然 unchecked である。research entry なら、固定不確実項目（issue-rules `Fixed wording`）が依然として逐語で存在する。そしてこの run の前にすでに欠落していたなら、その欠落は既存のものである。どのチェックも失敗させず、Check item 3 で報告され、ここで修理されることはない。この run が書き換えたどの項目の中にも `{{` マーカーは残存していない。
 2. 根拠づけの連鎖をチェックする。適用したすべての行が根拠づけを名指す（entry 本文、ユーザー回答、または引用）。すべての引用はこの run で実際に参照した出典を名指す。すべてのインライン定義がその出典を名指す。承認なしに persona が registry に入っていない。
 3. ファイルパス、適用後の improvement table（意味の行：変更前、変更後、根拠づけ。bookkeeping 行：項目と状態のみ）、却下された候補は分けて、`Complexity criteria` に基づく entry の問題の分類、使用または作成した persona、適用された `owner` のバトン渡し（前の値、新しい値、選定根拠となった適合）または渡せなかったバトン渡し、追記された会話スレッドのコメント（依頼コメントを含む）、そして気づいたが変更しなかったすべての所見を報告する（綴り、テンプレ準拠、状態の異常、1 つの entry が抱える相互に独立な懸念、すなわち分割候補。文章のみの修正と構造的修理はまだ存在しないスキルの領域、状態と記録の変更は `update-issue` の領域、entry の分割は `decomp-issue` の領域）。
 
