@@ -101,8 +101,8 @@ table の行から entry への操作の対応は次のとおり（規則の正�
 
 ### Edits
 1. table が名指す項目だけを、table の提案文言で書き換える。
-   書き換え行とインライン定義行が同じテキストを名指すとき、書き換えを先に適用し、定義を書き換え後のテキストに対して置く。
-   `updated` の更新は、carried または added の行が実際に 1 つ以上適用されたときにだけ行う。bookkeeping 行と却下された候補は更新の引き金にならない。
+   - 書き換え行とインライン定義行が同じテキストを名指すとき、書き換えを先に適用し、定義を書き換え後のテキストに対して置く。
+   - `updated` の更新は、carried または added の行が実際に 1 つ以上適用されたときにだけ行う。bookkeeping 行と却下された候補は更新の引き金にならない。
 2. `title` は Goal が変わったときだけ変え、Goal の短縮形のままとする（issue-rules `frontmatter default values`）。
 3. Blocking Items セクションに加える。
    - research entry において、審査が未確認の仮定や未検証の点を顕在化させたら: research テンプレの Blocking Items 列挙の要求に従い、それを未確認と明示して加える。
