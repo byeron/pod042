@@ -94,7 +94,7 @@ done は entry の kind の検証ゲートが成立したときに遷移する�
 
 - `Not applicable`: テンプレがケース専用の文言を持たないセクションのための fallback 文言
 - `stale: pre-reopen record, not evidence for the done gate`: reopen より前の記録であり、done ゲートの証拠として数えられないことを示す標識。reopen 以降に書かれた新しい証拠が、このマーカーを除去して置き換える
-- `Blocking Items に列挙された確証のない事項がすべて「ユーザーへの問い合わせにより確定」または「未確定のまま維持」と決定されている`: research テンプレが常に携える固定の Acceptance Criteria 項目。文言そのものがインターフェースなので、consumer のチェックはこの文言をそのまま名指して照合してよい。この項目が unchecked のあいだ、research entry は done ゲートを通過できない
+- `Blocking Items に列挙された確証のない事項がすべて「ユーザーへの問い合わせにより確定」または「未確定のまま維持」と決定されている`: research テンプレが常に携える固定の Acceptance Criteria 項目。文言そのものがインターフェースなので、consumer のチェックはこの文言をそのまま指定して照合してよい。この項目が unchecked のあいだ、research entry は done ゲートを通過できない
 - `- YYYY-MM-DD persona名: comment`: 会話スレッドの全コメントの固定行形。date は作業の日付、name は行動した persona 名
 - `none`: コメントを 1 件も持たない会話スレッドの文言
 - `Next: `: 作業単位のコメントを締める依頼コメントの固定接頭辞。後続のテキストには次の編集者への依頼内容を書く
