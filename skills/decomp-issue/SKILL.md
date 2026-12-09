@@ -2,7 +2,7 @@
 name: decomp-issue
 description: >-
   open な issue entry を独立した子 entry 群へ分割する依頼（「この issue を分割して」「この entry をいくつかに分けて」）に使う。
-  分割を伴わない起票には使わない（create-issue）。文章の磨き・曖昧さ除去には使わない（polish-issue）。status 遷移、reopen、検証記録には使わない（update-issue）。
+  分割を伴わない起票には使わない（create-issue）。文章の磨きや曖昧さ除去には使わない（polish-issue）。status 遷移、reopen、検証記録には使わない（update-issue）。
 ---
 
 # decomp-issue
@@ -20,7 +20,7 @@ description: >-
 
 1. ユーザーが entry を指定する（パスか番号で、ファイル名のプレフィックスで解決する）。0 件または複数のファイルが一致する場合は質問する。
 2. entry とその status を読む: done か closed の entry は子を取らない（`Parent link` の規則）。
-   報告して停止する。
+   status が該当したら、分割できないことを報告して停止する。
 3. 規則が記すとおり既存の子を導出して報告する。分割は既存の子の集合への追加として進む。
 
 ## Map the parent's work onto children
