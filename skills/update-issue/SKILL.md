@@ -16,7 +16,7 @@ description: >-
 
 1. ユーザーが対象 issue（パスまたは番号）を指定する。
    番号はファイル名プレフィックスの照合で解決する。
-   一致するファイルが 0 個または複数の場合は、編集を始める前にどれを指すのか尋ねる。
+   一致するファイルが 0 件または複数の場合は、編集を始める前にどれを指すのか尋ねる。
 2. ファイルを読み、`template-type` キーから kind を取り、その kind を保つ。
    kind の変更はこのスキルの範囲外である（issue-rules `Templates` 項 4）。
 3. 1 つの依頼が複数の issue にまたがる場合は、1 本ずつ処理し、個別に報告する。
@@ -28,14 +28,14 @@ kind ごとの機械的ゲート:
 | kind | 機械的 done のゲート |
 |---|---|
 | dev | 検証スコープ表が解決済みで、〇 と印された各条件についてその証拠が記録されている。機械的検証 〇: After Fix セクションに実際のコマンドと実際の出力がある。再現 〇: Before Fix セクションに実測の再現トランスクリプトがある |
-| research | Conclusion セクションが pending 文言以外の答えを保持している。質問をされた通りに答えられない、あるいは今日答えられないという答えも含む |
+| research | Conclusion セクションが pending 文言以外の答えを保持している。「質問をされた通りに答えられない」「今日答えられない」という答えも答えである |
 | base | 機械的遷移はない。全 Acceptance Criteria 項目にチェックがあり、未解決の blocking item がなければ、entry を done 候補として報告し、判断をユーザーに残す |
 
-1. entry のゲートが充足しているとき、status を done に設定し、`updated` を更新し、ゲートを充足している事実を報告する。
+1. entry のゲートが充足しているとき、status を done に設定し、`updated` を更新し、ゲートを充足していることを報告する。
    充足していないときは未充足の箇所を報告し、何も変えない。
 2. closed を独断で設定してはならない。entry の状態を報告して尋ねる。
    ユーザーの明示的な指示によってのみ設定し、`updated` を更新する。
-3. 子を持つ entry（他の entry の `parent` がこのファイルを指す）は機械的 done の経路を取らない。
+3. 子を持つ entry（他の entry の `parent` がこのファイルを指す）には機械的 done が適用されない。
    その done は明示的なユーザー指示を要する。
 
 ## Reopen an entry
@@ -44,7 +44,7 @@ kind ごとの機械的ゲート:
    `updated` を更新する。
 2. issue-rules で定義されたマーカー（`stale: pre-reopen record, not evidence for the done gate`）を、kind の証拠セクションの行頭に接頭する（dev: After Fix セクション、research: Conclusion セクション、base: マーカーなし）。
    他のすべての記録と `commit` キーは触らない。
-3. entry の `parent` が closed の entry を指すとき、その closed の親を reopen とともに報告する。
+3. entry の `parent` が closed の entry を指すとき、その closed の親を reopen のときに報告する。
 
 ## Record the resolving commit
 
