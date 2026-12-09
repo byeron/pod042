@@ -92,9 +92,11 @@ description: >-
 
 ### Mapping
 table の行から entry への操作の対応は次のとおり（規則の正本は各項目にある）:
-- 書き換え行とインライン定義行: 名指された項目の文言の変更（Edits item 1）
-- added 行: 項目の追加（Accounting item 1）
-- carried（保持）と bookkeeping 行: なし
+- carried（書き換え）とインライン定義行: 名指された項目の文言の変更（Edits item 1）
+- carried（保持）: なし
+- split: 分割で生じた子項目の追加（Accounting item 1）
+- untouched: なし
+- added 行（計上ではない追加）: 項目の追加（Accounting item 1）
 - 行からこない変更: `updated`、`title`、Blocking Items、会話スレッドのコメントと `owner`（Edits items 1〜4）
 
 ### Edits
