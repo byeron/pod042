@@ -28,7 +28,7 @@ kind ごとの機械的ゲート:
 | kind | 機械的 done のゲート |
 |---|---|
 | dev | 検証スコープ表が解決済みで、〇 と印された各条件についてその証拠が記録されている。機械的検証 〇: After Fix セクションに実際のコマンドと実際の出力がある。再現 〇: Before Fix セクションに実測の再現トランスクリプトがある |
-| research | Conclusion セクションが pending 文言以外の答えを保持している。「質問をされた通りに答えられない」「今日答えられない」という答えも答えである |
+| research | Conclusion セクションが pending 文言以外の答えを保持している。すべての Acceptance Criteria 項目にチェックがある |
 | base | 機械的遷移はない。全 Acceptance Criteria 項目にチェックがあり、未解決の blocking item がなければ、entry を done 候補として報告し、判断をユーザーに残す |
 
 1. entry のゲートが充足しているとき、status を done に設定し、`updated` を更新し、ゲートを充足していることを報告する。
