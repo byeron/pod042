@@ -32,7 +32,7 @@ description: >-
 2. entry を読み、`template-type` キーから kind を取る。
 3. 磨くのは open な entry だけである。done や closed の entry は報告し、何も変えない。
 4. 1 つの依頼が複数の entry にまたがるときは、1 つずつ処理し、各々を個別に報告する。
-5. 計画を始める前に、このスキルの証拠系セクションの列挙（Guards item 2: dev の Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research は Conclusion セクション。base はなし）を、その kind の現行テンプレ定義と照合する。
+5. 計画を始める前に、このスキルの証拠系セクションの列挙（Guards 節 item 2: dev の Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research は Conclusion セクション。base はなし）を、その kind の現行テンプレ定義と照合する。
    - 列挙された全セクションが現行テンプレに存在する必要がある
    - Goal の検証を記録する現行テンプレの全セクション（検証出力、文字起こし、結論）も列挙されている必要がある
    - Goal の検証を記録しないセクション（触れたファイルのリスト、参照した資料のリスト）はこの照合の対象外である
@@ -81,12 +81,12 @@ description: >-
    - すべての Problem 項目
    - すべての Acceptance Criteria 項目（checked 項目は記録である。計上されても書き換えられることはない）
    persona の候補も同じ審査に加える。
-   Background は根拠づけを供給するために審査される。ただしインライン定義（Rows item 1）は Background の中の位置に挿入してよい。
+   Background は根拠づけを供給するために審査される。ただしインライン定義（Rows 節 item 1）は Background の中の位置に挿入してよい。
 
 ### Rows
 1. 本文が他の資料で定義されている識別子（`0001-...`、条件A、...）を指定しているとき、
    その資料を読まずに entry を理解できるように、初出の箇所に短い定義を追加する行を計画する。
-   初出が Guards item 2 の触ることを禁じるテキストの中にあるなら、定義を最初に許される箇所に計画する。
+   初出が Guards 節 item 2 の触ることを禁じるテキストの中にあるなら、定義を最初に許される箇所に計画する。
 2. ファイルに触れる前に、計画した変更 1 件につき table に 1 行書く。
    行の中身は、項目、その現在の文言、提案文言、そして根拠づけである。
    根拠づけは次のいずれかである。
@@ -110,20 +110,20 @@ description: >-
    - split: 分割で生じた子項目を指定する 1 行
    - untouched: 提案文言も根拠づけもない bookkeeping 行
    元の項目は決して消えない。
-   checked な Acceptance Criteria 項目は行ではない。entry にそのまま触れずに残る（Guards item 2）。
-   Rows item 4 で却下された候補も行ではない。項目はそのまま残り、却下された候補がカバーしていた元の項目は untouched として計上され、却下された候補は Check item 3 で報告される。
+   checked な Acceptance Criteria 項目は行ではない。entry にそのまま触れずに残る（Guards 節 item 2）。
+   Rows 節 item 4 で却下された候補も行ではない。項目はそのまま残り、却下された候補がカバーしていた元の項目は untouched として計上され、却下された候補は Check 節 item 3 で報告される。
    新しい項目は、その項目専用の行と専用の根拠づけを持ってだけ追加できる。
 
 ## Apply the table
 
 ### Mapping
 table の行から entry への操作の対応は次のとおり（規則の正本は各項目にある）:
-- carried（書き換え）とインライン定義行: 指定された項目の文言の変更（Edits item 1）
+- carried（書き換え）とインライン定義行: 指定された項目の文言の変更（Edits 節 item 1）
 - carried（保持）: なし
-- split: 分割で生じた子項目の追加（Accounting item 1）
+- split: 分割で生じた子項目の追加（Accounting 節 item 1）
 - untouched: なし
-- added 行（計上ではない追加）: 項目の追加（Accounting item 1）
-- 行からこない変更: `updated`、`title`、Blocking Items、会話スレッドのコメントと `owner`（Edits items 1〜4）
+- added 行（計上ではない追加）: 項目の追加（Accounting 節 item 1）
+- 行からこない変更: `updated`、`title`、Blocking Items、会話スレッドのコメントと `owner`（Edits 節 items 1〜4）
 
 ### Edits
 1. table が指定する項目だけを、table の提案文言で書き換える。
@@ -132,7 +132,7 @@ table の行から entry への操作の対応は次のとおり（規則の正�
 2. `title` は Goal が変わったときだけ変え、Goal の短縮形のままとする（issue-rules `frontmatter default values`）。
 3. Blocking Items セクションに加える。
    - research entry において、審査が未確認の仮定や未検証の点を顕在化させたら: research テンプレの Blocking Items 列挙の要求に従い、それを未確認と明示して加える。
-   - Rows item 4 の問いが答えられないまま run を終えたら: 未解決の決定を、固定の接頭辞 `user: `（issue-rules `Fixed wording`）を携えた行として加え、まだ決まっていない決定とそれが止めているものとして書く。答えられた決定がそのような行になることはない。
+   - Rows 節 item 4 の問いが答えられないまま run を終えたら: 未解決の決定を、固定の接頭辞 `user: `（issue-rules `Fixed wording`）を携えた行として加え、まだ決まっていない決定とそれが止めているものとして書く。答えられた決定がそのような行になることはない。
    両方の追加に共通するのは記録専用規則である: table の行にしないこと、提起したものを 1 文で指定すること、報告に載せること、項目の解消はこのスキルの任務ではない。
 4. バトンを渡す: carried または added の行が実際に 1 つ以上適用されたときに行う。
    - まず、この run のコメントを会話スレッドセクションに追記する（issue-rules `Conversation thread` に従う）。引き継ぐ価値のある確定した変更または顕在化した発見 1 件につき 1 コメント。全コメントの筆者はこの run のレビュー persona であり、追記したコメントの列は、この run が次の編集者にやってほしいことを指定する依頼コメントで締める。
@@ -155,9 +155,9 @@ table の行から entry への操作の対応は次のとおり（規則の正�
 1. 適用後、チェックする。この run 前の entry テキストと比較して、差分があるのは次のものだけである:
    - 適用された行が指定する項目
    - `updated` キー
-   - Edits item 2 で変えた `title`
-   - Edits item 3 で追記した Blocking Items 項目
-   - Edits item 4 で書いた `owner` と Edits item 4 で追記したコメント
+   - Edits 節 item 2 で変えた `title`
+   - Edits 節 item 3 で追記した Blocking Items 項目
+   - Edits 節 item 4 で書いた `owner` と Edits 節 item 4 で追記したコメント
    次は不変でなければならない:
    - 会話スレッドセクションの中でこの run 前から存在したすべての行（バイト単位）
    - 触れないすべてのキーとファイル名（バイト単位）
@@ -165,7 +165,7 @@ table の行から entry への操作の対応は次のとおり（規則の正�
    - すべての checked な Acceptance Criteria 項目（そして table が触れたすべての unchecked 項目は依然 unchecked）
    - research entry の固定不確実項目が逐語で存在していること（issue-rules `Fixed wording`。この run の前にすでに欠落していたなら、その欠落は既存のもの）
    - この run が書き換えたどの項目の中にも `{{` マーカーが残存していないこと
-   どのチェックも失敗させない。失敗は Check item 3 で報告され、ここで修理されることはない。
+   どのチェックも失敗させない。失敗は Check 節 item 3 で報告され、ここで修理されることはない。
 2. 根拠づけの連鎖をチェックする。
    - 適用したすべての行が根拠づけを指定する（entry 本文、ユーザー回答、または引用）。
    - すべての引用はこの run で実際に参照した出典を指定する。
