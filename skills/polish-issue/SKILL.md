@@ -74,7 +74,7 @@ description: >-
    - 混沌 (chaotic) な問題: その節が緊急重大バグに限定して用いるもので、entry が動く最短の修正だけを尋ねる。段階付き選択肢の組ではない
    回答はその行の根拠づけとして記録する。
    尋ねた後も根拠づけが欠けている行は却下される。項目はそのまま残り、報告される。
-6. すべての元の Problem 項目と、元の unchecked な Acceptance Criteria 項目のすべては、table に次の 3 形態のいずれかとしてちょうど 1 度計上される。
+6. 元の Problem 項目と元の unchecked な Acceptance Criteria 項目はすべて、table に次の 3 形態のいずれかとしてちょうど 1 度計上される。
    - carried: 保持か書き換え
    - split: 分割で生じた子項目を名指す 1 行
    - untouched: 提案文言も根拠づけもない bookkeeping 行
