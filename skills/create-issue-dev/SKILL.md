@@ -19,7 +19,7 @@ description: >-
 
 ## Confirm the kind
 
-1. `create-issue` の `Choose the kind` 手順の項目 1 に従って entry の kind を割り当てる。結果が dev でないなら、**停止** して entry を `create-issue` に戻す。このスキルは他の kind のために決して働かない。
+1. `create-issue` の `Choose the kind` 節項目 1 に従って entry の kind を割り当てる。結果が dev でないなら、**停止** して entry を `create-issue` に戻す。このスキルは他の kind のために決して働かない。
 
 ## Run the common pipeline
 
@@ -35,10 +35,10 @@ description: >-
 1. entry が着手可能であることを検証する:
    - 不具合に再現手順がある
    - 期待される結果が依頼に述べられている
-   - Verification Scope の表は確定済みである
+   - Verification Scope の表は確定済み
 2. 再現手順が欠けているなら:
    - 再現セルにはそのセルの choices のうち否定側を記入する
    - Before Fix にはテンプレが定める fallback の固定文言を記入する
    - 再現に関する問いをテンプレの Blocking Items placeholder に記録する
-3. 手順 2 の blocking item が存在するときだけ、作成済みファイルを承認する
+3. この節の item 2 の blocking item が存在するときだけ、作成済みファイルを承認する
 4. 完成済みのファイルへ `create-issue` の `Common check and deliver` の各ステップを適用する

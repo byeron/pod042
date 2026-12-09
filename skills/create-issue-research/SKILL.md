@@ -19,7 +19,7 @@ description: >-
 
 ## Confirm the kind
 
-1. `create-issue` の `Choose the kind` 手順の項目 1 に従って entry の kind を割り当てる。結果が research でないなら、**停止** して entry を `create-issue` に戻す。このスキルは他の kind のために決して働かない。
+1. `create-issue` の `Choose the kind` 節項目 1 に従って entry の kind を割り当てる。結果が research でないなら、**停止** して entry を `create-issue` に戻す。このスキルは他の kind のために決して働かない。
 
 ## Run the common pipeline
 
@@ -33,7 +33,7 @@ description: >-
 
 1. entry が着手可能であることを検証する:
    - Problem の list が記入済みである
-   - すべての Acceptance Criteria 項目（課題とアプローチの組）が、そのアプローチを手順のサブ項目つきで携えている
+   - すべての Acceptance Criteria 項目（課題とアプローチの組）が、そのアプローチの手順サブ項目を携えている
    - 固定の不確実性解決項目（issue-rules の `Fixed wording`）が Acceptance Criteria として原文どおり存在する
-2. 固定項目はアプローチのサブ項目を取らない
+2. 固定項目はアプローチの手順サブ項目を持たない
 3. 完成済みのファイルへ `create-issue` の `Common check and deliver` の各ステップを適用する
