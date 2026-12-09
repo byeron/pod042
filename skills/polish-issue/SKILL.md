@@ -104,15 +104,14 @@ table の行から entry への操作の対応は次のとおり（規則の正�
    書き換え行とインライン定義行が同じテキストを名指すとき、書き換えを先に適用し、定義を書き換え後のテキストに対して置く。
    `updated` の更新は、carried または added の行が実際に 1 つ以上適用されたときにだけ行う。bookkeeping 行と却下された候補は更新の引き金にならない。
 2. `title` は Goal が変わったときだけ変え、Goal の短縮形のままとする（issue-rules `frontmatter default values`）。
-3. research entry において、審査が未確認の仮定や未検証の点を顕在化させたら、research テンプレの Blocking Items 列挙の要求に従い、それを未確認と明示したうえで Blocking Items セクションに加える。
-   同様に、Rows item 4 の問いが答えられないまま run を終えたら、未解決の決定を Blocking Items セクションに固定の接頭辞 `user: `（issue-rules `Fixed wording`）を携えた行として加え、まだ決まっていない決定とそれが止めているものとして書く。
-   答えられた決定がそのような行になることはない。
-   両方の追加には同じ記録専用規則が及ぶ: table の行にしないこと、提起したものを 1 文で名指すこと、報告に載せること、そして項目の解消はこのスキルの任務ではない。
-4. バトンを渡す: carried または added の行が実際に 1 つ以上適用されたとき、まず issue-rules `Conversation thread` に従ってこの run のコメントを会話スレッドセクションに追記する。
-   引き継ぐ価値のある確定した変更または顕在化した発見 1 件につき 1 コメント。全コメントの筆者はこの run のレビュー persona であり、追記したコメントの列は、この run が次の編集者にやってほしいことを名指す依頼コメントで締める。
-   次に、この entry の次の編集者を選ぶ。persona registry から、entry の今後の作業（残っている unchecked の Acceptance Criteria とユーザーが選んだ approach）に専門領域が適合する persona を選ぶ。次の編集者はレビュー persona と異なってよい。
-   その persona の名を `owner` に書く。許される値は registry で定義された名だけなので、ユーザーが registry へ承認しなかったレビュー persona は `owner` の値には決してならない。
-   今後の作業に適合する定義済み persona がいないとき、`owner` を変えず、バトンを渡せなかったことを報告する。依頼コメントは依然として書き込まれ、entry を引き取る者宛てに残る。
+3. Blocking Items セクションに加える。
+   - research entry において、審査が未確認の仮定や未検証の点を顕在化させたら: research テンプレの Blocking Items 列挙の要求に従い、それを未確認と明示して加える。
+   - Rows item 4 の問いが答えられないまま run を終えたら: 未解決の決定を、固定の接頭辞 `user: `（issue-rules `Fixed wording`）を携えた行として加え、まだ決まっていない決定とそれが止めているものとして書く。答えられた決定がそのような行になることはない。
+   両方の追加に共通するのは記録専用規則である: table の行にしないこと、提起したものを 1 文で名指すこと、報告に載せること、項目の解消はこのスキルの任務ではない。
+4. バトンを渡す: carried または added の行が実際に 1 つ以上適用されたときに行う。
+   - まず、この run のコメントを会話スレッドセクションに追記する（issue-rules `Conversation thread` に従う）。引き継ぐ価値のある確定した変更または顕在化した発見 1 件につき 1 コメント。全コメントの筆者はこの run のレビュー persona であり、追記したコメントの列は、この run が次の編集者にやってほしいことを名指す依頼コメントで締める。
+   - 次に、この entry の次の編集者を選ぶ。persona registry から、entry の今後の作業（残っている unchecked の Acceptance Criteria とユーザーが選んだ approach）に専門領域が適合する persona を選ぶ。次の編集者はレビュー persona と異なってよい。その persona の名を `owner` に書く。許される値は registry で定義された名だけなので、ユーザーが registry へ承認しなかったレビュー persona は `owner` の値には決してならない。
+   - 今後の作業に適合する定義済み persona がいないとき: `owner` を変えず、バトンを渡せなかったことを報告する。依頼コメントは依然として書き込まれ、entry を引き取る者宛てに残る。
 
 ### Guards
 1. Background は決して書き換えない。Background の中に許されるのはインライン定義の挿入だけである。
