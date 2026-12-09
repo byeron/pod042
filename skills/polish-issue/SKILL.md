@@ -85,13 +85,28 @@ description: >-
 
 ## Apply the table
 
-1. table が名指す項目だけを、table の提案文言で書き換える。Background は決して書き換えない。Background の中に許されるのはインライン定義の挿入だけである。書き換え行とインライン定義行が同じテキストを名指すとき、書き換えを先に適用し、定義を書き換え後のテキストに対して置く。`updated` の更新は、carried または added の行が実際に 1 つ以上適用されたときにだけ行う。bookkeeping 行と却下された候補は更新の引き金にならない。
+1. table が名指す項目だけを、table の提案文言で書き換える。
+   Background は決して書き換えない。Background の中に許されるのはインライン定義の挿入だけである。
+   書き換え行とインライン定義行が同じテキストを名指すとき、書き換えを先に適用し、定義を書き換え後のテキストに対して置く。
+   `updated` の更新は、carried または added の行が実際に 1 つ以上適用されたときにだけ行う。bookkeeping 行と却下された候補は更新の引き金にならない。
 2. `title` は Goal が変わったときだけ変え、Goal の短縮形のままでいられるようにする（issue-rules `frontmatter default values`）。
-3. 決して触らない: `status`、`created`、`commit`、`parent`、`template-type`。ファイル名と番号。kind の証拠系セクションとその固定文言（dev: Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research: Conclusion セクション。base: なし）。Target Files セクションと Reference セクション。これらは entry が作業した対象と参照した資料の記録であり、意味を磨く run はどちらも変えない。checked な Acceptance Criteria 項目とその下位項目。checked 項目は検証済み作業の記録である。research entry の固定不確実項目（issue-rules `Fixed wording`）。そしてこの run の前にすでに欠落しているなら欠落のままにする（報告のみの所見であり、追加では決してない）。
+3. 決して触らない:
+   - `status`、`created`、`commit`、`parent`、`template-type`。ファイル名と番号
+   - kind の証拠系セクションとその固定文言（dev: Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research: Conclusion セクション。base: なし）
+   - Target Files セクションと Reference セクション。これらは entry が作業した対象と参照した資料の記録であり、意味を磨く run はどちらも変えない
+   - checked な Acceptance Criteria 項目とその下位項目。checked 項目は検証済み作業の記録である
+   - research entry の固定不確実項目（issue-rules `Fixed wording`）。この run の前にすでに欠落しているなら欠落のままにする（報告のみの所見であり、追加では決してない）
 4. run の途中で persona registry へ決して書き込まない。persona の追加はユーザー承認を要する別作業である。
-5. research entry において、審査が未確認の仮定や未検証の点を顕在化させたら、research テンプレのその列挙に対する要求に従い、それを未確認と明示したうえで Blocking Items セクションに加える。同様に、Build item 5 の問いが答えられないまま run を去るとき、未解決の決定を Blocking Items セクションに固定の接頭辞 `user: `（issue-rules `Fixed wording`）を携えた行として加え、まだ決まっていない決定とそれが止めているものを言い回しに書く。答えられた決定がそのような行になることはない。両方の追加には同じ記録専用規則が及ぶ。table の行にしないこと、提起したものを 1 文で名指すこと、報告に載せること、そして項目の解消はこのスキルの任務ではない。
+5. research entry において、審査が未確認の仮定や未検証の点を顕在化させたら、research テンプレのその列挙に対する要求に従い、それを未確認と明示したうえで Blocking Items セクションに加える。
+   同様に、Build item 5 の問いが答えられないまま run を去るとき、未解決の決定を Blocking Items セクションに固定の接頭辞 `user: `（issue-rules `Fixed wording`）を携えた行として加え、まだ決まっていない決定とそれが止めているものを言い回しに書く。
+   答えられた決定がそのような行になることはない。
+   両方の追加には同じ記録専用規則が及ぶ: table の行にしないこと、提起したものを 1 文で名指すこと、報告に載せること、そして項目の解消はこのスキルの任務ではない。
 6. セクションを追加せず削除せず、連番を決して振り直しせず、決して改名しない。
-7. バトンを渡す: carried または added の行が実際に 1 つ以上適用されたとき、まず issue-rules `Conversation thread` に従ってこの run のコメントを会話スレッドセクションに追記する。引き継ぐ価値のある確定した変更または顕在化した発見 1 件につき 1 コメント。全コメントの筆者はこの run のレビュー persona であり、追記したコメントの列は、この run が次の編集者にやってほしいことを名指す依頼コメントで締める。次に、この entry の次の編集者を選ぶ。persona registry から、entry の今後の作業（残っている unchecked の Acceptance Criteria とユーザーが選んだ approach）に専門領域が適合する persona を選ぶ。次の編集者はレビュー persona と異なってよい。その persona の名を `owner` に書く。registry で定義された名だけが該当するので、ユーザーが registry へ承認しなかったレビュー persona は `owner` の値には決してならない。今後の作業に適合する定義済み persona がいないとき、`owner` を変えず、渡せなかったバトン渡しを報告する。依頼コメントは依然として書き込まれ、entry を引き取る者宛てに残る。
+7. バトンを渡す: carried または added の行が実際に 1 つ以上適用されたとき、まず issue-rules `Conversation thread` に従ってこの run のコメントを会話スレッドセクションに追記する。
+   引き継ぐ価値のある確定した変更または顕在化した発見 1 件につき 1 コメント。全コメントの筆者はこの run のレビュー persona であり、追記したコメントの列は、この run が次の編集者にやってほしいことを名指す依頼コメントで締める。
+   次に、この entry の次の編集者を選ぶ。persona registry から、entry の今後の作業（残っている unchecked の Acceptance Criteria とユーザーが選んだ approach）に専門領域が適合する persona を選ぶ。次の編集者はレビュー persona と異なってよい。
+   その persona の名を `owner` に書く。registry で定義された名だけが該当するので、ユーザーが registry へ承認しなかったレビュー persona は `owner` の値には決してならない。
+   今後の作業に適合する定義済み persona がいないとき、`owner` を変えず、渡せなかったバトン渡しを報告する。依頼コメントは依然として書き込まれ、entry を引き取る者宛てに残る。
 
 ## Check and deliver
 
