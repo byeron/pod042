@@ -1,8 +1,8 @@
 ---
 name: update-issue
 description: >-
-  既存の Markdown issue ファイルを更新し保守する: status 遷移、reopen、検証記録、
-  blocking items の解決。
+  既存の Markdown issue の状態と記録の変更: status 遷移、reopen、検証記録、blocking items の解決。
+  文章の磨きや分割には使わない（polish-issue、decomp-issue）。
 ---
 
 # update-issue
