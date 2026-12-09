@@ -85,6 +85,12 @@ description: >-
 
 ## Apply the table
 
+table の行から entry への操作の対応は次のとおり（規則の正本は各項目にある）:
+- 書き換え行とインライン定義行: 名指された項目の文言の変更（item 1）
+- added 行: 項目の追加（Build item 6）
+- carried（保持）と bookkeeping 行: なし
+- 行からこない変更: `updated`、`title`、Blocking Items、会話スレッドのコメントと `owner`（items 1、2、5、7）
+
 1. table が名指す項目だけを、table の提案文言で書き換える。
    Background は決して書き換えない。Background の中に許されるのはインライン定義の挿入だけである。
    書き換え行とインライン定義行が同じテキストを名指すとき、書き換えを先に適用し、定義を書き換え後のテキストに対して置く。
