@@ -33,7 +33,7 @@ description: >-
 3. 磨くのは open な entry だけである。done や closed の entry は報告し、何も変えない。
 4. 1 つの依頼が複数の entry にまたがるときは、1 つずつ処理し、各々を個別に報告する。
 5. 計画を始める前に、このスキルの証拠系セクションの列挙（Apply item 3: dev の Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research は Conclusion セクション。base はなし）を、その kind の現行テンプレ定義と照合する。
-   - 列挙された全セクションが現行テンプレに存在していなければならない
+   - 列挙された全セクションが現行テンプレに存在する必要がある
    - Goal の検証を記録する現行テンプレの全セクション（検証出力、文字起こし、結論）も列挙されていなければならない
    - Goal の検証を記録しないセクション（触れたファイルのリスト、参照した資料のリスト）はこの照合の対象外である
    
@@ -50,7 +50,7 @@ description: >-
 
 1. 以下を、kind のテンプレ指針（issue-rules `Templates` が指すテンプレの指針本文）に対して審査する。審査時点に存在するそのままの形であり、記憶したコピーではない:
    - Goal
-   - Background
+   - Background（書き換え不可）
    - すべての Problem 項目
    - すべての Acceptance Criteria 項目（checked 項目は記録である。計上されても書き換えられることはない）
    persona の候補も同じ審査に加える。
