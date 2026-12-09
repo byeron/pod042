@@ -54,7 +54,7 @@ description: >-
    - すべての Problem 項目
    - すべての Acceptance Criteria 項目（checked 項目は記録である。計上されても書き換えられることはない）
    persona の候補も同じ審査に加える。
-   Background は根拠づけを供給するために審査される。ただしインライン定義の挿入（item 2）は中に着地してよい。
+   Background は根拠づけを供給するために審査される。ただしインライン定義（item 2）は Background の中の位置に挿入してよい。
 2. 本文が他の資料で定義されている識別子（`0001-...`、条件A、...）を名指しているとき、
    その資料を読まずに entry を理解できるように、初出の箇所に短い定義を追加する行を計画する。
    初出が Apply item 3 の触ることを禁じるテキストの中にあるなら、定義を最初に許される箇所に計画する。
@@ -85,7 +85,7 @@ description: >-
 
 ## Apply the table
 
-1. table が名指す項目だけを、table の提案文言で書き換える。Background は決して書き換えない。中に着地してよいのはインライン定義の挿入だけである。書き換え行とインライン定義行が同じテキストを名指すとき、書き換えを先に適用し、定義を書き換え後のテキストに対して置く。`updated` の更新は、carried または added の行が実際に 1 つ以上適用されたときにだけ行う。bookkeeping 行と却下された候補は更新の引き金にならない。
+1. table が名指す項目だけを、table の提案文言で書き換える。Background は決して書き換えない。Background の中に許されるのはインライン定義の挿入だけである。書き換え行とインライン定義行が同じテキストを名指すとき、書き換えを先に適用し、定義を書き換え後のテキストに対して置く。`updated` の更新は、carried または added の行が実際に 1 つ以上適用されたときにだけ行う。bookkeeping 行と却下された候補は更新の引き金にならない。
 2. `title` は Goal が変わったときだけ変え、Goal の短縮形のままでいられるようにする（issue-rules `frontmatter default values`）。
 3. 決して触らない: `status`、`created`、`commit`、`parent`、`template-type`。ファイル名と番号。kind の証拠系セクションとその固定文言（dev: Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research: Conclusion セクション。base: なし）。Target Files セクションと Reference セクション。これらは entry が作業した対象と参照した資料の記録であり、意味を磨く run はどちらも変えない。checked な Acceptance Criteria 項目とその下位項目。checked 項目は検証済み作業の記録である。research entry の固定不確実項目（issue-rules `Fixed wording`）。そしてこの run の前にすでに欠落しているなら欠落のままにする（報告のみの所見であり、追加では決してない）。
 4. run の途中で persona registry へ決して書き込まない。persona の追加はユーザー承認を要する別作業である。
