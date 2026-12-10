@@ -7,7 +7,7 @@
 このリポジトリのスキル一式を、push 前の開発中の版のまま検証する。clone した開発リポジトリの中にサンドボックスを作る:
 
 ```bash
-mkdir -p sandbox/issues && ln -s ../../.agents/skills sandbox/.claude/skills
+mkdir -p sandbox/issues && ln -s ../../agent/skills sandbox/.claude/skills
 ```
 
 （エージェントが `.claude/skills` を使わない場合、そのエージェントのスキルフォルダ名で同じ symlink を張る）

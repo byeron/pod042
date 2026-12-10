@@ -29,7 +29,7 @@
 テンプレ同士の base 複製がずれていると「現行構造」が一意に決まらない。この run は成立しないので、先にテンプレ側を確認して止まる。
 
 ```bash
-T=.agents/skills/issue-rules/templates
+T=agent/skills/issue-rules/templates
 for f in "$T"/*.md; do [ "$f" = "$T/issue.md" ] && continue
   echo "== $f"; diff <(grep '^## ' "$T/issue.md") <(grep '^## ' "$f"); done
 ```
@@ -43,7 +43,7 @@ for f in "$T"/*.md; do [ "$f" = "$T/issue.md" ] && continue
 `template-type` の値からテンプレ ファイル名を導くのはファイル名規則ではなく rules kind 表である（`base` のテンプレは `issue.md`。kind 表に行が増えれば `tmpl` もその行に従う）。
 
 ```bash
-T=.agents/skills/issue-rules/templates
+T=agent/skills/issue-rules/templates
 tmpl() { case "$1" in base) echo "$T/issue.md";; *) echo "$T/$1.md";; esac; }
 for f in issues/*.md; do k=$(sed -n 's/^template-type: *//p' "$f")
   echo "== $f [$k]"
@@ -107,7 +107,7 @@ entry ごとに次を出す。
 変更後にエージェントへ検査させるための指示プロンプト。そのまま貼り付けて使用する。
 
 ```text
-.agents/skills/issue-rules/docs/sync_entries.md を読み、その読み取り手順のみを実施せよ。
+agent/skills/issue-rules/docs/sync_entries.md を読み、その読み取り手順のみを実施せよ。
 ファイルの作成や編集や削除は一切行ってはならない。
 
 対象: issues/ 配下の全 .md。各ファイルの template-type から現行テンプレを解決する。
