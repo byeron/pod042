@@ -41,6 +41,7 @@ description: >-
 
 1. ファイル名は `<NNNN>-<kebab-slug>.md`。番号は 4 桁ゼロ埋め（例 `0012-login-timeout.md`）、slug は短い ASCII の kebab-case の要約である。
 2. 作成時に付いた番号はその後絶対に変わらない。番号の振り直しはユーザー決定である。
+3. 項目 1 の形は entry ファイルを規定する。`issues/` 内には entry でないファイルも合法に置かれてよい。それはいかなる手順の採番にも数えられず、スキルは明示的なユーザー指示なしにそれを書き換えない。
 
 ## frontmatter default values
 
