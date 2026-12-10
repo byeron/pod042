@@ -19,11 +19,11 @@ description: >-
 
 ## Confirm the kind
 
-1. `create-issue` の `Choose the kind` 節項目 1 に従って entry の kind を割り当てる。結果が dev でないなら、**停止** して entry を `create-issue` に戻す。このスキルは他の kind のために決して働かない。
+1. entry の性質を `issue-rules` の kind 表に照らして kind を決める。結果が dev でないなら、**停止** して entry を `create-issue` に戻す。このスキルは他の kind のために決して働かない。
 
 ## Run the common pipeline
 
-1. dev テンプレを用いて `create-issue` の `Locate the issue folder` と `Common pipeline` の各ステップを適用し、base テンプレが定義するセクションだけを記入して、dev 固有の placeholder には手を入れない。
+1. `create-issue` のフォルダ位置、重複確認、テンプレ記入、番号付けの手順を dev テンプレで適用し、base テンプレが定義するセクションだけを記入して、dev 固有の placeholder には手を入れない。
 
 ## Fill the dev sections
 
@@ -41,4 +41,4 @@ description: >-
    - Before Fix にはテンプレが定める fallback の固定文言を記入する
    - 再現に関する問いをテンプレの Blocking Items placeholder に記録する
 3. この節の item 2 の blocking item が存在するときだけ、作成済みファイルを承認する
-4. 完成済みのファイルへ `create-issue` の `Common check and deliver` の各ステップを適用する
+4. 完成済みのファイルへ `create-issue` の検査と報告の手順を適用する
