@@ -5,17 +5,17 @@
 3. `issue-rules/SKILL.md`: kind 表に kind / テンプレ / covers の行を追加する（Templates item 3）。
 4. `templates/issue.md` と `templates/<kind>.md`: `## ` 見出しの双方向比較で base との同期を確認する（Templates item 6）。差分があれば、意図的な追加か脱落かを両方向で判定して修正する。
 5. `create-issue/SKILL.md`: dispatch に kind 行を追加する（Templates item 5）。
-6. `create-issue-<kind>/SKILL.md`: kind 固有の記入・check 手順が必要な場合のみ新規作成する。骨格は `create-issue-dev` / `create-issue-research` を写す（Load → Confirm the kind → Run the common pipeline → 差分記入 → Check and deliver）。
+6. `create-issue-<kind>/SKILL.md`: kind 固有の記入と check の手順が必要な場合のみ新規作成する。骨格は `create-issue-dev` / `create-issue-research` を写す（Load → Confirm the kind → Run the common pipeline → 差分記入 → Check and deliver）。
 
 手順中の rules 参照は item 番号での参照にとどめ、定義の再記述は行わない（contract item 3）。
 
 ## テンプレを変えた後の entry 側
 
-上の手順で base か既存 kind のテンプレのセクションや frontmatter キーを変えた場合、既存 entry は旧構造のまま残る。新規 kind を追加しただけでは既存 entry はずれない（kind の割当は作成時の行為であり、既存 entry の `template-type` は変わらない）。テンプレの構造を変えたら、同ディレクトリの `sync_entries.md` の scan を走らせ、挿入のみで寄せる。削除・改名・値のマッピングは entry 側の別の判断としてユーザーに尋ねる。
+上の手順で base か既存 kind のテンプレのセクションや frontmatter キーを変えた場合、既存 entry は旧構造のまま残る。新規 kind を追加しただけでは既存 entry はずれない（kind の割当は作成時の行為であり、既存 entry の `template-type` は変わらない）。テンプレの構造を変えたら、同ディレクトリの `sync_entries.md` の scan を走らせ、挿入のみで寄せる。削除、改名、値のマッピングは entry 側の別の判断としてユーザーに尋ねる。
 
 ## コマンドで実施する場合
 
-`templates/` への作業は issue の consumer 作業ではないため rules の自動ロードは走らない。この doc を読んだエージェントが実施する場合、以下のコマンドを使い、判定を要する箇所（kind の covers 文言・kind 固有セクションと fallback 文言）では必ずユーザーに確認を取る。ブロック番号は上の手順の番号と対応する。
+`templates/` への作業は issue の consumer 作業ではないため rules の自動ロードは走らない。この doc を読んだエージェントが実施する場合、以下のコマンドを使い、判定を要する箇所（kind の covers 文言、kind 固有セクション、fallback 文言）では必ずユーザーに確認を取る。ブロック番号は上の手順の番号と対応する。
 
 ### 開始前
 
@@ -64,7 +64,7 @@ diff <(awk '/^---$/{n++} n==1' templates/issue.md | grep -E '^[a-z-]+:' | cut -d
 grep -c '{{' templates/<kind>.md
 ```
 
-### 手順 3・5・6 の編集後（参照貫通の確認）
+### 手順 3、5、6 の編集後（参照貫通の確認）
 
 ```bash
 grep -n '<kind>' SKILL.md ../create-issue/SKILL.md
@@ -78,7 +78,7 @@ SKILL.md への編集自体はコマンド化しない。
 
 ```text
 issue-rules/docs/add_new_template.md を読み、その検査コマンドのみを実施せよ。
-ファイルの作成・編集は一切行ってはならない。
+ファイルの作成や編集は一切行ってはならない。
 
 対象: templates/ のうち issue.md を除く全ファイル（各派生テンプレ）。
 
