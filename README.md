@@ -96,10 +96,11 @@ agents/skills/         管理の置き場（目に見える名前）。デプロ
 ├── polish-issue/
 ├── update-issue/
 ├── issue-reviewer-persona/
+├── personal-proofreading/     自分用の文章校正ルール（空の骨格。自分用はここに追跡して置く）
 └── issue-rules/
     ├── SKILL.md
     └── templates/
-.agents/skills/        DSH の読み込み位置（隠し名、gitignore）。個人スキルを現地に置く
+.agents/skills/        DSH の読み込み位置（隠し名、gitignore）。外部依存の文章スキルを現地に置く
 docs/
 ├── add_new_template.md        テンプレ追加時の entry 側同期検査手順
 ├── issue_skills.md            issue スキル群の案内（役割表、ライフサイクル、設定、共通検査）
