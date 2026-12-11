@@ -39,8 +39,7 @@ agent/skills/          管理の置き場（目に見える名前）。デプロ
 .agents/skills/        DSH の読み込み位置（隠し名、gitignore）。個人スキルを現地に置く
 docs/
 ├── issue_skills.md            issue スキル群の案内（役割表、ライフサイクル、設定、共通検査）
-├── test_issue_creation.md     dry-run の公式手順（sandbox/ を使って実測する）
-└── draft_lint_proofread.md
+└── test_issue_creation.md     dry-run の公式手順（sandbox/ を使って実測する）
 scripts/
 └── entry_triage.sh
 sandbox/                       gitignore。dry-run の作業場、検証後に捨ててよい
