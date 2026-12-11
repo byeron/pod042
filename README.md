@@ -1,7 +1,7 @@
 # Pod042
 
 エージェントを用いた執筆・開発環境を提供するリポジトリ。
-現在は、`AGENTS.md` と以下のスキルで構成されている。
+現在は、`AGENTS.md.example` と以下のスキルで構成されている。
 
 - issue 管理スキル
   - issue 作成
@@ -113,8 +113,10 @@ sandbox/                       gitignore。dry-run の作業場、検証後に�
 ## とりあえず万能な開発環境を急いで整えたいとき
 
 開発をサポートする万能なスキル群が存在する。
-このリポジトリを用いた開発がうまくいかないときにこちらを試す。
+このリポジトリを用いた開発がうまくいかないときにこちらを試す(どれか一つでよい)。
 
+- [ponytail](https://github.com/DietrichGebert/ponytail) の導入
+  - 有名な開発サポートスキル
 - [AIHero](https://www.aihero.dev/skills) のスキルとワークフロー
   - [mattpocock/skills](https://www.skills.sh/mattpocock/skills)
   - `grill-me` はこのプロジェクトのスキル (環境に依存せずに仕様を固める)
