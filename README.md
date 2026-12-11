@@ -1,30 +1,94 @@
-# ローカル開発の運用資産
+# Pod042
 
-エージェントのローカル開発運用を管理するリポジトリ。運用憲法の seed（`AGENTS.md.example`）、issue 管理スキル 8 個を置く `agent/skills/`、個人文章スキルを置く `.agents/skills/`、そしてスキルの補助 docs と scripts で構成する。
-管理の置き場であり、このプロジェクト自体がスキルを読み込む場所ではない。
+エージェントを用いた執筆・開発環境を提供するリポジトリ。
+現在は、`AGENTS.md` と以下のスキルで構成されている。
 
-## 追跡方針
+- issue 管理スキル
+  - issue 作成
+  - issue 更新
+  - issue の精緻化
+  - issue の分割
+- 文章校正スキル
+  - (外部依存) 文章校正: `japanese-tech-writing`
+  - (外部依存) 文章のリズムを調整: `cognitive-rhythm-writing`
+  - 自分用の 文章校正ルール
+- 開発支援スキル
+  - (外部依存) ソフトウェア仕様のたたき上げ: `grill-me`
+  - (外部依存) 開発ツールの最新情報を取得: `Context7`
+  - (外部依存) Webページの fetch : `ax`
 
-`agent/skills/` は隠しディレクトリではなく、ファイルブラウザや差分ツールで目に見える位置に置く。
-三つの状態:
+## Setup
 
-- issue スキル 8 個は `agent/skills/` の下に追跡
-- 個人スキル（`japanese-tech-writing`、`cognitive-rhythm-writing`）は読み込み位置 `.agents/skills/` に置かれ、gitignore で丸ごと untracked
-- `AGENTS.md` 本体は各プロジェクトの現場ファイルとして git 外。追跡するのは配り用の seed `AGENTS.md.example` だけ
+プロジェクトのルートに移動して、以下を実行する。
 
-## 使い方
+### AGENTS.md のコピー
 
-デプロイはコピー作業で、issue スキルを対象プロジェクトの `.agents/skills/`（DSH のプロジェクトスキル読込位置）へ置く。
-個人スキルは読み込み位置 `.agents/skills/` に直置きする。管理するのは追跡される issue スキルと seed だけで、個人スキルは git の外で現地に置く。
-`AGENTS.md.example` は対象プロジェクトのルートへ `AGENTS.md` としてコピーし、Lessons 節はその場で追記して育てる。
+```bash
+curl -fsSL "https://raw.githubusercontent.com/byeron/pod042/main/AGENTS.md.example" -o AGENTS.md
+```
 
-issue スキルの役割分担、ライフサイクル、frontmatter の既定値、dry-run 手順は `docs/issue_skills.md` にまとめた。
+### このプロジェクトのスキルの導入
+
+```bash
+npx skills add https://github.com/byeron/pod042/agents/skills --list
+npx skills add https://github.com/byeron/pod042/agents/skills --skill "*" -a universal
+```
+
+### 外部スキルの導入
+
+#### japanese-tech-writing と cognitive-rhythm-writing
+
+```Prompt
+下記の2つのスキルをこのワークスペースにインストールしてください。
+https://gist.githubusercontent.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d/raw/209db7d6d19bc4727139844c0e8d786542e9ff68/SKILL.md
+https://gist.githubusercontent.com/k16shikano/eb2929f13ed19c97188393d297be8432/raw/a3b1e26beced71d582e13314fb6f5b179b023c76/SKILL.md
+```
+
+#### grill-me
+
+```bash
+npx skills add https://github.com/mattpocock/skills --skill grill-me -a universal
+```
+
+#### Context7
+
+```bash
+npx ctx7 setup
+```
+
+#### ax
+
+```bash
+curl -fsSL https://ax.yusuke.run/install | sh
+npx skills add yusukebe/ax -a universal
+```
+
+## Development
+
+```bash
+# リポジトリをクローンする
+git clone https://github.com/byeron/pod042.git
+```
+
+以下は、運用に関わるディレクトリである。
+各スキルは、以下のドキュメントを直接参照してはいけない。
+ユーザーが手順を指定した場合のみ、参照を許可される。
+- `docs/`: 運用方法や検証手順などを格納する
+- `scripts/`: 決定論的に検証可能な作業（定型なテスト）のためのスクリプトを格納する
+- `sandbox/`: 動作検証用の使い捨てのサンドボックス
+
+スキルの運用手順 / スキルの検証・デバッグ手順の内、よく再利用されるものは `docs/` に格納する。
+スキルの運用とは、スキル本文に書くべきではないが第三者がオペレーションを知る時に必要な手順である。
+特にスキル間の連携の文脈を補完するためにドキュメントとして残す。
+例えば、`「既存の issue を現行の issue のテンプレートのフォーマットに強制的に変換する」`のような手順は、`docs/`に置く。
+
+スキルの運用について、決定論的に検証可能な作業はスクリプト化し `scripts/` に格納する。
 
 ## リポジトリ構成
 
 ```text
 AGENTS.md.example      運用憲法の seed（追跡）。コピー先で AGENTS.md になり、Lessons は現地で育つ
-agent/skills/          管理の置き場（目に見える名前）。デプロイ時はコピー先で .agents/skills になる
+agents/skills/         管理の置き場（目に見える名前）。デプロイ時はコピー先で .agents/skills になる
 ├── create-issue/
 ├── create-issue-dev/
 ├── create-issue-research/
@@ -44,3 +108,23 @@ scripts/
 └── entry_triage.sh
 sandbox/                       gitignore。dry-run の作業場、検証後に捨ててよい
 ```
+
+## とりあえず万能な開発環境を急いで整えたいとき
+
+開発をサポートする万能なスキル群が存在する。
+このリポジトリを用いた開発がうまくいかないときにこちらを試す。
+
+- [AIHero](https://www.aihero.dev/skills) のスキルとワークフロー
+  - [mattpocock/skills](https://www.skills.sh/mattpocock/skills)
+  - `grill-me` はこのプロジェクトのスキル (環境に依存せずに仕様を固める)
+- addyosmani のスキルとワークフロー
+  - [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
+  - README に従いコマンドを実行することで開発プロセスを進めることができる
+
+## Reference
+- [japanese-tech-writing/SKILL](https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d)
+- [cognitive-rhythm-writing/SKILL.md](https://gist.github.com/k16shikano/eb2929f13ed19c97188393d297be8432)
+- [grill-me](https://www.skills.sh/mattpocock/skills/grill-me)
+- [Context7](https://github.com/upstash/context7)
+- [ax](https://github.com/yusukebe/ax)
+
