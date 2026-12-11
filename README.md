@@ -98,11 +98,12 @@ agents/skills/         管理の置き場（目に見える名前）。デプロ
 ├── issue-reviewer-persona/
 └── issue-rules/
     ├── SKILL.md
-    ├── docs/
     └── templates/
 .agents/skills/        DSH の読み込み位置（隠し名、gitignore）。個人スキルを現地に置く
 docs/
+├── add_new_template.md        テンプレ追加時の entry 側同期検査手順
 ├── issue_skills.md            issue スキル群の案内（役割表、ライフサイクル、設定、共通検査）
+├── sync_entries.md            既存 entry を現行テンプレへ強制変換する手順
 └── test_issue_creation.md     dry-run の公式手順（sandbox/ を使って実測する）
 scripts/
 └── entry_triage.sh

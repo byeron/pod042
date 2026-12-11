@@ -1,6 +1,6 @@
 # 既存 entry を現行テンプレへ同期する手順
 
-`../SKILL.md`（rules）か `templates/` のセクションや frontmatter キーを変えたとき、既存 entry は旧構造のまま残る。この doc はその差分（drift）を機械的に洗い出し、**挿入だけで**現行構造へ寄せる手順を持つ。置き場所は `issue-rules/docs/` だが、作業対象は `templates/` ではなく `issues/` である。
+`agents/skills/issue-rules/SKILL.md`（rules）か `templates/` のセクションや frontmatter キーを変えたとき、既存 entry は旧構造のまま残る。この doc はその差分（drift）を機械的に洗い出し、**挿入だけで**現行構造へ寄せる手順を持つ。置き場所はリポジトリルートの `docs/` だが、作業対象は `templates/` ではなく `issues/` である。
 
 `templates/` 同士の複製同期を調べる手順は `add_new_template.md`（テンプレ追加手順の側）。本 doc はその後の entry 側を担う。
 
@@ -93,7 +93,7 @@ entry ごとに次を出す。
 
 ## 停止条件
 
-- rules（`../SKILL.md`）か `templates/` が読めない → 全体停止
+- rules（`agents/skills/issue-rules/SKILL.md`）か `templates/` が読めない → 全体停止
 - 開始前のテンプレ複製同期検査が通らない → 全体停止（現行構造が一意に決まらない）
 - issues フォルダが rules の定義位置に無い → 作らずに停止（create 系と同じ）
 - entry の `template-type` が読めない、または対応テンプレが無い → その entry だけ停止して報告、run は続ける
@@ -107,7 +107,7 @@ entry ごとに次を出す。
 変更後にエージェントへ検査させるための指示プロンプト。そのまま貼り付けて使用する。
 
 ```text
-agents/skills/issue-rules/docs/sync_entries.md を読み、その読み取り手順のみを実施せよ。
+docs/sync_entries.md を読み、その読み取り手順のみを実施せよ。
 ファイルの作成や編集や削除は一切行ってはならない。
 
 対象: issues/ 配下の全 .md。各ファイルの template-type から現行テンプレを解決する。

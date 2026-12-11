@@ -62,4 +62,4 @@ grep -c '\- \[x\]' issues/*.md   # どのファイルでも 0（作成時点の 
 
 - skill が見つからない/読み込まれない → `sandbox/.claude/skills` symlink の階層と、そのエージェントが使うスキルフォルダ名の確認
 - kind が期待と違う → router の Choose the kind 手順と kind 表の covers 文言を見る
-- テンプレのセクションが増減している → `issue-rules/docs/add_new_template.md` の同期検査コマンドでテンプレ側を確認（この doc の期待が古い可能性もあるので両方向で見る）
+- テンプレのセクションが増減している → `docs/add_new_template.md` の同期検査コマンドでテンプレ側を確認（この doc の期待が古い可能性もあるので両方向で見る）
