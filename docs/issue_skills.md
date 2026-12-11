@@ -1,7 +1,7 @@
 # issue スキル群
 
 リポジトリ内の `issues/` フォルダに Markdown ファイルとして issue を管理するためのスキル 8 個。git も外部トラッカーも要求しない。
-定義の正本は `agent/skills/issue-rules/SKILL.md` と `templates/` にあり、他のスキルは手順だけを持つ。
+定義の正本は `agents/skills/issue-rules/SKILL.md` と `templates/` にあり、他のスキルは手順だけを持つ。
 GitHub issue と Issue Tracker API など外部トラッカーを対象とする作業は本スコープ外。
 
 ## スキルの使い方
@@ -24,7 +24,7 @@ kind は entry の分類で、値は dev / research / base の 3 種であり、
 
 entry の status は open、done、closed の 3 種のいずれかである。
 status は done または closed へ遷移し、必要なら reopen を経つ。
-status の意味と遷移規則の正本は `agent/skills/issue-rules/SKILL.md` の Status 節であり、この節は案内である。
+status の意味と遷移規則の正本は `agents/skills/issue-rules/SKILL.md` の Status 節であり、この節は案内である。
 食い違えば rules が勝つ。
 
 - 作成。create-issue が entry を作成し、初期 status は open である。
@@ -41,7 +41,7 @@ subcommand はそれぞれ `user-blocked`、`ready`、`unpolished`、`asks`。
 ## 設定
 
 設定項目は frontmatter の既定値のみ。
-既定値の正本は `agent/skills/issue-rules/SKILL.md` の `frontmatter default values` 節であり、この表は案内である。
+既定値の正本は `agents/skills/issue-rules/SKILL.md` の `frontmatter default values` 節であり、この表は案内である。
 食い違えば rules が勝つ。
 
 | Field | Default | Meaning |

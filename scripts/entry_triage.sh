@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # entry_triage.sh - 固定文言（status / user: 接頭 / Next: 接頭 / owner）から
-# entry を機械的に triage する。定義の正本は agent/skills/issue-rules/SKILL.md の
+# entry を機械的に triage する。定義の正本は agents/skills/issue-rules/SKILL.md の
 # Fixed wording。「ready」は合成近似であり、最終的な着手可否の判断は
 # 拾うエージェント側にある（ready の主張は格納しない設計）。
 #
