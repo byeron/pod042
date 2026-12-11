@@ -11,7 +11,7 @@
 - 文章校正スキル
   - (外部依存) 文章校正: `japanese-tech-writing`
   - (外部依存) 文章のリズムを調整: `cognitive-rhythm-writing`
-  - 自分用の 文章校正ルール
+  - 自分用の 文章校正ルール: `personal-proofreading`（空の骨格のみ、これから書く）
 - 開発支援スキル
   - (外部依存) ソフトウェア仕様のたたき上げ: `grill-me`
   - (外部依存) 開発ツールの最新情報を取得: `Context7`
