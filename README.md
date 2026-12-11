@@ -40,7 +40,7 @@ npx skills add https://github.com/byeron/pod042/agents/skills --skill "*" -a uni
 
 ```Prompt
 下記の2つのスキルをこのワークスペースにインストールしてください。
-https://gist.githubusercontent.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d/raw/209db7d6d19bc4727139844c0e8d786542e9ff68/SKILL.md
+https://gist.githubusercontent.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d/raw/8f2d57610a73efc97d743c9b0b0ecb1002e09fa4/SKILL.md
 https://gist.githubusercontent.com/k16shikano/eb2929f13ed19c97188393d297be8432/raw/a3b1e26beced71d582e13314fb6f5b179b023c76/SKILL.md
 ```
 
