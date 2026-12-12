@@ -31,7 +31,6 @@ japanese-tech-writing の gist 版が更新されたときはこの表を最初�
 |---|---|---|
 | 定義と読書順 | japanese-tech-writing の 読み手の負荷の管理 | 補完。負荷の議論を定義配置の構造規則にする |
 | 表記のゆれ統一 | japanese-tech-writing に対応記載なし | 独立。語のゆれ（同じ概念を別の名で呼ぶ）は同スキルが既に持つ |
-| 中黒と全角ダッシュの禁止 | japanese-tech-writing に記載なし | 独立 |
 | 翻訳調の比喩と擬人化の禁止 | gist 版 japanese-tech-writing の該当節 | 独立。gist 版にあり手元コピーにないため、gist 版を正本として従う |
 
 ## 定義と読書順
