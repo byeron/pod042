@@ -11,7 +11,7 @@
 - 文章校正スキル
   - (外部依存) 文章校正: `japanese-tech-writing`
   - (外部依存) 文章のリズムを調整: `cognitive-rhythm-writing`
-  - 自分用の 文章校正ルール: `personal-proofreading`（空の骨格のみ、これから書く）
+  - 自分用の 文章校正ルール: `personal-proofreading`（初稿あり。中心は定義と読書順の規則）
 - 開発支援スキル
   - (外部依存) ソフトウェア仕様のたたき上げ: `grill-me`
   - (外部依存) 開発ツールの最新情報を取得: `Context7`
@@ -96,7 +96,7 @@ agents/skills/         管理の置き場（目に見える名前）。デプロ
 ├── polish-issue/
 ├── update-issue/
 ├── issue-reviewer-persona/
-├── personal-proofreading/     自分用の文章校正ルール（空の骨格。自分用はここに追跡して置く）
+├── personal-proofreading/     自分用の文章校正ルール（追跡して置く。初稿: 定義と読書順）
 └── issue-rules/
     ├── SKILL.md
     └── templates/
