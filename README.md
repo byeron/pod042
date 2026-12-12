@@ -15,7 +15,7 @@
 - 開発支援スキル
   - (外部依存) ソフトウェア仕様のたたき上げ: `grill-me`
   - (外部依存) 開発ツールの最新情報を取得: `Context7`
-  - (外部依存) Webページの fetch : `ax`
+  - (外部依存) Webページの fetch: `ax`
 
 ## Setup
 
@@ -114,13 +114,13 @@ sandbox/                       gitignore。dry-run の作業場、検証後に�
 ## とりあえず万能な開発環境を急いで整えたいとき
 
 開発をサポートする万能なスキル群が存在する。
-このリポジトリを用いた開発がうまくいかないときにこちらを試す(どれか一つでよい)。
+このリポジトリを用いた開発がうまくいかないときにこちらを試す（どれか一つでよい）。
 
 - [ponytail](https://github.com/DietrichGebert/ponytail) の導入
   - 有名な開発サポートスキル
 - [AIHero](https://www.aihero.dev/skills) のスキルとワークフロー
   - [mattpocock/skills](https://www.skills.sh/mattpocock/skills)
-  - `grill-me` はこのプロジェクトのスキル (環境に依存せずに仕様を固める)
+  - `grill-me` はこのプロジェクトのスキル（環境に依存せずに仕様を固める）
 - addyosmani のスキルとワークフロー
   - [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
   - README に従いコマンドを実行することで開発プロセスを進めることができる
