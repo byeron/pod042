@@ -124,6 +124,10 @@ sandbox/                       gitignore。dry-run の作業場、検証後に�
 - addyosmani のスキルとワークフロー
   - [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
   - README に従いコマンドを実行することで開発プロセスを進めることができる
+- pstack
+  - [pstack](https://github.com/cursor/plugins/tree/main/pstack)
+  - 雑なslop コードの生成を防ぎながらコードを生成するスキル
+  - 紹介: https://singularitysociety.org/articles/tech-blog/2026-11-26-pstack-guide/
 
 ## Reference
 - [japanese-tech-writing/SKILL](https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d)
