@@ -21,15 +21,17 @@
 
 ## Setup
 
-プロジェクトのルートに移動して、以下を実行する。
+エージェントに一連の手順をやらせるときは、プロジェクトのルートで次の Prompt を渡す。
 
 ```Prompt
-`AGENTS.md` がすでに存在する場合、それを `AGENTS.md.bk` としてバックアップし、このリポジトリの `AGENTS.md.example` を `AGENTS.md` として新規に配置する。
+プロジェクトのルートで、https://github.com/byeron/pod042 の README の Setup 節に従い、AGENTS.md の配置とスキルの導入を上から順に実行する。
+`AGENTS.md` がすでに存在する場合、それを `AGENTS.md.bk` としてバックアップし、pod042 の `AGENTS.md.example` を `AGENTS.md` として新規に配置する。
 `AGENTS.md.bk` にプロジェクト固有のルールがある場合、継承すべきと判断したものを `Lessons` 節へ追記する。
 スキルディレクトリがすでに存在する場合、スキルをそのディレクトリに追加する。
 重複するスキルがある場合、ユーザーに問い合わせる。
 ```
 
+手動で進めるときは、プロジェクトのルートに移動して、以下を実行する。
 
 ### AGENTS.md のコピー
 
@@ -146,4 +148,3 @@ sandbox/                       gitignore。dry-run の作業場、検証後に�
 - [grill-me](https://www.skills.sh/mattpocock/skills/grill-me)
 - [Context7](https://github.com/upstash/context7)
 - [ax](https://github.com/yusukebe/ax)
-
