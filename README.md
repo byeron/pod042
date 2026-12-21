@@ -16,7 +16,6 @@
   - 会話の流れを 3 行で要約: `imakita-3gyo`
 - 開発支援スキル
   - (外部依存) ソフトウェア仕様のたたき上げ: `grill-me`
-  - (外部依存) 開発ツールの最新情報を取得: `Context7`
   - (外部依存) Webページの fetch: `ax`
 
 ## Setup
@@ -60,12 +59,6 @@ https://gist.githubusercontent.com/k16shikano/eb2929f13ed19c97188393d297be8432/r
 
 ```bash
 npx skills add https://github.com/mattpocock/skills --skill grill-me -a universal
-```
-
-#### Context7
-
-```bash
-npx ctx7 setup
 ```
 
 #### ax
@@ -141,10 +134,15 @@ sandbox/                       gitignore。dry-run の作業場、検証後に�
   - [pstack](https://github.com/cursor/plugins/tree/main/pstack)
   - 雑なslop コードの生成を防ぎながらコードを生成するスキル
   - 紹介: https://singularitysociety.org/articles/tech-blog/2026-11-26-pstack-guide/
+- [Context7](https://github.com/upstash/context7)
+  - 開発ツールの最新情報を取得する
+
+  ```bash
+  npx ctx7 setup
+  ```
 
 ## Reference
 - [japanese-tech-writing/SKILL](https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d)
 - [cognitive-rhythm-writing/SKILL.md](https://gist.github.com/k16shikano/eb2929f13ed19c97188393d297be8432)
 - [grill-me](https://www.skills.sh/mattpocock/skills/grill-me)
-- [Context7](https://github.com/upstash/context7)
 - [ax](https://github.com/yusukebe/ax)
