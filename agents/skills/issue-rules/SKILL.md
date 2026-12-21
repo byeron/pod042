@@ -62,15 +62,51 @@ description: >-
 
 ## Status
 
-| status | 意味 |
-|---|---|
-| open | Goal の終端状態にまだ到達も検証もされていない。entry は着手可能な作業を表す |
-| done | Goal の終端状態が達成済みと検証された。検証記録は entry 自身の中に載る |
-| closed | この entry では以後作業を行わない。Goal が達成されたか否かは何も主張しない。到達は常にユーザー決定である。entry の却下、作業を子 entry 群へ移すこと、done entry の記録の退役 |
+issue は 3 区分に分ける。区分名は固定のインターフェース用語で `blocked`（まだ着手できない）、`ready`（着手可能な）、`settled`（終了）である。status と 3 区分の対応は下の表の区分列が正本で、1 つの status が複数の区分を跨いでよい。
+区分の成否は保持せず、読み取り時に導出する:
+
+- `blocked`: open の entry で、読み取り時に Blocking Items の未解決の行の数がゼロでないもの。行頭が `user: ` の行は、特にユーザー判断を待っていることを示す
+- `ready`: open の entry で、読み取り時に Blocking Items の未解決の行の数がゼロであるもの
+- `settled`: status が done または closed の entry。done は証拠に基づく決着、closed は事務に基づく決着で、区分は Goal の達成を主張せず追及の終了だけを主張する
+
+| status | 区分 | 意味 |
+|---|---|---|
+| open | `blocked` / `ready` | Goal の終端状態にまだ到達も検証もされていない。entry はまだ追及されている作業を表す。2 区分のどちらにいるかは保持せず、読み取り時に Blocking Items から導出する |
+| done | `settled` | Goal の終端状態が達成済みと検証された。検証記録は entry 自身の中に載る |
+| closed | `settled` | この entry では以後作業を行わない。Goal が達成されたか否かは何も主張しない。到達は常にユーザー決定である。entry の却下、作業を子 entry 群へ移すこと |
 
 done は証拠に基づき、closed は事務に基づく。done を経ずに closed になった entry は、完了ではなく追及をやめる決定を記録する。
+done と closed は open からの並列な終端状態である。done から closed へは絶対に遷移せず、closed から done へも遷移しない。終端状態からの唯一の出口は reopen である。
 
 done は entry の kind の検証ゲートが成立したときに遷移する。ゲートは機械的チェックなので、エージェントは遷移してよいが、その場合は報告しなければならない。子 entry を持つ entry は対象外で、その done はユーザー決定のまま残る。closed への遷移はユーザーの明示的な指示でのみ行い、エージェントは条件の報告だけができる。
+
+## Blocking items
+
+1. blocking item は entry が抱える未解決の問いである。未解決のあいだ entry を ready にしない（blocked / ready の導出規則は Status 節）。item の置き場は entry 本文の Blocking Items 節で、行の形はテンプレと Fixed wording の `user: ` 項が定める。
+2. 各 item は 2 つの独立した軸を持つ。軸そのものは保存せず、保存されるインターフェースは `user: ` 接頭辞（`adjudication` の待機標識）のみである。保存した分類標識は item の内容が変わると必ず古くなる。
+
+選択肢の形（応答空間の形。読み取り時に同じ行の選択肢の列挙から読む）:
+
+| 形 | 定義 |
+|---|---|
+| `enumerated` | 選択肢を 2 つ以上列挙できる |
+| `open` | 選択肢を列挙できない |
+
+決定様式（何が item を閉じるか）:
+
+| 決定様式 | 何が item を閉じるか | 閉じられる主体 | 待機中の行の標識 |
+|---|---|---|---|
+| `verification` | 実測の証拠が答えを差し出す。選ぶ主体は存在しない | 証拠を entry に載せたスキル | 接頭辞なし |
+| `adjudication` | entry の記録と検証結果から答えが導出できず、ユーザーの判断が答えを作る | ユーザーのみ | `user: ` 接頭辞 |
+| `acceptance` | 答えを持たないまま維持するという決定によって閉じる。research テンプレの「未確定のまま維持」がその実現 | ユーザーのみ | 待機状態は持たず、adjudication に対する答えの 1 形態として現れる |
+
+3. `adjudication` の成立条件。adjudication item は、答えが entry の記録（Goal、Acceptance Criteria、Blocking Items 以外の本文）と既知の検証結果から導出できないときにだけ成立する。最適 1 つが強制されているように見える選択が導出可能なら、それは問いではなく導出決定であり、Blocking Items ではなく該当セクションの決定文として記録する。
+4. トレードオフ。adjudication item の選択肢が互いに両立せず、各選択肢が何かを得て何かを失うとき、item が求めるものはトレードオフそのものの裁定である。entry に提示してよい材料は選択肢と各選択肢の得・失までであり、重み付けはユーザーの判断に属するので、エージェントの推薦は重み付けに取って代わらない。
+5. 着手の権限。既存 entry に対する作業操作（polish、decomp、update、および既存 entry を対象とする create の dispatch）は、次の 2 条件のいずれかが成立するときだけ行ってよい:
+   - ユーザーが entry と作業を明示的に指示している
+   - 読み取り時に entry が `ready` であり、その作業が会話スレッドの最新の `Next: ` 依頼と一致している
+   どちらも成立しないとき、スキルは entry を編集せず、ready でない理由（未解決の blocking 行、一致する依頼の欠如）だけを報告する。open であることは ready を意味しない。
+6. 着手待ち。着手させたくない entry を保持するのに専用の標識は不要である。entry 側に一致する `Next: ` 依頼がなければ、entry はエージェントの権限から自動的に外れる。待機している理由を entry の中に明示したいときだけ、Blocking Items に `user: ` 行で待つ内容を記す（解放は、ユーザーの指示によるその行の削除をもって行う）。
 
 ## Parent link
 
@@ -99,7 +135,7 @@ done は entry の kind の検証ゲートが成立したときに遷移する�
 - `- YYYY-MM-DD persona名: comment`: 会話スレッドの全コメントの固定行形。date は作業の日付、name は行動した persona 名
 - `none`: コメントを 1 件も持たない会話スレッドの文言
 - `Next: `: 作業単位のコメントを締める依頼コメントの固定接頭辞。後続のテキストには次の編集者への依頼内容を書く
-- `user: `: ユーザー決定を待つ blocking items 行の固定接頭辞。entry がユーザー決定を待たないかどうかは、読み取り時に節を読んで導出する。ready を格納した主張は次の編集で古くなるため、マーカー、コメント、status としては絶対に保存しない
+- `user: `: ユーザー決定を待つ blocking items 行の固定接頭辞で、Blocking items の決定様式 `adjudication` の標識である。他の様式（`verification` / `acceptance`）の行は接頭辞を持たない。entry がユーザー決定を待たないかどうかは、読み取り時に節を読んで導出する。ready を格納した主張は次の編集で古くなるため、マーカー、コメント、status としては絶対に保存しない
 
 ## Invariants
 

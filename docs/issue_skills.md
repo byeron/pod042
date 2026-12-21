@@ -23,14 +23,16 @@ kind は entry の分類で、値は dev / research / base の 3 種であり、
 ## ライフサイクル
 
 entry の status は open、done、closed の 3 種のいずれかである。
+3 区分（`blocked` まだ着手できない / `ready` 着手可能な / `settled` 終了）との対応は rules の Status 節の区分列が正本で、open は `blocked` と `ready` を跨ぎ、区分は保持されず読み取り時に Blocking Items から導出される。
 status は done または closed へ遷移し、必要なら reopen を経つ。
+done と closed は open からの並列な終端で、done から closed への遷移は存在しない。
 status の意味と遷移規則の正本は `agents/skills/issue-rules/SKILL.md` の Status 節であり、この節は案内である。
 食い違えば rules が勝つ。
 
 - 作成。create-issue が entry を作成し、初期 status は open である。
 - 磨き上げ。polish-issue は open の entry の意味を精緻化し、会話スレッドにコメントを追記して `Next: ` 依頼で締め、`owner` でバトンを渡す。
 - 分割。1 entry に課題が多すぎるときは、decomp-issue が open な親を子 entry 群へ分ける。子を持つ entry の done はユーザー決定のみで動く。
-- 進行。進行は update-issue が進める。update も全ての作業単位を `Next: ` 依頼コメントで締める。blocking item の行頭に `user: ` がある行はユーザー判断を待っていることを示し、待たないことは記載ではなく読み取り時に導出する。
+- 進行。進行は update-issue が進める。update も全ての作業単位を `Next: ` 依頼コメントで締める。blocking item の行頭に `user: ` がある行はユーザー判断を待っていることを示し、待たないことは記載ではなく読み取り時に導出する。blocking item は選択肢の形（`enumerated` / `open`）と決定様式（`verification` / `adjudication` / `acceptance`）の 2 軸で定義され、正本は rules の `Blocking items` 節である。作業操作はユーザーの明示的指示、または entry が `ready` で最新の `Next: ` 依頼と一致するときだけ行ってよい（同じく rules の `Blocking items` 節が正本）。
 - 完了。done は entry の kind の検証ゲートが成立し、検証記録が entry 自身に載って初めて遷移する。
 - 終止。closed は以後作業を行わないという事務の決定で、Goal の成否を主張せず、到達には常にユーザー決定を要する。
 - reopen。開き直しより古い検証記録には stale マーカーが付き、done ゲートの証拠ではなくなる。標識された行は新しい証拠によって置換される。
