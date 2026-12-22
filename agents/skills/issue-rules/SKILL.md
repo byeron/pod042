@@ -6,6 +6,8 @@ description: >-
 
 # issue-rules
 
+> **このファイルは `plan-b-templates` ブランチ上のドラフト。**承認された同期 (frontmatter / Status 導出 / thread / fixed wording) を適用し、未決断の 2 箇所を `要決断` マークで原文ごと残している。一覧と対応は `docs/plan_b_sync_gaps.md` を参照。
+
 ## Reference contract
 
 1. このファイルと `templates/` フォルダは、issue ファイルに関するあらゆる定義の唯一の正本である。consumer スキル（issue ファイルの作成や編集を担うスキル。create-issue など）は、このファイルの全定義を選別せずに文言どおり適用しなければならない。
@@ -77,7 +79,10 @@ issue は 3 区分に分ける。区分名は固定のインターフェース�
 | closed | `settled` | この entry では以後作業を行わない。Goal が達成されたか否かは何も主張しない。到達は常にユーザー決定である。entry の却下、作業を子 entry 群へ移すこと |
 
 done への遷移は entry の kind の検証ゲートが満たされたとき機械的に起き、機械的チェックは担当エージェントの仕事として留める。done 遷移の直前に、担当エージェントは変更を commit し hash を entry の `commit` key に書き込み、その commit の変更であることを示す検証 evidence を entry に記録しなければならない。子 entry を持つ entry はゲートの対象外で、その done はユーザー決定のまま残る。open 子を残したまま親を done / closed にする操作は、open 子とその status を添えてユーザーへ報告したあとだけに通る。
-子 entry を持つ entry の done ゲートは、読み取り時に全ての子が終端 status であり、かつ親自身の各 AC を支える reopen 後の evidence があることである。他の kind と同じ機械ゲートで、例外は持たない。open 子を残したまま親を done / closed にする操作は、open 子とその status を添えてユーザーへ報告したあとだけに通る。
+
+> **要決断 #3（保留中）** 親 entry の done の扱い。
+> 旧（上段の「対象外」文が残っている間は有効）: 子 entry を持つ entry は done の機械ゲートの対象外で、ユーザー決定のまま。
+> 提案: 親の done ゲートは「読み取り時に全ての子が終端 ∧ 親自身の各 AC を支える reopen 後の evidence あり」の導出に置き換え、機械ゲートの例外を廃止する。open 子残置時の報告義務は Parent link 節に残す。この節と done / close 手順の条項が同時に書き換わる。
 
 closed への遷移はユーザーの明示的な指示でのみ到達でき、エージェントは遷移条件を報告するだけで自分では行えない。done から closed への直接遷移は禁止で、まず open へ reopen してから閉じ直す。
 
@@ -93,7 +98,9 @@ evidence の有効性は標識では保持しない。読み取り時に、evide
    - `state`: 初期値は `open`。閉じた状態への変遷は操作結果（answer / accept / evidence による observe）でのみ起き、手で初期値を書き換えない
    - `qid`: entry 内で一意の番号。evidence や決定文から引くための本文内参照で、ファイル横断のアドレスではない。entry をまたいで同一 qid が存在してよい
 
-   これらの field は保存する。分類標識の保存を禁じた旧規則の理由は「行に打った標識は次の編集で漂う」ことだった。question は qid で一意に名付けられた実体であり、更新はその実体にだけ向かうので、漂いは構造的に起きない。
+> **要決断 #2（保留中）**: question の kind / state を field として保存する方針の根拠文。
+> 旧条文（撤去済み）: 「保存されるインターフェースは Blocking Items 行の `user: ` 接頭辞のみで、軸そのものは保存しない。保存した分類標識は次の編集で古くなる」。
+> 上記 1・2 と Status 節の導出はこの保存方針を前提にする。却下された場合は Status 節の導出・テンプレの questions yaml・この節がまるごと差し戻る。旧方針が生きていた理由は「行に標識を打つと漂う」ことで、実体として持つ限り更新対象は qid で一意に定まり、旧理由自体が成り立たないという説明が提案の根拠になる。
 
 3. `adjudication` は、entry の記録と検証結果から導出できないときだけ成立する。導出できる問いは question にせず、結論を対応するセクションへ決定文として記録する（「記録から導出できる問いを question にしない」は kind によらず成立する）。`verification` は entry が機械的検証を持つ kind（dev）で最も自然に出現するが、この条項の成立条件は kind と無関係である。
 4. `enumerated` の question は `options` に選択肢とその `gains` / `losses` を添える。選択肢と、各選択肢が得させるものと失わせるものまでが提示の材料で、重み付けはユーザーの判断に属する。トレードオフの数式化は試みず、プロンプトやスキルへ持ち込まない。
@@ -128,6 +135,8 @@ evidence の有効性は標識では保持しない。読み取り時に、evide
 - `- YYYY-MM-DD persona名: comment`: 会話スレッドの全コメントの固定行形。date は作業の日付、persona名 は行動した persona 名
 - `none`: コメントを 1 件も持たない会話スレッドの文言
 - `pending`: research の Conclusion がまだ結論を持たないことの作成時標識
+
+撤去した固定文言（案 A 形との差分）: `stale: pre-reopen record...` は evidence 日付と reopen 日付の読み取り時比較に置換、`Next: ` は frontmatter request に置換、`user: ` は question の kind 表現に置換、research の固定 AC 項目は「全 question が閉じるか acceptance 済み」の導出に置換。
 
 ## Invariants
 
