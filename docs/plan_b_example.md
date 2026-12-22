@@ -150,6 +150,7 @@ persona の不変条件は「**行動者の位置にだけ出現する**」こ�
 | AC の `- [ ]` checkbox | check は event。AC 節に保存しない | 案 B のみ |
 | `stale: pre-reopen` 標識 | 消滅。reopen event と evidence timestamp の比較で導出 | 案 B のみ |
 | `owner`（割り当ての保存） | claim event（lease。session id + TTL）。active lease は導出 | 案 B のみ |
+| `title`（期待状態型の見出し） | 廃止。表示名は `issue ls` 等で Goal から導出（list なら先頭 + 件数）、アドレス性は filename slug が担う。title は現行テンプレで Goal と placeholder が同一の第二の真実で、goal 改訂や reopen のたびに最も古くなる値 | 案 B のみ |
 | status / parent / kind / thread | そのまま | 核 |
 
 frontmatter に増える 2 つは案 A からも個別に载せられる互換追加で、消える 3 つ（`user: `・`Next: `・`stale:`）の方が案 B 固有の決断である。案 A は足すだけ、案 B は足したうえで固定文言を退蔵する、という境界がこの表に一致する。

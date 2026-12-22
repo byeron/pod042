@@ -79,6 +79,14 @@ entry 1 ファイル基盤は維持し、中に住み分ける。
 
 却下した代替: question の独立ファイル化（entry の body から分断され、1 entry 1 ファイルの review 単位が壊れる）、SQLite（git diff と worktree 並列を失う）。
 
+### AC と question、そして分割単位
+
+AC は達成の主張、question はその主張の中に残った未知変数である。変数には 3 種あり、verification は世界の事実の穴（実測が閉じる）、adjudication は意志の穴（決定が閉じる）、acceptance は穴のまま置く宣言（宣言自体が閉じるが、AC の主張をその変数に依存しない形に書き直す義務を生む）。done ゲートは「全 AC の全変数が埋まったか acceptance されたか」の同値変形で、現行 research テンプレの固定 gate 行はこの条文化である。
+
+分割単位は AC（課題 + アプローチの組）のグループで、「他に何も待たずに done を宣言できる単位」が child entry を持つ。トリガーは並列 dispatch・ゲート独立・kind/検証 scope 差（同居不可なので強制）・owner 境界・context 予算。1 AC はちょうど 1 entry が所有し、移動であってコピーではない。
+
+question は AC の内部なので単独で issue にならない。adjudication は AC に随行して子の新 qid（provenance 付き）に生まれ変わり、verification の qid は使い手の entry に残り、重い測定を担う research child の evidence を observe で参照して閉じる。goal・thread・時間帯は分割しない。
+
 ### 消えるもの
 
 - `stale: pre-reopen` マーカーは不要。reopen がイベントなので stale は `evidence.created < last_reopen_ts` の比較で導出
