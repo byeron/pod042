@@ -6,7 +6,7 @@ description: >-
 
 # issue-rules
 
-> **このファイルは `plan-b-templates` ブランチ上のドラフト。**承認された同期 (frontmatter / Status 導出 / thread / fixed wording) を適用し、未決断の 2 箇所を `要決断` マークで原文ごと残している。一覧と対応は `docs/plan_b_sync_gaps.md` を参照。
+> **このファイルは `plan-b-templates` ブランチ上のドラフト。**承認された同期 (frontmatter / Status 導出 / thread / fixed wording / 親 done ゲート) を適用し、未決断の 1 箇所を `要決断` マークで原文ごと残している。一覧と対応は `docs/plan_b_sync_gaps.md` を参照。
 
 ## Reference contract
 
@@ -78,11 +78,14 @@ issue は 3 区分に分ける。区分名は固定のインターフェース�
 | done | `settled` | Goal の終端状態が達成済みと検証された。検証記録（Evidence）は entry 自身の中に載る |
 | closed | `settled` | この entry では以後作業を行わない。Goal が達成されたか否かは何も主張しない。到達は常にユーザー決定である。entry の却下、作業を子 entry 群へ移すこと |
 
-done への遷移は entry の kind の検証ゲートが満たされたとき機械的に起き、機械的チェックは担当エージェントの仕事として留める。done 遷移の直前に、担当エージェントは変更を commit し hash を entry の `commit` key に書き込み、その commit の変更であることを示す検証 evidence を entry に記録しなければならない。子 entry を持つ entry はゲートの対象外で、その done はユーザー決定のまま残る。open 子を残したまま親を done / closed にする操作は、open 子とその status を添えてユーザーへ報告したあとだけに通る。
-
-> **要決断 #3（保留中）** 親 entry の done の扱い。
-> 旧（上段の「対象外」文が残っている間は有効）: 子 entry を持つ entry は done の機械ゲートの対象外で、ユーザー決定のまま。
-> 提案: 親の done ゲートは「読み取り時に全ての子が終端 ∧ 親自身の各 AC を支える reopen 後の evidence あり」の導出に置き換え、機械ゲートの例外を廃止する。open 子残置時の報告義務は Parent link 節に残す。この節と done / close 手順の条項が同時に書き換わる。
+done への遷移は entry の kind の検証ゲートが満たされたとき機械的に起き、機械的チェックは担当エージェントの仕事として留める。done 遷移の直前に、担当エージェントは変更を commit し hash を entry の `commit` key に書き込み、その commit の変更であることを示す検証 evidence を entry に記録しなければならない。
+子 entry を持つ entry の done ゲートは、読み取り時に次のすべてが成立することである。
+(a) link 検索で導出される全ての子が `done` である。`closed` の子は認められず、1 つでもあればゲートは成立しない。
+(b) 親がまだ所有している各 AC を支える evidence が、親の直近の reopen 以降に存在する。
+(c) 親の Questions 節に state が `open` の question がゼロである。
+このゲートは他の kind と同じ機械ゲートで、例外を持たない。
+closed 子がゲートを壊したときの出口は、子の reopen、AC を親に戻して親が証明する、Goal と AC の書き換え後に閉じ直しの 3 つで、いずれもユーザー決定である。
+open 子を残したまま親を done / closed にする操作は、open 子とその status を添えてユーザーへ報告したあとだけに通る。
 
 closed への遷移はユーザーの明示的な指示でのみ到達でき、エージェントは遷移条件を報告するだけで自分では行えない。done から closed への直接遷移は禁止で、まず open へ reopen してから閉じ直す。
 
