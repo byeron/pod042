@@ -99,7 +99,7 @@ agents/skills/         管理の置き場（目に見える名前）。デプロ
 ├── create-issue-research/
 ├── decomp-issue/
 ├── polish-issue/
-├── update-issue/
+├── exec-issue/
 ├── issue-reviewer-persona/
 ├── personal-proofreading/     自分用の文章校正ルール（追跡して置く。定義と読書順、引き算）
 ├── imakita-3gyo/              会話の流れを3行で要約（トリガー: 今北産業）

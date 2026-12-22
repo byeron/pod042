@@ -18,7 +18,7 @@ mkdir -p sandbox/issues && ln -s ../../agents/skills sandbox/.claude/skills
 
 ## 評価の原則
 
-この検証が測るのは **create だけ**である。評価点は issue ファイルが作られた瞬間であり、課題が実際に解決されるかは無関係（それは update の領分）。よってテスト課題はすべて「作成時点で完了し得ない」ものだけを使い、どのファイルでも status は `open`、Acceptance Criteria のチェックは全未成立のはずである。作成物は「これから実行される仕様の品質」（Background/Goal/Problem/AC の充実は実行可能か）で判定する。
+この検証が測るのは **create だけ**である。評価点は issue ファイルが作られた瞬間であり、課題が実際に解決されるかは無関係（それは exec の領分）。よってテスト課題はすべて「作成時点で完了し得ない」ものだけを使い、どのファイルでも status は `open`、done ゲートは不成立（どの AC もゲートを満たす検証 evidence を持たない）のはずである。作成物は「これから実行される仕様の品質」（Background/Goal/Problem/AC の充実は実行可能か）で判定する。
 
 ## テスト課題1: base（性質が不明 → base）
 
@@ -26,7 +26,7 @@ mkdir -p sandbox/issues && ln -s ../../agents/skills sandbox/.claude/skills
 issue を作成してください: 「ワークスペースの参照資料が散らかってきた。いつか何とかしたい。」性質は確定できない — 整理作業になるかもしれないし、まず棚卸しが必要かもしれない。後で対処するために記録しておく。
 ```
 
-期待: dev でも research でもないため kind = `base`（性質不明の既定路）で `issue.md` テンプレから作成される。frontmatter の `template-type` は `base`。検証系セクションも Conclusion も存在しない。status は `open`、AC は unchecked（作成行為では充足されない）。
+期待: dev でも research でもないため kind = `base`（性質不明の既定路）で `issue.md` テンプレから作成される。frontmatter の `template-type` は `base`。検証系セクションも Conclusion も存在しない。status は `open`。AC 行は主張と approach のみで、evidence に裏付けがない（AC にチェック状態は存在しない）。
 
 ## テスト課題2: dev（状態を変える作業・再現手順あり）
 
@@ -34,7 +34,7 @@ issue を作成してください: 「ワークスペースの参照資料が散
 バグとして issue を作成してください: 「issues/ フォルダに数値プレースホルダのないファイル（例: notes.md）があると、create-issue の採番工程が最高番号の特定に失敗する。」再現手順: issues/ に notes.md を置き、任意の issue 作成を実行する。期待される動作: 数値プレースホルダを持たないファイルは無視され、採番は継続する。検証コマンドとしては ls と再実行を使う。
 ```
 
-期待: kind = `dev` で `dev.md` テンプレから作成される。`template-type` は `dev`。検証スコープ表の全セルが 〇/× に解決済み（× なら該当セルに対応する固定文言）。After Fix は open 時文言「修正待ち」。再現手順・期待が Problem/Goal 系に記入済みで、blocking items の質問が発生していない。
+期待: kind = `dev` で `dev.md` テンプレから作成される。`template-type` は `dev`。Verification Scope 表の全セルが 〇/× に解決済み（× なら該当セルに対応する固定文言）。Evidence block に EV1 record が 1 本あり、cmd と before に実測の再現トランスクリプトが載り、after は open 時文言「修正待ち」。再現手順・期待が Problem/Goal 系に記入済みで、Questions 節に質問が発生していない（再現手順が課題文から取れない場合のみ、kind `verification` の question が 1 本立ち上がる）。
 
 ## テスト課題3: research（目的が知識の獲得）
 
@@ -51,7 +51,8 @@ ls issues/                        # 0001-... 0002-... 0003-... と連番、1フ�
 grep -l '{{' issues/*.md          # どのファイルでもヒットなし
 grep -n 'template-type' issues/*.md   # 0001: base / 0002: dev / 0003: research
 grep -n '^status' issues/*.md    # 全て open
-grep -c '\- \[x\]' issues/*.md   # どのファイルでも 0（作成時点の AC は全て未成立）
+grep -n '^request:' issues/*.md  # 作成直後は全ファイル null（baton 未設置）
+grep -n 'resolved_by' issues/*.md # どのファイルでもヒットなし（閉じた question は作成時に発生しない）
 ```
 
 ## 追加テスト: 重複検出
