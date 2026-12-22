@@ -22,6 +22,8 @@ description: >-
 2. entry とその status を読む: done か closed の entry は子を取らない（`Parent link` の規則）。
    status が該当したら、分割できないことを報告して停止する。
 3. `Parent link` の規則に従い、既存の子を導出して報告する。分割は既存の子の集合への追加として進む。
+4. mapping を始める前に、分割可能性のゲートを通す。すべての Acceptance Criteria 行が主張と `approach:` を持ち、work stream（「他に何も待たずに done を宣言できる組」）への grouping が親の記録だけから決まること。このゲートは entry の状態に対する条件であり、他のスキルの実行履歴やフラグは参照しない。
+   決まらないなら停止し、grouping を決めている AC と、決まらない理由（approach 未定、AC の範囲未確定、state `open` の question が grouping を塞いでいるならその qid）を報告する。次作業が明確なときだけ、それを内容とする request を置いてよく（requester はこの run の行動者 persona）、手渡しの事実の履歴行 1 本を会話スレッドに残す。何も置いていないなら、何も置かないで報告する。
 
 ## Map the parent's work onto children
 
