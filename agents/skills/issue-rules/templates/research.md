@@ -33,7 +33,7 @@ request: {{ baton が無い間は null。あるときは action (次動作) / de
 # - qid: Q1
 #   kind: verification   # verification (実測の証拠で閉じる) / adjudication (ユーザーの決定で閉じる) / acceptance (未確定のまま維持する宣言で閉じる)
 #   shape: open          # enumerated (2 つ以上の選択肢) / open
-#   state: open          # 初期値は open。閉じた状態は動詞の結果として載る
+#   state: open          # 初期値は open。閉じると closed になり resolved_by 行 (EV 参照 / answer / accept) が増える
 #   ask: {{ 確証のない事項と、何が確認できれば閉じるか }}
 []
 ```

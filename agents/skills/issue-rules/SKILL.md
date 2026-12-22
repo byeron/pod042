@@ -76,11 +76,12 @@ issue は 3 区分に分ける。区分名は固定のインターフェース�
 | done | `settled` | Goal の終端状態が達成済みと検証された。検証記録（Evidence）は entry 自身の中に載る |
 | closed | `settled` | この entry では以後作業を行わない。Goal が達成されたか否かは何も主張しない。到達は常にユーザー決定である。entry の却下、作業を子 entry 群へ移すこと |
 
-done への遷移は entry の kind の検証ゲートが満たされたとき機械的に起き、機械的チェックは担当エージェントの仕事として留める。done 遷移の直前に、担当エージェントは変更を commit し hash を entry の `commit` key に書き込み、その commit の変更であることを示す検証 evidence を entry に記録しなければならない。
+done への遷移は entry の kind の検証ゲートが満たされたとき機械的に起き、機械的チェックは担当エージェントの仕事として留める。kind の検証ゲートが問われる done 遷移の直前に、担当エージェントは変更を commit し hash を entry の `commit` key に書き込み、その commit の変更であることを示す検証 evidence を entry に記録しなければならない。コード変更を伴わない親 entry はこの commit 要求の対象外で、commit キーは空のままでもよい。
+base kind は機械的検証を持たない。base entry の done は機械的に起こさず、AC の目処と共通条件が満たされたとき担当エージェントが done 候補として報告し、遷移はユーザーの明示的な指示でのみ行う。
+どの entry の done ゲートにも共通条件として、Questions 節に state が `open` の question がゼロでなければならない。leaf も親も同じ条件を負う。
 子 entry を持つ entry の done ゲートは、読み取り時に次のすべてが成り立つとき満たされる。
 (a) link 検索で導出される全ての子が `done` である。`closed` の子は認められず、1 つでもあればゲートは成立しない。
 (b) 親がまだ所有している各 AC を支える evidence が、親の直近の reopen 以降に存在する。
-(c) 親の Questions 節に state が `open` の question がゼロである。
 このゲートは他の kind と同じ機械ゲートで、例外を持たない。
 closed の子がいてゲートが成立しないときの出口は 3 つある。子 reopen する、AC を親に戻して親が証明する、Goal と AC を書き換えてから閉じ直す。いずれもユーザー決定である。
 open 子を残したまま親を done / closed にする操作は、open 子とその status を添えてユーザーへ報告したあとだけに通る。
@@ -96,7 +97,7 @@ evidence の有効性は標識では保持しない。読み取り時に、evide
 2. 各 question はつぎの field を持つ:
    - `kind`（何によって question が閉じるか）: `verification`（実測の証拠が閉じる）/ `adjudication`（ユーザーの決定が閉じる）/ `acceptance`（未確定のまま維持する決定が閉じる）
    - `shape`（答えの形式）: `enumerated`（2 つ以上の選択肢が列挙できる）/ `open`（列挙できない）
-   - `state`: 初期値は `open`。閉じた状態への変遷は操作結果（answer、accept、evidence による observe）でのみ起き、`state` を手で書き換えない
+   - `state`: 初期値は `open`。閉じた状態への変遷は操作結果（answer、accept、evidence による observe）でのみ起き、`state` を手で書き換えない。閉じた question は record を消さず `state` を `closed` に変え、閉じた経路を `resolved_by` 行として添える（`verification` は EV 参照、`adjudication` は `answer (日付 persona)`、`acceptance` は `accept`）
    - `qid`: entry 内で一意の番号。evidence と決定文が引くための本文内参照で、ファイル横断のアドレスではない。entry をまたいで同一 qid が存在してよい
 
    これらの field は保存する。分類標識を行に打って浮かべると、次の編集で漂う。question は qid で一意に名付けられた実体であり、更新はその実体にだけ向かうので、漂いは構造的に起きない。
