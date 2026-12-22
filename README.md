@@ -109,7 +109,13 @@ agents/skills/         管理の置き場（目に見える名前）。デプロ
 .agents/skills/        DSH の読み込み位置（隠し名、gitignore）。外部依存の文章スキルを現地に置く
 docs/
 ├── add_new_template.md        テンプレ追加時の entry 側同期検査手順
+├── agent_ready_plugin_notes.md 夜間プラグインの読み取り契約とドロワー定義
+├── nightly_plugin_playbook.md  夜間プラグイン開発手順書（別セッション用）
+├── nightly_routing_design.md   夜間ルーティング設計（承認モデル、lease、空振り）
 ├── issue_skills.md            issue スキル群の案内（役割表、ライフサイクル、設定、共通検査）
+├── plan_b_example.md          案 B の entry 実例
+├── plan_b_sync_gaps.md        案 A → 案 B のギャップと移行記録
+├── redesign_proposals.md      再設計案の検討記録
 ├── sync_entries.md            既存 entry を現行テンプレへ強制変換する手順
 └── test_issue_creation.md     dry-run の公式手順（sandbox/ を使って実測する）
 scripts/
