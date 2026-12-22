@@ -33,7 +33,5 @@ description: >-
 
 1. entry が着手可能であることを検証する:
    - Problem の list が記入済みである
-   - すべての Acceptance Criteria 項目（課題とアプローチの組）が、そのアプローチの手順サブ項目を携えている
-   - 固定の不確実性解決項目（issue-rules の `Fixed wording`）が Acceptance Criteria として原文どおり存在する
-2. 固定項目はアプローチの手順サブ項目を持たない
+   - すべての Acceptance Criteria 項目が、主張とアプローチを埋められている
 3. 完成済みのファイルへ `create-issue` の検査と報告の手順を適用する

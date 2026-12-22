@@ -28,7 +28,7 @@ description: >-
 ## Fill the dev sections
 
 1. Verification Scope の表を確定する。各セルはテンプレの placeholder の choices のいずれか一つを持つ。
-2. Verification Commands、Before Fix、After Fix の各セクションを、確定したセルに対してテンプレが定める fallback の固定文言で記入する。作成時、After Fix にはテンプレの open 時の文言が入る。
+2. Evidence block に最初の証拠記録を 1 件記入する。cmd と before は確定した Verification Scope のセルに対してテンプレが定める fallback の固定文言で埋める (機械的な検証が × なら cmd は該当なし、機械的な検証が 〇 で再現が × なら before は再現手順不明、それ以外は修正前のコマンドと出力)。after は作成時の文言「修正待ち」のままで置く。
 
 ## Check and deliver
 
@@ -37,8 +37,8 @@ description: >-
    - 期待される結果が依頼に述べられている
    - Verification Scope の表は確定済み
 2. 再現手順が欠けているなら:
-   - 再現セルにはそのセルの choices のうち否定側を記入する
-   - Before Fix にはテンプレが定める fallback の固定文言を記入する
-   - 再現に関する問いをテンプレの Blocking Items placeholder に記録する
-3. この節の item 2 の blocking item が存在するときだけ、作成済みファイルを承認する
+   - 再現セルには × を記入する
+   - 最初の証拠記録の before にはテンプレが定める fallback の固定文言を記入する
+   - 再現に関する問いをテンプレの Questions yaml block に question として加える (qid は Q1 から採番、kind は verification、shape は open、state は open)
+3. 再現手順を欠く entry はこの question により読み取り時に blocked になる。作成自体は認められ、以後の着手は issue-rules の着手の権限のゲートが防ぐ
 4. 完成済みのファイルへ `create-issue` の検査と報告の手順を適用する
