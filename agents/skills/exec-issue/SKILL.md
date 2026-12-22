@@ -1,30 +1,57 @@
 ---
-name: update-issue
+name: exec-issue
 description: >-
-  既存の Markdown issue の状態と記録の変更: status 遷移、reopen、検証 evidence の記録、questions の閉鎖。
-  文章の磨きや分割には使わない（polish-issue、decomp-issue）。
+  既存の Markdown issue の作業単位を引き受ける契約: 「着手して」「進めて」「実測して」に応えて作業し、
+  検証 evidence を記録し、questions を閉じ、結果として status を更新する。
+  閉じる・reopen・question への回答の依頼もゼロ作業量の作業単位としてここで処理する。
+  文章の磨きや分割には使わない（polish-issue、decomp-issue）。起票には使わない（create-issue）。
 ---
 
-# update-issue
+# exec-issue
+
+**1 つの entry に対して 1 つの作業単位を引き受け、単位が終わった時点で entry を読み取り真実の状態へ置く。作業そのもの（実装、実測、調査）は実行 agent の通常能力であり、このスキルが定義するのは作業を記録へ結びつける契約だけである。**
 
 ## Load the required skills
 
-操作を始める前に必ず、以下のスキルを読む (このファイルが読み込まれたスキルディレクトリの兄弟として解決する)
+作業を始める前に必ず、以下のスキルを読む (このファイルが読み込まれたスキルディレクトリの兄弟として解決する)
 - `issue-rules/SKILL.md`：その定義を終始適用する。
 
-## Locate the target issue
+## Take the work unit
 
 1. ユーザーが対象 issue（パスまたは番号）を指定する。
    番号はファイル名プレフィックスの照合で解決する。
-   一致するファイルが 0 件または複数の場合は、編集を始める前にどれを指すのか尋ねる。
+   一致するファイルが 0 件または複数の場合は、作業を始める前にどれを指すのか尋ねる。
 2. ファイルを読み、`template-type` キーから kind を取り、その kind を保つ。
    kind の変更はこのスキルの範囲外である（issue-rules `Templates` 項 4）。
 3. 1 つの依頼が複数の issue にまたがる場合は、1 本ずつ処理し、個別に報告する。
-4. 読み取り時の区分を確認する。state が `open` の question を持つ entry は着手の権限ゲートの (b) を通れないことを念頭に置く。open であることは ready を意味しない。
+4. 着手の権限を確認する（issue-rules Questions 節 条項 5）。既存 entry への作業は、(a) ユーザーが entry と作業を明示的に指示しているか、(b) 読み取り時に entry が ready であり作業が entry の `request` と一致しているかのどちらかが成立するときだけ引き受ける。
+   どちらも成立しないなら、ready でない理由（open question の存在）と `request` の不在または不一致を添えて報告し、何も変更しない。
+5. 閉じる・reopen・question への回答だけの依頼は、ゼロ作業量の作業単位である。同じ契約で引き受け、閉じる手続き（Transition the status の closed 条項、Reopen an entry、Close questions）へ進む。
+
+## Record evidence
+
+作業単位の実施中、Evidence block の誠実さを保つ。
+1 証拠につき 1 record（`- EVn 日付 persona → AC id / qid` + cmd / before / after）とし、実際実行されたコマンドと実際の出力だけを記録する。
+一度も実行されていない実行の出力を書いてはならない。
+evidence の有効性は本文に書かない。読み取り時の日付比較で決まる。
+新しい証拠が存在するあいだ、旧 record を消したり編集したりしない。新しい record を追記する。
+
+## Close questions
+
+1. ユーザーが `adjudication` の question に答えたとき、決定を該当するセクションへ決定文として書き、尋ねられた内容を決定文の中で再掲する。その後 question record を消さず `state: closed` に変え、`resolved_by: answer (日付 persona)` を追記する。
+2. ユーザーが `verification` の question に手順や情報を与えても、question は閉じない。閉じる主体は実測である。与えられた手順で検証を実行し、EV record（cmd / before / after）を記録したうえで `state: closed` と `resolved_by: EVn` を書く。実測できないときは question を open のまま、待っている内容を会話スレッドの履歴行か `adjudication` question の変換として顕在化させ、ユーザーに報告する。
+3. `acceptance` の question は、未確定のまま維持するユーザーの宣言でのみ閉じる。`state: closed` と `resolved_by: accept` を書き、維持宣言を対応するセクションに決定文として残す。
+4. 閉じた question の record は削除しない。閉経路は entry の読み取り可能な記録として残る。
+
+## Record the resolving commit
+
+entry の裏にある作業が commit に載ったとき、その commit のハッシュを `commit` キーに書く。
+commit の欠如は完了を絶対に妨げない。
+キーは参照記録であり、ゲートではない。
 
 ## Transition the status
 
-kind ごとの done ゲート（定義の正本は issue-rules Status 節とテンプレ。表は手順用の再掲ではなく参照である）:
+作業単位の締めとして、done ゲートを読み取り確認する（定義の正本は issue-rules Status 節とテンプレ。表は手順用の再掲であり、食い違えば rules が勝つ）:
 
 | kind | done の機械ゲート |
 |---|---|
@@ -51,27 +78,6 @@ kind ごとの done ゲート（定義の正本は issue-rules Status 節とテ�
    reopen より前の evidence は読み取り時の日付比較で done ゲートから自動的に外れるので、本文に有効・無効を書かない。
 3. 子を自動 reopen しない。link 検索で導出される子の status を読み取り、open / closed の子が残っているときは現状を報告する。子の再開・AC の戻し・閉じ直しは出口 3 路としてユーザーに委ねる。
 4. entry の `parent` が closed の entry を指すとき、その closed の親を reopen のときに報告する。
-
-## Record the resolving commit
-
-entry の裏にある作業が commit に載ったとき、その commit のハッシュを `commit` キーに書く。
-commit の欠如は完了を絶対に妨げない。
-キーは参照記録であり、ゲートではない。
-
-## Record evidence
-
-open な entry の作業が進行しているあいだ、Evidence block の誠実さを保つ。
-1 証拠につき 1 record（`- EVn 日付 persona → AC id / qid` + cmd / before / after）とし、実際実行されたコマンドと実際の出力だけを記録する。
-一度も実行されていない実行の出力を書いてはならない。
-evidence の有効性は本文に書かない。読み取り時の日付比較で決まる。
-新しい証拠が存在するあいだ、旧 record を消したり編集したりしない。新しい record を追記する。
-
-## Close questions
-
-1. ユーザーが `adjudication` の question に答えたとき、決定を該当するセクションへ決定文として書き、尋ねられた内容を決定文の中で再掲する。その後 question record を消さず `state: closed` に変え、`resolved_by: answer (日付 persona)` を追記する。
-2. ユーザーが `verification` の question に手順や情報を与えても、question は閉じない。閉じる主体は実測である。与えられた手順で検証を実行し、EV record（cmd / before / after）を記録したうえで `state: closed` と `resolved_by: EVn` を書く。実測できないときは question を open のまま、待っている内容を会話スレッドの履歴行か `adjudication` question の変換として顕在化させ、ユーザーに報告する。
-3. `acceptance` の question は、未確定のまま維持するユーザーの宣言でのみ閉じる。`state: closed` と `resolved_by: accept` を書き、維持宣言を対応するセクションに決本文として残す。
-4. 閉じた question の record は削除しない。閉経路は entry の読み取り可能な記録として残る。
 
 ## Place and hand the request
 

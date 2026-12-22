@@ -2,7 +2,7 @@
 name: decomp-issue
 description: >-
   open な issue entry を独立した子 entry 群へ分割する依頼（「この issue を分割して」「この entry をいくつかに分けて」）に使う。
-  分割を伴わない起票には使わない（create-issue）。文章の磨きや曖昧さ除去には使わない（polish-issue）。status 遷移、reopen、検証記録には使わない（update-issue）。
+  分割を伴わない起票には使わない（create-issue）。文章の磨きや曖昧さ除去には使わない（polish-issue）。status 遷移、reopen、検証記録には使わない（exec-issue）。
 ---
 
 # decomp-issue

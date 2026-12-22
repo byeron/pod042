@@ -27,7 +27,7 @@ Invariants L146 は「frontmatter キー・固定文言・セクション見出�
 - Blocking items 節は questions 実体（qid・kind・shape・state・options・answer）の定義に書き換わる
 - 「保存標識の禁止」条項は「行内標識の禁止」から「派生値の保存禁止」へ意味が狭まる（question state は保存してよい — 実体の lifecycle だから）
 
-という順で rules 本体を書き換える。consumer スキル（create / update / polish / decomp）と entry_triage.sh は rules 同期後に追随させる。
+という順で rules 本体を書き換える。consumer スキル（create / exec / polish / decomp。update は exec にリネーム済み）と entry_triage.sh は rules 同期後に追随させる。
 
 ## 旧 ver. との対応（運用メモ）
 

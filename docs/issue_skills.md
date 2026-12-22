@@ -11,34 +11,34 @@ kind は entry の分類で、値は dev / research / base の 3 種であり、
 
 | スキル | 役割 | 詳細 |
 |---|---|---|
-| `issue-rules` | issue ファイルの規則を定義する | 定義の正本。フォルダ位置、kind 表、テンプレ 3 種、命名、frontmatter、Status、Parent link、Conversation thread、固定文言、Invariants を定める。単独では起動せず、他スキルが参照する |
+| `issue-rules` | issue ファイルの規則を定義する | 定義の正本。フォルダ位置、kind 表、テンプレ 3 種、命名、frontmatter、Status、Questions、Parent link、Conversation thread、固定文言、Invariants を定める。単独では起動せず、他スキルが参照する |
 | `issue-reviewer-persona` | レビュー用 persona を定義する | definitions-only registry。各 persona は lower-case slug 見出しで domain と character の 2 フィールドを持つ（character は entry の決め事に対して作用し、実装ではない）。単独では起動せず、レビュー用 lens を求めるスキルが読む。persona の追加、変更、削除はユーザー承認を要する別作業 |
 | `create-issue` | issue の作成を行う | 入口。entry に kind を割当して対応する kind skill へ dispatch する。base kind は自前で作成 |
-| `create-issue-dev` | dev kind の作成を行う | 検証系 4 セクション（スコープ表、検証コマンド、Before / After Fix）の記入と check を行う |
+| `create-issue-dev` | dev kind の作成を行う | Verification Scope 表と Evidence block の最初の証拠記録の記入と check を行う |
 | `create-issue-research` | research kind の作成を行う | Conclusion セクションの記入と check を行う |
-| `polish-issue` | open な entry の意味の磨き上げを行う | reviewer は entry の `owner`（担当を示すバトン）から選び、persona レビューで Goal と Problem と Acceptance Criteria の候補を出し、improvement table で根拠づけ適用する（根拠は entry 本文、ユーザー回答、この run が読んだ出典の 3 種）。参照 identifier のインライン定義と、Complexity criteria（サイネフィン）で組み立てる松竹梅の approach 提示を含む。証拠系セクションと checked AC は不変。純文章修正、構造修理、1 entry 内の複数課題（分割候補）は報告のみ。分割の実行は decomp-issue の領分 |
-| `decomp-issue` | open な親の分割を行う | 独立着手できる子 entry 群へ分割する。mapping 表で網羅を担保し、create 手順を委譲し、子側に `parent` を記録する |
-| `update-issue` | 既存 entry の更新を行う | status 遷移、reopen、stale マーカー、検証記録、blocking item 解決、作業単位の締めを扱う |
+| `polish-issue` | open な entry の意味の磨き上げを行う | reviewer persona は run ごとに見立てる（persona は使い捨てで、保存されない）。persona レビューで Goal と Problem と Acceptance Criteria の候補を出し、improvement table で根拠づけ適用する（根拠は entry 本文、ユーザー回答、この run が読んだ出典の 3 種）。曖昧な箇所は question として顕在化させる。隠れた分割候補は報告のみ。分割の実行は decomp-issue の領分 |
+| `decomp-issue` | open な親の分割を行う | 独立着手できる子 entry 群へ分割する。mapping 表で網羅を担保し、create 手順を委譲し、子側に `parent` を記録する。分割単位は AC グループ（work stream） |
+| `exec-issue` | 既存 entry の作業単位を引き受ける | 「着手して」「進めて」に応えて作業し、evidence を記録し、questions を閉じ、結果として status を更新する。閉じる・reopen・回答の依頼はゼロ作業量の作業単位として同じ契約で処理する |
 
 ## ライフサイクル
 
 entry の status は open、done、closed の 3 種のいずれかである。
-3 区分（`blocked` まだ着手できない / `ready` 着手可能な / `settled` 終了）との対応は rules の Status 節の区分列が正本で、open は `blocked` と `ready` を跨ぎ、区分は保持されず読み取り時に Blocking Items から導出される。
+3 区分（`blocked` まだ着手できない / `ready` 着手可能な / `settled` 終了）との対応は rules の Status 節の区分列が正本で、open は `blocked` と `ready` を跨ぎ、区分は保持されず読み取り時に Questions 節から導出される。
 status は done または closed へ遷移し、必要なら reopen を経つ。
 done と closed は open からの並列な終端で、done から closed への遷移は存在しない。
 status の意味と遷移規則の正本は `agents/skills/issue-rules/SKILL.md` の Status 節であり、この節は案内である。
 食い違えば rules が勝つ。
 
-- 作成。create-issue が entry を作成し、初期 status は open である。
-- 磨き上げ。polish-issue は open の entry の意味を精緻化し、会話スレッドにコメントを追記して `Next: ` 依頼で締め、`owner` でバトンを渡す。
-- 分割。1 entry に課題が多すぎるときは、decomp-issue が open な親を子 entry 群へ分ける。子を持つ entry の done はユーザー決定のみで動く。
-- 進行。進行は update-issue が進める。update も全ての作業単位を `Next: ` 依頼コメントで締める。blocking item の行頭に `user: ` がある行はユーザー判断を待っていることを示し、待たないことは記載ではなく読み取り時に導出する。blocking item は選択肢の形（`enumerated` / `open`）と決定様式（`verification` / `adjudication` / `acceptance`）の 2 軸で定義され、正本は rules の `Blocking items` 節である。作業操作はユーザーの明示的指示、または entry が `ready` で最新の `Next: ` 依頼と一致するときだけ行ってよい（同じく rules の `Blocking items` 節が正本）。
-- 完了。done は entry の kind の検証ゲートが成立し、検証記録が entry 自身に載って初めて遷移する。
+- 作成。create-issue が entry を作成し、初期 status は open である。空の AC 集合は不受理。
+- 磨き上げ。polish-issue は open の entry の意味を精緻化し、曖昧な箇所を question として Questions 節に顕在化させる。会話スレッドに発見の履歴を残し、次作業が決まっていれば request を置く。
+- 分割。1 entry に課題が多すぎるときは、decomp-issue が open な親を子 entry 群へ分ける。分割単位は AC グループで、1 AC は 1 つの子だけが付携できる。子を持つ entry の done も機械ゲート（全子 done、closed 子は不成立、AC の reopen 後 evidence、open question ゼロ）で、例外は持たない。
+- 進行。進行は exec-issue が進める。作業の引き受けは着手の権限（ユーザー明示指示、または entry が ready で作業が `request` と一致）でのみ成立する。baton は frontmatter の `request` だけが行き、閉じるのは questions の state 実体である。kind は答えの形式（`enumerated` / `open`）と閉じる主体（`verification` / `adjudication` / `acceptance`）の 2 軸で定義され、正本は rules の Questions 節である。
+- 完了。done は entry の kind の検証ゲートと共通条件が成立し、検証 evidence が entry 自身に載って初めて遷移する。コード変更を伴わない親 entry は commit キー不要。
 - 終止。closed は以後作業を行わないという事務の決定で、Goal の成否を主張せず、到達には常にユーザー決定を要する。
-- reopen。開き直しより古い検証記録には stale マーカーが付き、done ゲートの証拠ではなくなる。標識された行は新しい証拠によって置換される。
+- reopen。開き直しで標識は打たない。reopen より前の evidence は読み取り時の日付比較で done ゲートから自動的に外れる。子は自動で reopen されず、出口 3 路（子 reopen / AC を親に戻す / Goal・AC 書き換え後の閉じ直し）はユーザー決定である。
 
-`scripts/entry_triage.sh` は 4 つの引き出しを持てる。`user: ` 行でユーザー待ちの open entry、`Next: ` 依頼と `owner` が設定済みの entry、`Next: ` 依頼がない entry、各 entry の最新の `Next: ` 行である。
-subcommand はそれぞれ `user-blocked`、`ready`、`unpolished`、`asks`。
+`scripts/entry_triage.sh` は 6 つの引き出しを持つ。open question がゼロの ready entry、ready なのに request が無い entry、kind が verification 以外の open question を持つ entry、verification の open question だけの entry、placeholder 残置の entry、open entry の request block である。
+subcommand はそれぞれ `ready`、`awaiting-request`、`user-blocked`、`verify-pending`、`unpolished`、`asks`。
 
 ## 設定
 
@@ -48,13 +48,15 @@ subcommand はそれぞれ `user-blocked`、`ready`、`unpolished`、`asks`。
 
 | Field | Default | Meaning |
 |---|---|---|
-| `title` | 計算値 | 期待される終端状態を 1 行で示す Goal セクションの短縮形 |
 | `status` | `open` | 許される choices はテンプレ placeholder が正本。choices の追加はテンプレ編集によってのみ行われる |
 | `template-type` | 各テンプレ自身の literal | entry の kind。作成時に設定し、以後の変更はユーザー決定 |
 | `created` / `updated` | 計算値 `YYYY-MM-DD` | 作成日 / 最終編集日 |
 | `commit` | `""` | この issue の変更を載せる commit の参考記録。done のゲートではない |
 | `parent` | `""` | 親 entry のパス。子側にだけ記録し、子集合は link 検索から導出する。`""` は親なし |
-| `owner` | `""` | entry の担当を示すバトン。値は persona registry で定義された名のみ（`""` は未割当）。consumer が自律的に割り当て、引き継ぎし、編集にユーザー決定は不要。次の run の reviewer はこれを読む |
+| `blocked-by` | `[]` | 着手の前に完了を待つ entry のパス (list)。充足は参照先の終端 status から読み取り時に導出する |
+| `request` | `null` | 唯一の現在の依頼（baton）。action / detail / requester / at の map。書き換え自体が手渡しで、実行者の指定は持たない |
+
+title と owner キーは廃止済みである。entry のアドレスはファイル名の slug と番号で、担当の保存は存在しない（実行者は dispatch の瞬間に決まり、行動者はコメントと evidence の筆者位置にだけ記録される）。
 
 issues フォルダの位置はプロジェクトルートの `issues/` 固定（`issue/` や `todos/` は不可）で、設定項目はない。
 
