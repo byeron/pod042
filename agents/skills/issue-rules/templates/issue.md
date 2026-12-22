@@ -1,5 +1,4 @@
 ---
-id: {{ CLI が番号を採番。ファイル名は NNNN-<slug>.md (4 桁ゼロ埋め)。slug はアドレスで、作成後に変えない }}
 status: {{ open / done / closed }}
 template-type: base
 created: {{YYYY-MM-DD}}

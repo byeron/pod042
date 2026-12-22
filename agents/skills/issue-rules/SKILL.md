@@ -6,6 +6,8 @@ description: >-
 
 # issue-rules
 
+> **このファイルは `plan-b-templates` ブランチ上のドラフト。**承認された同期 (frontmatter / Status 導出 / thread / fixed wording) を適用し、未決断の 2 箇所を `要決断` マークで原文ごと残している。一覧と対応は `docs/plan_b_sync_gaps.md` を参照。
+
 ## Reference contract
 
 1. このファイルと `templates/` フォルダは、issue ファイルに関するあらゆる定義の唯一の正本である。consumer スキル（issue ファイルの作成や編集を担うスキル。create-issue など）は、このファイルの全定義を選別せずに文言どおり適用しなければならない。
@@ -39,8 +41,8 @@ description: >-
 
 ## File naming
 
-1. ファイル名は `<NNNN>-<kebab-slug>.md`。番号は 4 桁ゼロ埋め（例 `0012-login-timeout.md`）、slug は短い ASCII の kebab-case の要約である。
-2. 作成時に付いた番号はその後絶対に変わらない。番号の振り直しはユーザー決定である。
+1. ファイル名は `<NNNN>-<kebab-slug>.md`。番号は 4 桁ゼロ埋め（例 `0012-login-timeout.md`）、slug は短い ASCII の kebab-case の要約である。slug は entry のアドレスであり、作成後に変えない。
+2. 作成時に付いた番号はその後絶対に変わらない。番号の振り直しはユーザー決定である。entry は番号キーを frontmatter に持たない。番号はファイル名から読む。
 3. 項目 1 の形は entry ファイルを規定する。`issues/` 内には entry でないファイルも合法に置かれてよい。それはいかなる手順の採番にも数えられず、スキルは明示的なユーザー指示なしにそれを書き換えない。
 
 ## frontmatter default values
@@ -50,92 +52,91 @@ description: >-
 
 | key | 作成時の既定 | 意味 |
 |---|---|---|
-| title | 計算値 | 期待される終端状態を 1 行で示す、Goal セクションの短縮形 |
 | status | `open` | 許される choices はテンプレの placeholder が正本。新しい choices はテンプレ編集によってのみ追加される |
 | template-type | 各テンプレ自身の literal | entry の kind。作成時に設定し、後から変えるのはユーザー決定 |
 | created / updated | 計算値の `YYYY-MM-DD` | 作成日 / 最終編集日 |
 | commit | `""` | この issue の変更を載せる commit。choices はテンプレの placeholder に置く |
-| parent | `""` | この entry が別 entry の構成要素であるときの親 issue ファイルのパス。子側にだけ記録し、子の集合は常に link 検索から導出する。`""` は親なしを表す |
-| owner | `""` | entry の担当者。このファイルの外で定義された persona 名であり、ここで名前は定めない。`""` は未割当を表す。consumer スキルは自律的に割り当てと再割り当てを行ってよい。owner の編集にユーザー決定は不要 |
+| parent | `""` | この entry が別 entry の構成要素であるときの親 entry のパス。子側にだけ記録し、子の集合は常に link 検索から導出する。`""` は親なしを表す |
+| blocked-by | `[]` | この entry の着手の前に完了を待つ entry のパス (list)。意思の表明の保存であって、満たされているか否かは読み取り時に終端status から導出する。`[]` は依存なし |
+| request | `null` | 唯一の現在の依頼（baton）。あるときは action (次動作) / detail (依頼の詳細) / requester (baton を置いた persona) / at の map。書き換え自体が手渡しで、その事実の記録だけが会話スレッドに載る。実行者の指定はここに持たない |
 
-3. 作成時に計算されるキーは title、created、updated、そしてファイル名の番号である。
+3. 作成時に計算されるキーは created、updated、そしてファイル名の番号である。
+4. entry は割り当てのキーを持たない。実行者の割当は保存しない。dispatch の瞬間に決まり、行動した persona はコメントと evidence の筆者位置に記録される。persona は「誰がそれをやったか」の位置にだけ出現し、「誰がやるべきか」を問う位置は設計中に存在しない。
 
 ## Status
 
 issue は 3 区分に分ける。区分名は固定のインターフェース用語で `blocked`（まだ着手できない）、`ready`（着手可能な）、`settled`（終了）である。status と 3 区分の対応は下の表の区分列が正本で、1 つの status が複数の区分を跨いでよい。
 区分の成否は保持せず、読み取り時に導出する:
 
-- `blocked`: open の entry で、読み取り時に Blocking Items の未解決の行の数がゼロでないもの。行頭が `user: ` の行は、特にユーザー判断を待っていることを示す
-- `ready`: open の entry で、読み取り時に Blocking Items の未解決の行の数がゼロであるもの
+- `blocked`: open の entry で、読み取り時に Questions 節に state が `open` の question を 1 つ以上持つもの。kind が `adjudication` の open question は、特にユーザーの決定を待っていることを示す
+- `ready`: open の entry で、読み取り時に Questions 節に state が `open` の question を持たないもの
 - `settled`: status が done または closed の entry。done は証拠に基づく決着、closed は事務に基づく決着で、区分は Goal の達成を主張せず追及の終了だけを主張する
 
 | status | 区分 | 意味 |
 |---|---|---|
-| open | `blocked` / `ready` | Goal の終端状態にまだ到達も検証もされていない。entry はまだ追及されている作業を表す。2 区分のどちらにいるかは保持せず、読み取り時に Blocking Items から導出する |
-| done | `settled` | Goal の終端状態が達成済みと検証された。検証記録は entry 自身の中に載る |
+| open | `blocked` / `ready` | Goal の終端状態にまだ到達も検証もされていない。entry はまだ追及されている作業を表す。2 区分のどちらにいるかは保持せず、読み取り時に Questions 節から導出する |
+| done | `settled` | Goal の終端状態が達成済みと検証された。検証記録（Evidence）は entry 自身の中に載る |
 | closed | `settled` | この entry では以後作業を行わない。Goal が達成されたか否かは何も主張しない。到達は常にユーザー決定である。entry の却下、作業を子 entry 群へ移すこと |
 
-done は証拠に基づき、closed は事務に基づく。done を経ずに closed になった entry は、完了ではなく追及をやめる決定を記録する。
-done と closed は open からの並列な終端状態である。done から closed へは絶対に遷移せず、closed から done へも遷移しない。終端状態からの唯一の出口は reopen である。
+done への遷移は entry の kind の検証ゲートが満たされたとき機械的に起き、機械的チェックは担当エージェントの仕事として留める。done 遷移の直前に、担当エージェントは変更を commit し hash を entry の `commit` key に書き込み、その commit の変更であることを示す検証 evidence を entry に記録しなければならない。子 entry を持つ entry はゲートの対象外で、その done はユーザー決定のまま残る。open 子を残したまま親を done / closed にする操作は、open 子とその status を添えてユーザーへ報告したあとだけに通る。
 
-done は entry の kind の検証ゲートが成立したときに遷移する。ゲートは機械的チェックなので、エージェントは遷移してよいが、その場合は報告しなければならない。子 entry を持つ entry は対象外で、その done はユーザー決定のまま残る。closed への遷移はユーザーの明示的な指示でのみ行い、エージェントは条件の報告だけができる。
+> **要決断 #3（保留中）** 親 entry の done の扱い。
+> 旧（上段の「対象外」文が残っている間は有効）: 子 entry を持つ entry は done の機械ゲートの対象外で、ユーザー決定のまま。
+> 提案: 親の done ゲートは「読み取り時に全ての子が終端 ∧ 親自身の各 AC を支える reopen 後の evidence あり」の導出に置き換え、機械ゲートの例外を廃止する。open 子残置時の報告義務は Parent link 節に残す。この節と done / close 手順の条項が同時に書き換わる。
 
-## Blocking items
+closed への遷移はユーザーの明示的な指示でのみ到達でき、エージェントは遷移条件を報告するだけで自分では行えない。done から closed への直接遷移は禁止で、まず open へ reopen してから閉じ直す。
 
-1. blocking item は entry が抱える未解決の問いである。未解決のあいだ entry を ready にしない（blocked / ready の導出規則は Status 節）。item の置き場は entry 本文の Blocking Items 節で、行の形はテンプレと Fixed wording の `user: ` 項が定める。
-2. 各 item は 2 つの独立した軸を持つ。軸そのものは保存せず、保存されるインターフェースは `user: ` 接頭辞（`adjudication` の待機標識）のみである。保存した分類標識は item の内容が変わると必ず古くなる。
+done / closed からの復帰は reopen でだけでき、open に戻す。終端の出口は reopen のみ。
+evidence の有効性は標識では保持しない。読み取り時に、evidence の日付と直近の reopen の日付を比較して決まる（reopen 以前の evidence は done ゲートに算入されない）。
 
-選択肢の形（応答空間の形。読み取り時に同じ行の選択肢の列挙から読む）:
+## Questions (blocking items)
 
-| 形 | 定義 |
-|---|---|
-| `enumerated` | 選択肢を 2 つ以上列挙できる |
-| `open` | 選択肢を列挙できない |
+1. question は entry の AC の主張の中に残った未知変数である。entry を ready にしてよいのは state が open の question がゼロのときに限る（導出規則は Status 節）。置き場は entry 本文の Questions 節の yaml block で、行形はテンプレが定義する。
+2. 各 question はつぎの field を持つ:
+   - `kind`（閉じる主体）: `verification`（実測の証拠が閉じる）/ `adjudication`（ユーザーの決定が閉じる）/ `acceptance`（未確定のまま維持する決定が閉じる）
+   - `shape`（答えの形式）: `enumerated`（2 つ以上の選択肢が列挙できる）/ `open`（列挙できない）
+   - `state`: 初期値は `open`。閉じた状態への変遷は操作結果（answer / accept / evidence による observe）でのみ起き、手で初期値を書き換えない
+   - `qid`: entry 内で一意の番号。evidence や決定文から引くための本文内参照で、ファイル横断のアドレスではない。entry をまたいで同一 qid が存在してよい
 
-決定様式（何が item を閉じるか）:
+> **要決断 #2（保留中）**: question の kind / state を field として保存する方針の根拠文。
+> 旧条文（撤去済み）: 「保存されるインターフェースは Blocking Items 行の `user: ` 接頭辞のみで、軸そのものは保存しない。保存した分類標識は次の編集で古くなる」。
+> 上記 1・2 と Status 節の導出はこの保存方針を前提にする。却下された場合は Status 節の導出・テンプレの questions yaml・この節がまるごと差し戻る。旧方針が生きていた理由は「行に標識を打つと漂う」ことで、実体として持つ限り更新対象は qid で一意に定まり、旧理由自体が成り立たないという説明が提案の根拠になる。
 
-| 決定様式 | 何が item を閉じるか | 閉じられる主体 | 待機中の行の標識 |
-|---|---|---|---|
-| `verification` | 実測の証拠が答えを差し出す。選ぶ主体は存在しない | 証拠を entry に載せたスキル | 接頭辞なし |
-| `adjudication` | entry の記録と検証結果から答えが導出できず、ユーザーの判断が答えを作る | ユーザーのみ | `user: ` 接頭辞 |
-| `acceptance` | 答えを持たないまま維持するという決定によって閉じる。research テンプレの「未確定のまま維持」がその実現 | ユーザーのみ | 待機状態は持たず、adjudication に対する答えの 1 形態として現れる |
-
-3. `adjudication` の成立条件。adjudication item は、答えが entry の記録（Goal、Acceptance Criteria、Blocking Items 以外の本文）と既知の検証結果から導出できないときにだけ成立する。最適 1 つが強制されているように見える選択が導出可能なら、それは問いではなく導出決定であり、Blocking Items ではなく該当セクションの決定文として記録する。
-4. トレードオフ。adjudication item の選択肢が互いに両立せず、各選択肢が何かを得て何かを失うとき、item が求めるものはトレードオフそのものの裁定である。entry に提示してよい材料は選択肢と各選択肢の得・失までであり、重み付けはユーザーの判断に属するので、エージェントの推薦は重み付けに取って代わらない。
-5. 着手の権限。既存 entry に対する作業操作（polish、decomp、update、および既存 entry を対象とする create の dispatch）は、次の 2 条件のいずれかが成立するときだけ行ってよい:
-   - ユーザーが entry と作業を明示的に指示している
-   - 読み取り時に entry が `ready` であり、その作業が会話スレッドの最新の `Next: ` 依頼と一致している
-   どちらも成立しないとき、スキルは entry を編集せず、ready でない理由（未解決の blocking 行、一致する依頼の欠如）だけを報告する。open であることは ready を意味しない。
-6. 着手待ち。着手させたくない entry を保持するのに専用の標識は不要である。entry 側に一致する `Next: ` 依頼がなければ、entry はエージェントの権限から自動的に外れる。待機している理由を entry の中に明示したいときだけ、Blocking Items に `user: ` 行で待つ内容を記す（解放は、ユーザーの指示によるその行の削除をもって行う）。
+3. `adjudication` は、entry の記録と検証結果から導出できないときだけ成立する。導出できる問いは question にせず、結論を対応するセクションへ決定文として記録する（「記録から導出できる問いを question にしない」は kind によらず成立する）。`verification` は entry が機械的検証を持つ kind（dev）で最も自然に出現するが、この条項の成立条件は kind と無関係である。
+4. `enumerated` の question は `options` に選択肢とその `gains` / `losses` を添える。選択肢と、各選択肢が得させるものと失わせるものまでが提示の材料で、重み付けはユーザーの判断に属する。トレードオフの数式化は試みず、プロンプトやスキルへ持ち込まない。
+5. 着手の権限: 既存 entry に対する作業操作（polish、decomp、update、既存 entry を対象とする create の dispatch）は、つぎのどちらかが成立するときだけ行ってよい。
+   (a) ユーザーが entry と作業を明示的に指示している。
+   (b) 読み取り時に entry が ready であり、その作業が entry の `request` と一致している。
+   どちらもない操作は、ready でない理由（open question の有無）と request の不在または不一致を添えて報告してからでないと着手できない。open であることは ready を意味しない。
+6. 着手待ち: 保持に専用の標識は不要で、一致する `request` が無いentry は読み取り時に自動的に着手権限の外である。宙吊りの理由が読み手にとって未知だと困るときは、理由を会話スレッドに履歴行として残すか、待つ内容そのものを `adjudication` の question として Questions 節に載せる。解放は新しい request を置くかユーザーの指示で起きる。
 
 ## Parent link
 
-- link は子側にだけ存在する。子の `parent` キーが親ファイルのパスを指す。親 entry は子用のフィールドを持たない。
-- 任意の entry の子の集合は常に導出である。その entry のパスを指す `parent` 値を全 issue ファイルから検索する。子のリストは保存しない。
-- ファイル名は階層を運ばない（`File naming`）。親も子も同じフォルダに並ぶ。階層は link の中にだけ存在する。
-- 親と子は独立した entry である。status は互いに独立に動く。closed の親と open の子が共存するのは合法な状態で、reopen と close の手順はこれを報告しなければならない。
-- parent link を生成できるのは子を作成するときだけで、しかも done でも closed でもない親の下に限る。entry は link をたどって自分の祖先になってはならない。
+1. 親子の link は子 entry 自身の frontmatter key `parent` だけに保存される。親 entry は child link を一切持たない。子の集合は読み取り時の link 検索からだけ導出される。
+2. 親 entry は open / done / closed のどの status でも、open な子を持ち続けてよい。親 closed × 子 open の共存は不変条件に違反しない。
+3. open 子を残したまま親を done / closed にする操作は、open 子とその status を添えてユーザーへ報告したあとだけに通る。報告なしの操作は禁止。この節の報告義務は Status 節の done / close 条項がどちらの形に決まっても有効なまま残る。
 
 ## Conversation thread
 
-- thread は entry の追記専用のハンドオフログである。コメントは、entry に対して今何をしたかと、次の編集者に何を依頼するかを記録する。コメントの行の形と thread の固定文言はインターフェースである（`Fixed wording`）。
-- 追記は thread が受け付ける唯一の書き込みである。既存コメントの編集、並べ替え、削除は絶対に行わない。変更はユーザー決定であり、スキルは明示的な指示を受けたときだけこれを担える。
-- 1 つの作業単位は、残す価値のある成果 1 件につき 1 コメントを追記するのが標準で、1 作業で複数追記するのが普通である。作業単位のコメントは、固定の依頼接頭辞を携えた依頼コメント 1 件で締め、次の編集者に何を依頼するかを書く。この 1 件は、バトン渡し自体が手落ちだった場合でも必ず書く。
-- コメントの筆者は作業を実行した persona である。`owner` と違い、筆者は使い捨て persona でもよい。コメントが記録するのは「誰が行動したか」であり、「誰に割り当てられたか」ではないからだ。
-- コメントは決して証拠にならない。done ゲートを満たさず、stale マーカーを運ばず、status を動かさない。次の担い手に情報を伝えるだけである。
-- どのスキルが追記し、依頼行以外にコメントへ何を書くかは consumer の手順である。
+- 会話スレッドは entry の追記専用の履歴である。コメントは entry に対して直前に何がされたかと、request の移動のような手渡しの事実を記録する。バトンそのものはここに置かず、frontmatter の `request` が持つ。
+- 追記は受け付ける唯一の書き込みである。追記されたコメントを編集・削除してはならない。
+- 作業単位は、後続の担当者が読む価値のある成果物として残すべき発見または変更 1 件につき 1 件のコメントを残す。
+- コメントの筆者は実際に行動した persona である。persona は使い捨てでもよく、筆者が記録するのは「誰がそれをやったか」だけである。entry が今誰の作業かは、筆者でも frontmatter でもなく request と読み取り時の導出が決める。
+- コメントは決して evidence ではなく、status を動かすことも evidence を成立させることもできない。
+- consumer の手順が、どのスキルがコメントを追記し何を書くかを決める。
 
 ## Fixed wording
 
-テンプレのセクションを決して省略しないこと。当てはまらない場合は、セクションを削除する代わりに、その場合用にテンプレが指定する固定文言を書く。テンプレにそのような文言がない場合は、下記の fallback を使う。
+固定文言はテンプレの placeholder とこの節の両方で定義される。テンプレ placeholder の選択肢に含まれる語は placeholder がその場での正本で、この節が定義するのは entry 間で意味を共有する固定の語と行形だけである。
 
-- `Not applicable`: テンプレがケース専用の文言を持たないセクションのための fallback 文言
-- `stale: pre-reopen record, not evidence for the done gate`: reopen より前の記録であり、done ゲートの証拠として数えられないことを示す標識。標識された行は、reopen 以降に書かれた新しい証拠によって置換される
-- `Blocking Items に列挙された確証のない事項がすべて「ユーザーへの問い合わせにより確定」または「未確定のまま維持」と決定されている`: research テンプレが常に携える固定の Acceptance Criteria 項目。文言そのものがインターフェースなので、consumer のチェックはこの文言をそのまま指定して照合してよい。この項目が unchecked のあいだ、research entry は done ゲートを通過できない
-- `- YYYY-MM-DD persona名: comment`: 会話スレッドの全コメントの固定行形。date は作業の日付、name は行動した persona 名
+- `Not applicable`: 空セクションの fallback。本文を持たないテンプレセクションに決まった空欄文言が無いときは、この固定文言だけを置く。セクションの削除は依然として禁止
+- `[]`: frontmatter の空欄文言。blocked-by 無し、Questions 節の変数無し
+- `null`: request 無し（baton が置かれていない）
+- `- YYYY-MM-DD persona名: comment`: 会話スレッドの全コメントの固定行形。date は作業の日付、persona名 は行動した persona 名
 - `none`: コメントを 1 件も持たない会話スレッドの文言
-- `Next: `: 作業単位のコメントを締める依頼コメントの固定接頭辞。後続のテキストには次の編集者への依頼内容を書く
-- `user: `: ユーザー決定を待つ blocking items 行の固定接頭辞で、Blocking items の決定様式 `adjudication` の標識である。他の様式（`verification` / `acceptance`）の行は接頭辞を持たない。entry がユーザー決定を待たないかどうかは、読み取り時に節を読んで導出する。ready を格納した主張は次の編集で古くなるため、マーカー、コメント、status としては絶対に保存しない
+- `pending`: research の Conclusion がまだ結論を持たないことの作成時標識
+
+撤去した固定文言（案 A 形との差分）: `stale: pre-reopen record...` は evidence 日付と reopen 日付の読み取り時比較に置換、`Next: ` は frontmatter request に置換、`user: ` は question の kind 表現に置換、research の固定 AC 項目は「全 question が閉じるか acceptance 済み」の導出に置換。
 
 ## Invariants
 
