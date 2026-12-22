@@ -4,7 +4,7 @@ description: >-
   既存の Markdown issue の作業単位を引き受ける契約: 「着手して」「進めて」「実測して」に応えて作業し、
   検証 evidence を記録し、questions を閉じ、結果として status を更新する。
   閉じる・reopen・question への回答の依頼もゼロ作業量の作業単位としてここで処理する。
-  文章の磨きや分割には使わない（polish-issue、decomp-issue）。起票には使わない（create-issue）。
+  文章の磨きや分割には使わない（polish-issue、split-issue）。起票には使わない（create-issue）。
 ---
 
 # exec-issue

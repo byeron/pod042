@@ -97,7 +97,7 @@ agents/skills/         管理の置き場（目に見える名前）。デプロ
 ├── create-issue/
 ├── create-issue-dev/
 ├── create-issue-research/
-├── decomp-issue/
+├── split-issue/
 ├── polish-issue/
 ├── exec-issue/
 ├── issue-reviewer-persona/

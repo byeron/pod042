@@ -104,7 +104,7 @@ evidence の有効性は標識では保持しない。読み取り時に、evide
 
 3. 記録と検証結果から導出できる問いは question にせず、結論を対応するセクションへ決定文として記録する。この規則は kind によらず成立する。`adjudication` は、entry の記録と検証結果から導出できないときだけ成立する。`verification` は機械的検証を持つ kind（dev）の entry で最も自然に出現するが、この条項の成立条件は kind と無関係である。
 4. `enumerated` の question は `options` に選択肢とその `gains` / `losses` を添える。選択肢と、各選択肢が得させるものと失わせるものまでが提示の材料で、重み付けはユーザーの判断に属する。トレードオフの数式化は試みず、プロンプトやスキルへ持ち込まない。
-5. 着手の権限: 既存 entry に対する作業操作（polish、decomp、update、既存 entry を対象とする create の dispatch）は、つぎのどちらかが成立するときだけ行ってよい。
+5. 着手の権限: 既存 entry に対する作業操作（polish、split、exec、既存 entry を対象とする create の dispatch）は、つぎのどちらかが成立するときだけ行ってよい。
    (a) ユーザーが entry と作業を明示的に指示している。
    (b) 読み取り時に entry が ready であり、その作業が entry の `request` と一致している。
    どちらもない操作は、ready でない理由（open question の存在）と `request` の不在または不一致を添えて報告してからでないと着手できない。open であることは ready を意味しない。

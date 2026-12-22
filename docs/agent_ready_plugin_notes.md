@@ -33,7 +33,7 @@ question に `options` が載っていない古い entry は、基準不足と�
 1. ユーザーが entry と作業を明示的に指示している
 2. 読み取り時に entry が ready であり、その作業が entry の `request` と一致している
 
-プラグインがユーザーの「実行して」を得て dispatch する場合、その dispatch は条件 1 を満たしたことになる。ただしプラグイン自身は entry を編集しない。entry への書き込みはスキルを持つセッション（exec / polish / decomp）に dispatch して行わせる。
+プラグインがユーザーの「実行して」を得て dispatch する場合、その dispatch は条件 1 を満たしたことになる。ただしプラグイン自身は entry を編集しない。entry への書き込みはスキルを持つセッション（exec / polish / split）に dispatch して行わせる。
 
 verify-pending の空振り対策もこの条項の側に既にあります。再現手順が不明な bug の question は kind `verification` のまま置く（閉じる主体は再現の実測で、ユーザーの回答ではない。回答が来ても chain は「回答 → 再現実行 → EV 記録」で閉じる）。ただし agent に再現手段が無い環境限定 bug では、検証 dispatch を走らせても空振りになる。routing は拾う前に request 一致を確認し、baton が無ければ dispatch しない。kind 標識で状況を見分けるのではなく、baton の所在で止める（2026-12-22 確定）。
 

@@ -6,7 +6,7 @@ description: >-
   依頼するときに使う。
   文章のみの修正には使わない。欠落したセクションや frontmatter キーの修理には
   使わない。status 遷移、reopen、検証記録、questions の閉鎖には使わない
-  （exec-issue）。entry の分割には使わない（decomp-issue）。issue の作成には使わない
+  （exec-issue）。entry の分割には使わない（split-issue）。issue の作成には使わない
   （create-issue）。GitHub や外部トラッカーには使わない。
 ---
 
@@ -180,4 +180,4 @@ table の行から entry への操作の対応は次のとおり（規則の正�
    - request を置いた場合はその内容、置かなかった場合は理由（残った question または次作業未定）
    - 追記された会話スレッドのコメント
    - 気づいたが変更しなかったすべての所見（綴り、テンプレ準拠、状態の異常、1 つの entry が抱える相互に独立な懸念、すなわち分割候補）
-   所見の行き先は次のとおり: 文章のみの修正と構造的修理はまだ存在しないスキルの領域、状態と記録の変更は `exec-issue` の領域、entry の分割は `decomp-issue` の領域。
+   所見の行き先は次のとおり: 文章のみの修正と構造的修理はまだ存在しないスキルの領域、状態と記録の変更は `exec-issue` の領域、entry の分割は `split-issue` の領域。
