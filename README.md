@@ -5,7 +5,7 @@
 
 - issue 管理スキル
   - issue 作成
-  - issue 更新
+  - issue 実行（着手入口・記録・遷移）
   - issue の精緻化
   - issue の分割
 - 文章校正スキル
@@ -88,6 +88,26 @@ git clone https://github.com/byeron/pod042.git
 例えば、`「既存の issue を現行の issue のテンプレートのフォーマットに強制的に変換する」`のような手順は、`docs/`に置く。
 
 スキルの運用について、決定論的に検証可能な作業はスクリプト化し `scripts/` に格納する。
+
+## スキル更新手順
+
+スキル定義を変えるときの手順。根本の原則は定義の一元化である。
+語彙と不変条件は `issue-rules`、entry の形と固定文言は `issue-rules/templates/`、手順だけが consumer スキル（create 系 / exec / polish / split）にある。
+同じ定義を 2 箇所に書かない。consumer 側の手順用の再掲は最小にとどめ、正本への参照で足りるものは再掲しない。
+
+変更の単位ごとに次の順で進める。
+
+1. **変更の所在を決める**: 定義（rules）か、形（templates）か、手順（consumer）か。判断基準は「他のスキルも同じ語で参照するか」。参照される語なら rules / templates の側で変える
+2. **rules → templates → consumer の順で書く**。語彙が変わったとき、手順側の追従は語の置換に留め、手順の意味が変わった場合はその旨をユーザーに確認する
+3. **全参照を grep で追従させる**: 置き換えた旧 interface の語（キー名、セクション名、固定文言、スキル名）をリポジトリ全体へ grep する。過去検討文書（`docs/redesign_proposals.md`、`docs/plan_b_*.md`）の旧語は移行記録なので触らない
+4. **スキル名のリネームは 3 点セット**: ディレクトリ名（`git mv`）、SKILL.md frontmatter の `name`、全参照（description の除外句、rules、docs、README のリポジトリ構成ツリー）
+5. **entry を追従させる**: 既存 entry の形を変える変更は `docs/sync_entries.md` の手順で強制変換する。テンプレ追加は `docs/add_new_template.md`
+6. **scripts を追従させる**: entry の固定文言の契約を変える変更は `scripts/entry_triage.sh` の読み取り契約も同じ commit で変える。プラグインを外付けで開発している場合、変更後の main の sha が新しい契約版になるので、開発側の `contract:` pin を進めるよう報告する
+7. **検証する**: 旧語の grep が過去記録文書以外ゼロであること。`scripts/entry_triage.sh` が全 entry でエラーなく走ることを smoke test で確認。dry-run 検証は `docs/test_issue_creation.md`
+8. **commit は変更単位で日本語メッセージ**: 「承認項目単位」で適用し、まとめて適用すると後から 1 件だけ戻せなくなる
+
+設計判断が変わったときは、スキル本文だけ直して過去文書を直すな。
+過去文書は「その時何を決めたか」の記録であり、現行の正本は frontmatter の `status` か冒頭宣言で読み分ける。
 
 ## リポジトリ構成
 
