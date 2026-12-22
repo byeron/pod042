@@ -5,14 +5,14 @@ description: >-
   着手できないほど曖昧なとき、またはユーザーが「issue を磨いて」「issue を精緻化して」と
   依頼するときに使う。
   文章のみの修正には使わない。欠落したセクションや frontmatter キーの修理には
-  使わない。status 遷移、reopen、検証記録、Blocking Items の解決には使わない
+  使わない。status 遷移、reopen、検証記録、questions の閉鎖には使わない
   （exec-issue）。entry の分割には使わない（decomp-issue）。issue の作成には使わない
   （create-issue）。GitHub や外部トラッカーには使わない。
 ---
 
 # polish-issue
 
-**entry 自身の本文、ユーザー回答、またはこの run が実際に参照した出典によって根拠づけられた場所でだけ entry の意味を変える変更を行う。improvement table の行、`updated` と `title` の更新、およびその会話スレッドコメントを含む `owner` のバトン渡しを除いて、entry はバイト単位で不変のまま保たれる。**
+**entry 自身の本文、ユーザー回答、またはこの run が実際に参照した出典によって根拠づけられた場所でだけ entry の意味を変える変更を行う。improvement table の行、`updated` の更新、Edits 節 item 3 で加える question record、item 4 で置く request、および会話スレッドコメントを除いて、entry はバイト単位で不変のまま保たれる。**
 
 このスキルは指定された entry に対して 3 つの操作を提供する:
 
@@ -32,7 +32,7 @@ description: >-
 2. entry を読み、`template-type` キーから kind を取る。
 3. 磨くのは open な entry だけである。done や closed の entry は報告し、何も変えない。
 4. 1 つの依頼が複数の entry にまたがるときは、1 つずつ処理し、各々を個別に報告する。
-5. 計画を始める前に、このスキルの証拠系セクションの列挙（Guards 節 item 2: dev の Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research は Conclusion セクション。base はなし）を、その kind の現行テンプレ定義と照合する。
+5. 計画を始める前に、このスキルの証拠系セクションの列挙（Guards 節 item 2: dev の Verification Scope table と Evidence block。research は Conclusion セクション。base はなし）を、その kind の現行テンプレ定義と照合する。
    - 列挙された全セクションが現行テンプレに存在する必要がある
    - Goal の検証を記録する現行テンプレの全セクション（検証出力、文字起こし、結論）も列挙されている必要がある
    - Goal の検証を記録しないセクション（触れたファイルのリスト、参照した資料のリスト）はこの照合の対象外である
@@ -41,10 +41,9 @@ description: >-
 
 ## Review the entry as a domain expert
 
-1. entry の `owner` キーを読む。それが registry で定義されている persona を指定しているなら、その persona を通して entry をレビューする。`""`（未割当）も、`owner` が registry に定義されていない名を指定している値も、この節の item 2 による選定に委ねる。後者の場合は不整合も報告する。定義されていない名は呼び出せない。
-2. persona registry の中で専門領域が entry に適合する persona を選び、その persona を通して entry をレビューする。
-3. registry に適合する persona がいないときは、レビューのために 1 つ作成する。作成した persona はこの run 内の使い捨てであり、ユーザーがその名を挙げて承認した場合にのみ registry に加わる。
-4. レビューは Goal、Problem 項目、Acceptance Criteria への変更候補を提起する。候補は他のすべての変更と同じ根拠づけ要求の対象である。
+1. persona registry の中で専門領域が entry に適合する persona を選び、その persona を通して entry をレビューする。担当の保存は存在しないので、reviewer は run ごとにこの選定だけで決まる。
+2. registry に適合する persona がいないときは、レビューのために 1 つ作成する。作成した persona はこの run 内の使い捨てであり、ユーザーがその名を挙げて承認した場合にのみ registry に加わる。
+3. レビューは Goal、Problem 項目、Acceptance Criteria への変更候補を提起する。候補は他のすべての変更と同じ根拠づけ要求の対象である。
 
 ## Complexity criteria
 複雑さは Cynefin フレームワークに基づいて評価できる。
@@ -79,7 +78,7 @@ description: >-
    - Goal
    - Background（書き換え不可）
    - すべての Problem 項目
-   - すべての Acceptance Criteria 項目（checked 項目は記録である。計上されても書き換えられることはない）
+   - すべての Acceptance Criteria 項目（EV record で参照済みの AC 行は記録である。計上されても書き換えられることはない）
    persona の候補も同じ審査に加える。
    Background は根拠づけを供給するために審査される。ただしインライン定義（Rows 節 item 1）は Background の中の位置に挿入してよい。
 
@@ -103,14 +102,15 @@ description: >-
    - 混沌 (chaotic) な問題: その節で混沌として扱われる対象は緊急重大バグに限る。entry が動く最短の修正だけを尋ねる。段階付き選択肢の組ではない
    回答はその行の根拠づけとして記録する。
    尋ねた後も根拠づけが欠けている行は却下される。項目はそのまま残り、報告される。
+   答えられないまま run を終える決定は、Edits 節 item 3 で `adjudication` question として Questions 節に落ちる。段階付き選択肢を提示していた場合は、その選択肢と各段階の得・失を question の `options`（gains / losses）としてそのまま載せる。
 
 ### Accounting
-1. 元の Problem 項目と元の unchecked な Acceptance Criteria 項目はすべて、table に次の 3 形態のいずれかとしてちょうど 1 度計上される。
+1. 元の Problem 項目と裏付けの無い Acceptance Criteria 項目はすべて、table に次の 3 形態のいずれかとしてちょうど 1 度計上される。
    - carried: 保持か書き換え
    - split: 分割で生じた子項目を指定する 1 行
    - untouched: 提案文言も根拠づけもない bookkeeping 行
    元の項目は決して消えない。
-   checked な Acceptance Criteria 項目は行ではない。entry にそのまま触れずに残る（Guards 節 item 2）。
+   EV record で参照済みの Acceptance Criteria 行は行ではない。entry にそのまま触れずに残る（Guards 節 item 2）。
    Rows 節 item 4 で却下された候補も行ではない。項目はそのまま残り、却下された候補がカバーしていた元の項目は untouched として計上され、却下された候補は Check 節 item 3 で報告される。
    新しい項目は、その項目専用の行と専用の根拠づけを持ってだけ追加できる。
 
@@ -123,30 +123,30 @@ table の行から entry への操作の対応は次のとおり（規則の正�
 - split: 分割で生じた子項目の追加（Accounting 節 item 1）
 - untouched: なし
 - added 行（計上ではない追加）: 項目の追加（Accounting 節 item 1）
-- 行からこない変更: `updated`、`title`、Blocking Items、会話スレッドのコメントと `owner`（Edits 節 items 1〜4）
+- 行からこない変更: `updated`、Questions 節への question record 追記、request の設定、会話スレッドのコメント（Edits 節 items 1〜4）
 
 ### Edits
 1. table が指定する項目だけを、table の提案文言で書き換える。
    - 書き換え行とインライン定義行が同じテキストを指定するとき、書き換えを先に適用し、定義を書き換え後のテキストに対して置く。
    - `updated` の更新は、carried または added の行が実際に 1 つ以上適用されたときにだけ行う。bookkeeping 行と却下された候補は更新の引き金にならない。
-2. `title` は Goal が変わったときだけ変え、Goal の短縮形のままとする（issue-rules `frontmatter default values`）。
-3. Blocking Items セクションに加える。
-   - research entry において、審査が未確認の仮定や未検証の点を顕在化させたら: research テンプレの Blocking Items 列挙の要求に従い、それを未確認と明示して加える。
-   - Rows 節 item 4 の問いが答えられないまま run を終えたら: 未解決の決定を、固定の接頭辞 `user: `（issue-rules `Fixed wording`）を携えた行として加え、まだ決まっていない決定とそれが止めているものとして書く。答えられた決定がそのような行になることはない。
-   両方の追加に共通するのは記録専用規則である: table の行にしないこと、提起したものを 1 文で指定すること、報告に載せること、項目の解消はこのスキルの任務ではない。
-4. バトンを渡す: carried または added の行が実際に 1 つ以上適用されたときに行う。
-   - まず、この run のコメントを会話スレッドセクションに追記する（issue-rules `Conversation thread` に従う）。引き継ぐ価値のある確定した変更または顕在化した発見 1 件につき 1 コメント。全コメントの筆者はこの run のレビュー persona であり、追記したコメントの列は、この run が次の編集者にやってほしいことを指定する依頼コメントで締める。
-   - 次に、この entry の次の編集者を選ぶ。persona registry から、entry の今後の作業（残っている unchecked の Acceptance Criteria とユーザーが選んだ approach）に専門領域が適合する persona を選ぶ。次の編集者はレビュー persona と異なってよい。その persona の名を `owner` に書く。許される値は registry で定義された名だけなので、ユーザーが registry へ承認しなかったレビュー persona は `owner` の値には決してならない。
-   - 今後の作業に適合する定義済み persona がいないとき: `owner` を変えず、バトンを渡せなかったことを報告する。依頼コメントは依然として書き込まれ、entry を引き取る者宛てに残る。
+2. ファイル名、slug、番号は変えない。
+3. Questions 節に question record を加える。この run 前からある question record は編集も閉鎖もしない（閉鎖は exec-issue の領域）。加えてよいのは次の 2 種だけである。
+   - research entry において、審査が未確認の仮定や未検証の点を顕在化させたら: kind `verification`、state `open` の question record として加える
+   - Rows 節 item 4 の問いが答えられないまま run を終えたら: kind `adjudication`、state `open` の question record として加える。決まっていない決定と、それが止めているものを `ask` に書き、提示していた段階付き選択肢があれば `options`（gains / losses 付き）を添える。答えられた決定がそのような record になることはない
+   両方の追加に共通するのは記録専用規則である: table の行にしないこと、qid は entry 内で採番すること、提起したものを 1 文で指定すること、報告に載せること、question の解消はこのスキルの任務ではない。
+4. 手渡しの記録と request:
+   - まず、この run のコメントを会話スレッドセクションに追記する（issue-rules `Conversation thread` に従う）。引き継ぐ価値のある確定した変更または顕在化した発見 1 件につき 1 コメント。全コメントの筆者はこの run のレビュー persona であり、会話スレッドは純履歴で依頼文は書かない。request を置いた場合はその事実の履歴行 1 本だけを追記列に加える
+   - request を置くのは、適用後の読み取りで state `open` の question がゼロになり、かつ次作業が決まっているときに限る。次作業の内容を action と detail に、requester にこの run の行動者 persona、at に日付を書く（issue-rules `frontmatter default values` の request 形）
+   - question を残して終わる run、次作業が決まらない run は request を触らず、その理由を報告する
 
 ### Guards
 1. Background は決して書き換えない。Background の中に許されるのはインライン定義の挿入だけである。
 2. 決して触らない:
-   - `status`、`created`、`commit`、`parent`、`template-type`。ファイル名と番号
-   - kind の証拠系セクションとその固定文言（dev: Verification Scope table と Verification Commands、Before Fix、After Fix 各セクション。research: Conclusion セクション。base: なし）
+   - `status`、`created`、`commit`、`parent`、`blocked-by`、`template-type`。ファイル名と番号
+   - kind の証拠系セクションとその固定文言（dev: Verification Scope table と Evidence block。research: Conclusion セクション。base: なし）
    - Target Files セクションと Reference セクション。これらは entry が作業した対象と参照した資料の記録であり、意味を磨く run はどちらも変えない
-   - checked な Acceptance Criteria 項目とその下位項目。checked 項目は検証済み作業の記録である
-   - research entry の固定不確実項目（issue-rules `Fixed wording`）。この run の前にすでに欠落しているなら欠落のままにする（報告のみの所見であり、追加では決してない）
+   - EV record で参照済みの Acceptance Criteria 行。参照済み AC 行は検証済み作業の記録である
+   - この run 前から Questions 節にある question record と Evidence block の record
 3. run の途中で persona registry へ決して書き込まない。persona の追加はユーザー承認を要する別作業である。
 4. セクションを追加せず削除せず、連番を決して振り直しせず、決して改名しない。
 
@@ -155,15 +155,14 @@ table の行から entry への操作の対応は次のとおり（規則の正�
 1. 適用後、チェックする。この run 前の entry テキストと比較して、差分があるのは次のものだけである:
    - 適用された行が指定する項目
    - `updated` キー
-   - Edits 節 item 2 で変えた `title`
-   - Edits 節 item 3 で追記した Blocking Items 項目
-   - Edits 節 item 4 で書いた `owner` と Edits 節 item 4 で追記したコメント
+   - Edits 節 item 3 で追記した question record
+   - Edits 節 item 4 で設定した request と追記したコメント
    次は不変でなければならない:
    - 会話スレッドセクションの中でこの run 前から存在したすべての行（バイト単位）
    - 触れないすべてのキーとファイル名（バイト単位）
    - セクション見出しの集合（以前とぴったり同じ）
-   - すべての checked な Acceptance Criteria 項目（そして table が触れたすべての unchecked 項目は依然 unchecked）
-   - research entry の固定不確実項目が逐語で存在していること（issue-rules `Fixed wording`。この run の前にすでに欠落していたなら、その欠落は既存のもの）
+   - EV record で参照済みの Acceptance Criteria 行（そして table が触れたすべての裏付けの無い AC 行は依然裏付けを持たない）
+   - この run 前から存在した question record と Evidence record（バイト単位。追記は item 3 の new record だけ）
    - この run が書き換えたどの項目の中にも `{{` マーカーが残存していないこと
    どのチェックも失敗させない。失敗は Check 節 item 3 で報告され、ここで修理されることはない。
 2. 根拠づけの連鎖をチェックする。
@@ -177,7 +176,8 @@ table の行から entry への操作の対応は次のとおり（規則の正�
    - 却下された候補（table とは分けて）
    - `Complexity criteria` に基づく entry の問題の分類
    - 使用または作成した persona
-   - 適用された `owner` のバトン渡し（前の値、新しい値、選定根拠となった適合）、またはバトンを渡せなかったこと
-   - 追記された会話スレッドのコメント（依頼コメントを含む）
+   - 追記した question record（qid、kind、ask）、または追加がなかったこと
+   - request を置いた場合はその内容、置かなかった場合は理由（残った question または次作業未定）
+   - 追記された会話スレッドのコメント
    - 気づいたが変更しなかったすべての所見（綴り、テンプレ準拠、状態の異常、1 つの entry が抱える相互に独立な懸念、すなわち分割候補）
    所見の行き先は次のとおり: 文章のみの修正と構造的修理はまだ存在しないスキルの領域、状態と記録の変更は `exec-issue` の領域、entry の分割は `decomp-issue` の領域。

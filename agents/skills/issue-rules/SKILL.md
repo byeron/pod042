@@ -97,7 +97,7 @@ evidence の有効性は標識では保持しない。読み取り時に、evide
 2. 各 question はつぎの field を持つ:
    - `kind`（何によって question が閉じるか）: `verification`（実測の証拠が閉じる）/ `adjudication`（ユーザーの決定が閉じる）/ `acceptance`（未確定のまま維持する決定が閉じる）
    - `shape`（答えの形式）: `enumerated`（2 つ以上の選択肢が列挙できる）/ `open`（列挙できない）
-   - `state`: 初期値は `open`。閉じた状態への変遷は操作結果（answer、accept、evidence による observe）でのみ起き、`state` を手で書き換えない。閉じた question は record を消さず `state` を `closed` に変え、閉じた経路を `resolved_by` 行として添える（`verification` は EV 参照、`adjudication` は `answer (日付 persona)`、`acceptance` は `accept`）
+   - `state`: 初期値は `open`。閉じた状態への変遷は操作結果（answer、accept、evidence による observe）でのみ起き、`state` を手で書き換えない。閉じた question は record を消さず `state` を `closed` に変え、閉じた経路を `resolved_by` 行として添える（`verification` は EV 参照、`adjudication` は `answer (日付 persona)`、`acceptance` は `accept`、随行による移住は `moved (<移動先の entry アドレス>)`）
    - `qid`: entry 内で一意の番号。evidence と決定文が引くための本文内参照で、ファイル横断のアドレスではない。entry をまたいで同一 qid が存在してよい
 
    これらの field は保存する。分類標識を行に打って浮かべると、次の編集で漂う。question は qid で一意に名付けられた実体であり、更新はその実体にだけ向かうので、漂いは構造的に起きない。
@@ -115,6 +115,7 @@ evidence の有効性は標識では保持しない。読み取り時に、evide
 1. 親子の link は子 entry 自身の frontmatter key `parent` だけに保存される。親 entry は child link を一切持たない。子の集合は読み取り時の link 検索からだけ導出される。
 2. 親 entry は open / done / closed のどの status でも、open な子を持ち続けてよい。親 closed × 子 open の共存は不変条件に違反しない。
 3. open 子を残したまま親を done / closed にする操作は、open 子とその status を添えてユーザーへ報告したあとだけに通る。報告なしの操作は禁止。
+4. 1 つの AC は同じ時点でちょうど 1 つの entry が所有する。所有とはその AC 行が載る entry に存在することで、AC 行は 2 つの entry に同時に現れない。分割での AC の子はへの受け渡しは移動であってコピーではない（親から行を消し、子へ載せる）。3 出口の「AC を親に戻す」も同じ移動の逆向きである。
 
 ## Conversation thread
 
