@@ -27,7 +27,7 @@ request: {{ baton が無い間は null。あるときは action (次動作) / de
 - AC1: {{ 主張: 何が真になれば達成か }} / approach: {{ 選択済みのアプローチ }}
 
 ## Questions
-{{ AC の主張の中に残った未知変数を yaml block に記載する。変数が無い間は [] のまま置く。state の遷移は CLI の動詞 (ask / answer / accept / observe) でのみ起き、手で閉じた状態を書かない }}
+{{ AC の主張の中に残った未知変数を yaml block に記載する。変数が無い間は [] のまま置く。state の遷移は操作結果 (answer、accept、evidence による observe) でのみ起き、閉じた状態を手で書かない }}
 ```yaml
 # 記載例:
 # - qid: Q1

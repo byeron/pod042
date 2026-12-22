@@ -55,8 +55,8 @@ description: >-
 | created / updated | 計算値の `YYYY-MM-DD` | 作成日 / 最終編集日 |
 | commit | `""` | この issue の変更を載せる commit。choices はテンプレの placeholder に置く |
 | parent | `""` | この entry が別 entry の構成要素であるときの親 entry のパス。子側にだけ記録し、子の集合は常に link 検索から導出する。`""` は親なしを表す |
-| blocked-by | `[]` | この entry の着手の前に完了を待つ entry のパス (list)。意思の表明の保存であって、満たされているか否かは読み取り時に終端status から導出する。`[]` は依存なし |
-| request | `null` | 唯一の現在の依頼（baton）。あるときは action (次動作) / detail (依頼の詳細) / requester (baton を置いた persona) / at の map。書き換え自体が手渡しで、その事実の記録だけが会話スレッドに載る。実行者の指定はここに持たない |
+| blocked-by | `[]` | この entry の着手の前に完了を待つ entry のパス (list)。保存されるのは意思の表明であり、参照先が終端 status に達しているか否かは読み取り時に導出する。`[]` は依存なし |
+| request | `null` | 唯一の現在の依頼（baton）。あるときは action (次動作) / detail (依頼の詳細) / requester (baton を置いた persona) / at (baton を置いた時刻) の map。書き換え自体が手渡しで、その事実の記録だけが会話スレッドに載る。実行者の指定はここに持たない |
 
 3. 作成時に計算されるキーは created、updated、そしてファイル名の番号である。
 4. entry は割り当てのキーを持たない。実行者の割当は保存しない。dispatch の瞬間に決まり、行動した persona はコメントと evidence の筆者位置に記録される。persona は「誰がそれをやったか」の位置にだけ出現し、「誰がやるべきか」を問う位置は設計中に存在しない。
@@ -77,43 +77,43 @@ issue は 3 区分に分ける。区分名は固定のインターフェース�
 | closed | `settled` | この entry では以後作業を行わない。Goal が達成されたか否かは何も主張しない。到達は常にユーザー決定である。entry の却下、作業を子 entry 群へ移すこと |
 
 done への遷移は entry の kind の検証ゲートが満たされたとき機械的に起き、機械的チェックは担当エージェントの仕事として留める。done 遷移の直前に、担当エージェントは変更を commit し hash を entry の `commit` key に書き込み、その commit の変更であることを示す検証 evidence を entry に記録しなければならない。
-子 entry を持つ entry の done ゲートは、読み取り時に次のすべてが成立することである。
+子 entry を持つ entry の done ゲートは、読み取り時に次のすべてが成り立つとき満たされる。
 (a) link 検索で導出される全ての子が `done` である。`closed` の子は認められず、1 つでもあればゲートは成立しない。
 (b) 親がまだ所有している各 AC を支える evidence が、親の直近の reopen 以降に存在する。
 (c) 親の Questions 節に state が `open` の question がゼロである。
 このゲートは他の kind と同じ機械ゲートで、例外を持たない。
-closed 子がゲートを壊したときの出口は、子の reopen、AC を親に戻して親が証明する、Goal と AC の書き換え後に閉じ直しの 3 つで、いずれもユーザー決定である。
+closed の子がいてゲートが成立しないときの出口は 3 つある。子 reopen する、AC を親に戻して親が証明する、Goal と AC を書き換えてから閉じ直す。いずれもユーザー決定である。
 open 子を残したまま親を done / closed にする操作は、open 子とその status を添えてユーザーへ報告したあとだけに通る。
 
 closed への遷移はユーザーの明示的な指示でのみ到達でき、エージェントは遷移条件を報告するだけで自分では行えない。done から closed への直接遷移は禁止で、まず open へ reopen してから閉じ直す。
 
 done / closed からの復帰は reopen でだけでき、open に戻す。終端の出口は reopen のみ。
-evidence の有効性は標識では保持しない。読み取り時に、evidence の日付と直近の reopen の日付を比較して決まる（reopen 以前の evidence は done ゲートに算入されない）。
+evidence の有効性は標識では保持しない。読み取り時に、evidence の日付と直近の reopen の日付を比較して決まる（直近の reopen より前の evidence は done ゲートに算入されない）。
 
 ## Questions (blocking items)
 
-1. question は entry の AC の主張の中に残った未知変数である。entry を ready にしてよいのは state が open の question がゼロのときに限る（導出規則は Status 節）。置き場は entry 本文の Questions 節の yaml block で、行形はテンプレが定義する。
+1. question は entry の AC の主張の中に残った未知変数である。entry を ready にしてよいのは、state が `open` の question の数がゼロのときに限る（導出規則は Status 節）。置き場は entry 本文の Questions 節の yaml block で、行形はテンプレが定義する。
 2. 各 question はつぎの field を持つ:
-   - `kind`（閉じる主体）: `verification`（実測の証拠が閉じる）/ `adjudication`（ユーザーの決定が閉じる）/ `acceptance`（未確定のまま維持する決定が閉じる）
+   - `kind`（何によって question が閉じるか）: `verification`（実測の証拠が閉じる）/ `adjudication`（ユーザーの決定が閉じる）/ `acceptance`（未確定のまま維持する決定が閉じる）
    - `shape`（答えの形式）: `enumerated`（2 つ以上の選択肢が列挙できる）/ `open`（列挙できない）
-   - `state`: 初期値は `open`。閉じた状態への変遷は操作結果（answer / accept / evidence による observe）でのみ起き、手で初期値を書き換えない
-   - `qid`: entry 内で一意の番号。evidence や決定文から引くための本文内参照で、ファイル横断のアドレスではない。entry をまたいで同一 qid が存在してよい
+   - `state`: 初期値は `open`。閉じた状態への変遷は操作結果（answer、accept、evidence による observe）でのみ起き、`state` を手で書き換えない
+   - `qid`: entry 内で一意の番号。evidence と決定文が引くための本文内参照で、ファイル横断のアドレスではない。entry をまたいで同一 qid が存在してよい
 
-   これらの field は保存する。分類標識の保存を禁じた旧規則の理由は「行に打った標識は次の編集で漂う」ことだった。question は qid で一意に名付けられた実体であり、更新はその実体にだけ向かうので、漂いは構造的に起きない。
+   これらの field は保存する。分類標識を行に打って浮かべると、次の編集で漂う。question は qid で一意に名付けられた実体であり、更新はその実体にだけ向かうので、漂いは構造的に起きない。
 
-3. `adjudication` は、entry の記録と検証結果から導出できないときだけ成立する。導出できる問いは question にせず、結論を対応するセクションへ決定文として記録する（「記録から導出できる問いを question にしない」は kind によらず成立する）。`verification` は entry が機械的検証を持つ kind（dev）で最も自然に出現するが、この条項の成立条件は kind と無関係である。
+3. 記録と検証結果から導出できる問いは question にせず、結論を対応するセクションへ決定文として記録する。この規則は kind によらず成立する。`adjudication` は、entry の記録と検証結果から導出できないときだけ成立する。`verification` は機械的検証を持つ kind（dev）の entry で最も自然に出現するが、この条項の成立条件は kind と無関係である。
 4. `enumerated` の question は `options` に選択肢とその `gains` / `losses` を添える。選択肢と、各選択肢が得させるものと失わせるものまでが提示の材料で、重み付けはユーザーの判断に属する。トレードオフの数式化は試みず、プロンプトやスキルへ持ち込まない。
 5. 着手の権限: 既存 entry に対する作業操作（polish、decomp、update、既存 entry を対象とする create の dispatch）は、つぎのどちらかが成立するときだけ行ってよい。
    (a) ユーザーが entry と作業を明示的に指示している。
    (b) 読み取り時に entry が ready であり、その作業が entry の `request` と一致している。
-   どちらもない操作は、ready でない理由（open question の有無）と request の不在または不一致を添えて報告してからでないと着手できない。open であることは ready を意味しない。
-6. 着手待ち: 保持に専用の標識は不要で、一致する `request` が無いentry は読み取り時に自動的に着手権限の外である。宙吊りの理由が読み手にとって未知だと困るときは、理由を会話スレッドに履歴行として残すか、待つ内容そのものを `adjudication` の question として Questions 節に載せる。解放は新しい request を置くかユーザーの指示で起きる。
+   どちらもない操作は、ready でない理由（open question の存在）と `request` の不在または不一致を添えて報告してからでないと着手できない。open であることは ready を意味しない。
+6. 着手待ち: 保持に専用の標識は不要で、一致する `request` のない entry は読み取り時に自動的に着手権限の外にある。何が待たれているのかを読み手が知らないと困るときは、理由を会話スレッドに履歴行として残すか、待つ内容そのものを `adjudication` の question として Questions 節に載せる。着手待ちの解放は、新しい request を置くかユーザーの指示で起きる。
 
 ## Parent link
 
 1. 親子の link は子 entry 自身の frontmatter key `parent` だけに保存される。親 entry は child link を一切持たない。子の集合は読み取り時の link 検索からだけ導出される。
 2. 親 entry は open / done / closed のどの status でも、open な子を持ち続けてよい。親 closed × 子 open の共存は不変条件に違反しない。
-3. open 子を残したまま親を done / closed にする操作は、open 子とその status を添えてユーザーへ報告したあとだけに通る。報告なしの操作は禁止。この節の報告義務は Status 節の done / close 条項がどちらの形に決まっても有効なまま残る。
+3. open 子を残したまま親を done / closed にする操作は、open 子とその status を添えてユーザーへ報告したあとだけに通る。報告なしの操作は禁止。
 
 ## Conversation thread
 
