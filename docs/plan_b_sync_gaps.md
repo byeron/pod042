@@ -28,3 +28,19 @@ Invariants L146 は「frontmatter キー・固定文言・セクション見出�
 - 「保存標識の禁止」条項は「行内標識の禁止」から「派生値の保存禁止」へ意味が狭まる（question state は保存してよい — 実体の lifecycle だから）
 
 という順で rules 本体を書き換える。consumer スキル（create / update / polish / decomp）と entry_triage.sh は rules 同期後に追随させる。
+
+## 旧 ver. との対応（運用メモ）
+
+rules 確定版には置かず、旧形の entry を読む・移行する運用の参照としてここに置く。
+
+| 旧 ver. の標識 | 新 ver. での受け皿 | 旧形 entry を読むときの規則 |
+|---|---|---|
+| `- [ ] AC1: ...` checkbox | AC 行 + check event（読み取り時は Evidence と reopen 時刻の比較で導出） | `[x]` は参考表示。done ゲートには evidence 時刻で判定し、check 自体は旧 thread から拾う |
+| `stale: pre-reopen record...` 標識 | 標識廃止。Evidence 日付 × 直近 reopen 日付の比較 | 標識付き行はそのまま Evidence として読み、比較で有効性を決める |
+| `Next: ` 依頼コメント（thread 末尾） | frontmatter `request`（単一スロット・書き換え式） | 移行時は thread 末尾の `Next: ` 行から request を復元する |
+| `user: ` 接頭辞（Blocking Items 行） | question 実体の `kind: adjudication` ∧ `state: open` | 旧 Blocking Items 行は question に翻訳して yaml へ。種別が読めない行は `kind: verification` 相当の open として置き、裁定は question にしない規則で拾う |
+| `owner:` frontmatter | 廃止（実行者は dispatch の瞬間に決まり、thread と Evidence の筆者に残る） | 旧 owner は作業履歴の一部として thread の筆者位置へ写す |
+| `title:` frontmatter | 廃止（表示名は Goal から導出、アドレスは filename slug） | slug が無い旧ファイル名は移行時に slug を決める |
+| Blocking Items 節（行 list） | Questions 節（yaml block） | 節名置換。旧行のテキストは question の `ask` へ |
+| research 固定 AC 項目 | 全 question が閉じるか acceptance 済みの導出 | 固定 AC 行は無視して導出で置き換える |
+| 「子を持つ entry の done はユーザー決定」 | 親 done = 全子終端 ∧ 親 AC へ reopen 後 evidence の機械ゲート | 旧運用で手動 done された親は、evidence が揃っていれば新ゲートでも通る |
