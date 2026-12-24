@@ -129,8 +129,6 @@ docs/
 ├── add_new_template.md        テンプレ追加時の entry 側同期検査手順
 ├── agent_ready_plugin_notes.md 夜間プラグインの読み取り契約とドロワー定義
 ├── check_skill_freshness.md   導入済みスキルが最新かの判定（読み取り専用監査: 内容一致・残存なし・リネーム反映）
-├── nightly_plugin_playbook.md  夜間プラグイン開発手順書（別セッション用）
-├── nightly_routing_design.md   夜間ルーティング設計（承認モデル、lease、空振り）
 ├── issue_skills.md            issue スキル群の案内（役割表、ライフサイクル、設定、共通検査）
 ├── plan_b_example.md          案 B の entry 実例
 ├── sync_entries.md            既存 entry を現行テンプレへ強制変換する手順
