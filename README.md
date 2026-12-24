@@ -92,27 +92,18 @@ git clone https://github.com/byeron/pod042.git
 ## スキル更新手順（プロジェクト側のスキルをこのリポジトリ最新版へ合わせる）
 
 Setup でスキルを導入したプロジェクトで、展開済みのスキル群をこのリポジトリの最新へ更新する手順。
-プロジェクトのルートで、エージェントに次の Prompt を貼るだけで実行できる。手順はすべて Prompt 内にあり、README を読む必要はない。
+手順の本体は `docs/update_skills.md` にある。プロジェクトのルートで、エージェントに次の Prompt を貼るだけで実行できる。エージェントは `update_skills.md` を読むためにリポジトリを clone するので、doc を現地に置く準備は要らない。
 
 ```Prompt
-このプロジェクトに展開済みの issue 管理スキル群を、https://github.com/byeron/pod042 の最新 main へ更新する。次の手順を上から順に実行し、手順 3 以外ではユーザーに尋ねない。
-
-1. このリポジトリを一時ディレクトリへ clone し、適用対象の main の sha を記録する。以降の参照はすべてこの clone に対して行う。
-2. 展開済みスキル（DSH では `.agents/skills/`、他の環境では Setup が置いた場所）と、clone の `agents/skills/` をスキル単位で比較する。`issue-rules/` は `templates/` も含めて 1 スキルとして扱う。差分のないスキルを列挙し、変更・追加・削除・リネームされたスキルだけを後続の手順で扱う。リネームの検知は、プロジェクトに前回の「適用済みスキル版: <sha>」の記録があるなら `git log --name-status <旧 sha>..<新 sha> -- agents/skills` の R エントリから行う。記録がない場合は削除名と追加名のペアを内容の類似と、上流の他のスキルが新名を参照している事実から推定し、推定であることを報告に明記する。
-3. 変更された各スキルについて、差分が上流由来か、プロジェクト内の局所的な編集かを判定する。局所編集があるスキルは自動で融合しない。差分をユーザーに提示し、項目単位で「上流を採用 / ローカルを残す / 手動で融合」を選ばせる。判断材料として、そのスキルが読む rules・templates の側にも同じ変更が入っているかを添える。
-4. スキルのリネームがある場合、旧名ディレクトリを削除し、新名を追加し、プロジェクト内の旧名参照（AGENTS.md、docs、よく使う Prompt）を grep で探して追従させる。
-5. 差分にテンプレや固定文言の変更を含む場合、clone 内の `docs/sync_entries.md` の手順に従い、プロジェクトの `issues/` を現行形へ強制変換する。テンプレ追加があれば `docs/add_new_template.md` の検査をプロジェクト側で実行する。entry の変換はスキル更新と同じ作業単位で完了させ、形と手順がズレた状態を翌日に残さない。
-6. プロジェクトが `scripts/entry_triage.sh` を使っているなら clone の現行版へ更新する。triage を自作している場合は、差分に含まれる固定文言の変化を grep し、自作側を追従させる。
-7. 検証する。プロジェクトの全 entry に対して `scripts/entry_triage.sh`（または同等品）がエラーなく走ること。差分で消えた旧語（frontmatter キー、セクション名、固定文言）がプロジェクト内に残存していないことを grep で確認すること。
-8. プロジェクトの記録（AGENTS.md の Lessons 節など、慣習のある場所）に「適用済みスキル版: <sha>」を 1 行追記する。最後に、適用したスキル一覧、保留したローカル編集、変換した entry 数、適用済み sha をまとめて報告する。
+このプロジェクトに https://github.com/byeron/pod042 から導入済みのスキル群を、最新 main へ更新する。このリポジトリを一時ディレクトリへ clone し、その clone 内の `docs/update_skills.md` を上から順に実行する。同ファイルの手順 3 以外ではユーザーに尋ねない。
 ```
 
-補足（手順ではなく、Prompt の設計が守っている点だけ）。
+補足（設計の要点のみ。細目は `docs/update_skills.md` の補足節にある）。
 
-- 記録する sha は夜間プラグイン等の契約版番号を兼ねる。「適用済みスキル版: <sha>」があるプロジェクトでは、スキルの形と読み取りコードのズレがいつでも検査できる状態になる。またその sha があるからこそ、次回更新のリネーム検知が git 履歴の R エントリから機械的にできる（sha なしでは名前集合の推定に落ちる）
-- リネームの実例（`update-issue → exec-issue`、`decomp-issue → split-issue`）のように、スキル名はプロンプトや AGENTS.md に増殖する。Prompt 手順 4 の grep はそれを拾うためのものである
-- 局所編集の項目単位確認は、まとめて適用すると後から 1 件だけ戻せなくなる事故の再発防止である
-- より厳密に検証したい場合は、clone 内の `docs/test_issue_creation.md` の dry-run をプロジェクトの sandbox で実行する（Prompt には含まれない任意手順）
+- この手順が最後に書く記録「適用済みスキル版: <sha>」は夜間プラグイン等の契約版番号を兼ね、次回更新のリネーム検知の機械的な起点になる
+- 手順 3 が唯一ユーザーに尋ねる箇所（ローカル編集の項目単位採否）。ここ以外は無介入で通る
+
+すでに最新かどうかだけを確かめたいときは、`docs/check_skill_freshness.md`（読み取り専用の監査）を走らせる。本書の Prompt はその判定で「最新でない」と出た後の手順である。
 
 なお、このリポジトリ側のスキル定義自体を変える開発の手順は本書の対象外である。
 
@@ -137,14 +128,14 @@ agents/skills/         管理の置き場（目に見える名前）。デプロ
 docs/
 ├── add_new_template.md        テンプレ追加時の entry 側同期検査手順
 ├── agent_ready_plugin_notes.md 夜間プラグインの読み取り契約とドロワー定義
+├── check_skill_freshness.md   導入済みスキルが最新かの判定（読み取り専用監査: 内容一致・残存なし・リネーム反映）
 ├── nightly_plugin_playbook.md  夜間プラグイン開発手順書（別セッション用）
 ├── nightly_routing_design.md   夜間ルーティング設計（承認モデル、lease、空振り）
 ├── issue_skills.md            issue スキル群の案内（役割表、ライフサイクル、設定、共通検査）
 ├── plan_b_example.md          案 B の entry 実例
-├── plan_b_sync_gaps.md        案 A → 案 B のギャップと移行記録
-├── redesign_proposals.md      再設計案の検討記録
 ├── sync_entries.md            既存 entry を現行テンプレへ強制変換する手順
-└── test_issue_creation.md     dry-run の公式手順（sandbox/ を使って実測する）
+├── test_issue_creation.md     dry-run の公式手順（sandbox/ を使って実測する）
+└── update_skills.md           スキル更新手順の本体（README の Prompt はこれを読ませて実行させる）
 scripts/
 └── entry_triage.sh
 sandbox/                       gitignore。dry-run の作業場、検証後に捨ててよい
