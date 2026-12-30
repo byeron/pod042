@@ -32,6 +32,10 @@
 
 手動で進めるときは、プロジェクトのルートに移動して、以下を実行する。
 
+### git init の実行
+
+プロジェクトルートが git で管理されていない場合、`git init` する。
+
 ### AGENTS.md のコピー
 
 ```bash
@@ -43,6 +47,14 @@ curl -fsSL "https://raw.githubusercontent.com/byeron/pod042/main/AGENTS.md.examp
 ```bash
 npx skills add https://github.com/byeron/pod042/agents/skills --list
 npx skills add https://github.com/byeron/pod042/agents/skills --skill "*" -a universal
+```
+
+
+### issue 管理ディレクトリの作成
+プロジェクトのルートに issue 管理用のディレクトリを作成する
+
+```
+mkdir $PROJECT_ROOT/issues
 ```
 
 ### 外部スキルの導入
