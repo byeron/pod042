@@ -49,6 +49,7 @@ npx skills add https://github.com/byeron/pod042/agents/skills --list
 npx skills add https://github.com/byeron/pod042/agents/skills --skill "*" -a universal
 ```
 
+機械 triage のスクリプト（`entry_triage.sh`）は `issue-rules` の配下に同行しており、この導入でコピー先に `skills/issue-rules/scripts/entry_triage.sh` として置かれる。別途コピーする必要はない。
 
 ### issue 管理ディレクトリの作成
 プロジェクトのルートに issue 管理用のディレクトリを作成する
@@ -91,7 +92,7 @@ git clone https://github.com/byeron/pod042.git
 各スキルは、以下のドキュメントを直接参照してはいけない。
 ユーザーが手順を指定した場合のみ、参照を許可される。
 - `docs/`: 運用方法や検証手順などを格納する
-- `scripts/`: 決定論的に検証可能な作業（定型なテスト）のためのスクリプトを格納する
+- `scripts/`: 決定論的に検証可能な作業（定型なテスト）のためのスクリプトを格納する。スキル運用に必要で配布もしたいスクリプトは根の `scripts/` ではなくそのスキルの `scripts/` 配下に置く（展開先に自動同行するため）
 - `sandbox/`: 動作検証用の使い捨てのサンドボックス
 
 スキルの運用手順 / スキルの検証・デバッグ手順の内、よく再利用されるものは `docs/` に格納する。
@@ -99,7 +100,8 @@ git clone https://github.com/byeron/pod042.git
 特にスキル間の連携の文脈を補完するためにドキュメントとして残す。
 例えば、`「既存の issue を現行の issue のテンプレートのフォーマットに強制的に変換する」`のような手順は、`docs/`に置く。
 
-スキルの運用について、決定論的に検証可能な作業はスクリプト化し `scripts/` に格納する。
+スキルの運用について、決定論的に検証可能な作業はスクリプト化する。
+スキルが運用時に必ず必要になるスクリプトは、そのスキルの `scripts/` 配下に置く（セットアップで展開先へ自動同行するため）。リポジトリの運用手順（docs など）からのみを参照されるスクリプトは根の `scripts/` に置いてよい。
 
 ## スキル更新手順（プロジェクト側のスキルをこのリポジトリ最新版へ合わせる）
 
@@ -135,7 +137,9 @@ agents/skills/         管理の置き場（目に見える名前）。デプロ
 ├── imakita-3gyo/              会話の流れを3行で要約（トリガー: 今北産業）
 └── issue-rules/
     ├── SKILL.md
-    └── templates/
+    ├── templates/
+    └── scripts/
+        └── entry_triage.sh   固定文言の機械 triage（issue-rules と一緒に配布される）
 .agents/skills/        DSH の読み込み位置（隠し名、gitignore）。外部依存の文章スキルを現地に置く
 docs/
 ├── add_new_template.md        テンプレ追加時の entry 側同期検査手順
@@ -146,8 +150,6 @@ docs/
 ├── sync_entries.md            既存 entry を現行テンプレへ強制変換する手順
 ├── test_issue_creation.md     dry-run の公式手順（sandbox/ を使って実測する）
 └── update_skills.md           スキル更新手順の本体（README の Prompt はこれを読ませて実行させる）
-scripts/
-└── entry_triage.sh
 sandbox/                       gitignore。dry-run の作業場、検証後に捨ててよい
 ```
 

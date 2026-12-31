@@ -139,6 +139,16 @@ evidence の有効性は標識では保持しない。読み取り時に、evide
 
 撤去した固定文言（案 A 形との差分）: `stale: pre-reopen record...` は evidence 日付と reopen 日付の読み取り時比較に置換、`Next: ` は frontmatter request に置換、`user: ` は question の kind 表現に置換、research の固定 AC 項目は「全 question が閉じるか acceptance 済み」の導出に置換。
 
+## Scripts
+
+このスキル自身の `scripts/` フォルダには、このファイルの定義の機械的導出物だけを置く（パスは `templates/` と同じく、このファイルが読み込まれたスキルディレクトリを基準に解決する）。
+
+1. `scripts/entry_triage.sh` は Status 節・Questions 節・Fixed wording 節の導出ビュー（ドロワー: `user-blocked` / `verify-pending` / `ready` / `awaiting-request` / `unpolished` / `asks`）の唯一の機械的実装である。既定の issues フォルダはプロジェクトルートの `issues/` で、第 2 引数で変えられる。
+2. ドロワーを導出する consumer・プラグイン・運用手順は `scripts/` 内のスクリプトを実行して導出し、独自パーサを作ってはならない。スクリプトは読み取り専用で、entry を編集しない。
+3. Status・Questions・Fixed wording の定義が変わるときは、同じ変更単位でこのスクリプトを追従させなければならない。実行時にエラーや結果のズレが出たら定義とスクリプトのメンテナンス欠陥としてユーザーへ報告する。
+
+この節はスクリプトの存在と契約を定めるだけで、issue-rules 自身のいかなる操作も実行しない（Reference contract 条項 4）。
+
 ## Invariants
 
 本文の言語は選択したテンプレに合わせる。本文はテンプレの言語で書き、フォルダ内の既存ファイルの言語に左右されない。
@@ -148,3 +158,4 @@ evidence の有効性は標識では保持しない。読み取り時に、evide
 frontmatter キー、固定文言、およびテンプレのセクション見出しはリファレンスとしてのインターフェースである。consumer の手順はこれらを直接名乗ってよい。名指しの権威は常に読み込まれた現在のテンプレであり、記憶した見出しに依ってはならない。
 
 consumer スキルは他のスキルをスキル名と成果物でのみ参照し、他のスキルの手順の節や item を住所にしない。
+ consumer は機械的導出をスキル名と成果物（`issue-rules` の `scripts/` など）で名乗ってよい。それは住所禁止が禁じている節・item への参照ではない。

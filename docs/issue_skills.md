@@ -1,7 +1,7 @@
 # issue スキル群
 
 リポジトリ内の `issues/` フォルダに Markdown ファイルとして issue を管理するためのスキル 8 個。git も外部トラッカーも要求しない。
-定義の正本は `agents/skills/issue-rules/SKILL.md` と `templates/` にあり、他のスキルは手順だけを持つ。
+定義の正本は `agents/skills/issue-rules/SKILL.md` と `templates/`、その機械的導出（`scripts/entry_triage.sh`）にあり、他のスキルは手順だけを持つ。
 GitHub issue と Issue Tracker API など外部トラッカーを対象とする作業は本スコープ外。
 
 ## スキルの使い方
@@ -37,7 +37,8 @@ status の意味と遷移規則の正本は `agents/skills/issue-rules/SKILL.md`
 - 終止。closed は以後作業を行わないという事務の決定で、Goal の成否を主張せず、到達には常にユーザー決定を要する。
 - reopen。開き直しで標識は打たない。reopen より前の evidence は読み取り時の日付比較で done ゲートから自動的に外れる。子は自動で reopen されず、出口 3 路（子 reopen / AC を親に戻す / Goal・AC 書き換え後の閉じ直し）はユーザー決定である。
 
-`scripts/entry_triage.sh` は 6 つの引き出しを持つ。open question がゼロの ready entry、ready なのに request が無い entry、kind が verification 以外の open question を持つ entry、verification の open question だけの entry、placeholder 残置の entry、open entry の request block である。
+`agents/skills/issue-rules/scripts/entry_triage.sh` は 6 つの引き出しを持つ。open question がゼロの ready entry、ready なのに request が無い entry、kind が verification 以外の open question を持つ entry、verification の open question だけの entry、placeholder 残置の entry、open entry の request block である。
+スクリプトは `issue-rules` と一緒に配布される（導入済みプロジェクトでは展開済みスキルディレクトリの `issue-rules/scripts/entry_triage.sh`。例: DSH では `.agents/skills/issue-rules/scripts/entry_triage.sh`）。
 subcommand はそれぞれ `ready`、`awaiting-request`、`user-blocked`、`verify-pending`、`unpolished`、`asks`。
 
 ## 設定

@@ -4,7 +4,8 @@ issue 管理スキル群（Pod042）で確定した設計のうち、「DSH の�
 
 ## 1. 抽出の入力は issue ファイルの固定文言であり、ログではない
 
-agent-ready の真実は entry の保存値からだけ導出できる。DSH ログは「何が起きたか」の記録で、「何を今してよいか」の真実ではない。抽出は必ず `scripts/entry_triage.sh` のドロワー（または同じ固定文言契約を読むこと）を通す。独自パーサを作らない。
+agent-ready の真実は entry の保存値からだけ導出できる。DSH ログは「何が起きたか」の記録で、「何を今してよいか」の真実ではない。抽出は必ず `entry_triage.sh` のドロワー（または同じ固定文言契約を読むこと）を通す。独自パーサを作らない。
+スクリプトの所在は展開済みスキル配下の `issue-rules/scripts/entry_triage.sh`（Setup で `issue-rules` と一緒に配布される。プロジェクトルートからの例: `.agents/skills/issue-rules/scripts/entry_triage.sh`）。
 
 | ドロワー | 導出（open 前提） | 意味 |
 |---|---|---|

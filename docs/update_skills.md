@@ -50,7 +50,16 @@ AGENTS.md、docs、よく使う Prompt、展開済みスキル間相互参照の
 
 ### 手順 6: 現地の検証スクリプトを追従させる
 
-プロジェクトが `scripts/entry_triage.sh` を使っているなら clone の現行版へ更新する。triage を自作している場合は、差分に含まれる固定文言の変化を grep し、自作側を追従させる。
+`entry_triage.sh` は `issue-rules/scripts/` に同行し、スキル本体と同じ単位で更新される（手順 3〜5 の比較がすでに覆盖する）。本手順が残務として扱うのは、旧Setup がリポジトリ直下へ置いていた古い `scripts/entry_triage.sh` の移設と、自作 triage の追随である。
+
+```bash
+ls "$D/issue-rules/scripts/entry_triage.sh" "$U/agents/skills/issue-rules/scripts/entry_triage.sh" 2>/dev/null
+```
+
+- 展開済み側にあれば、それでよい（手順 5 の diff で現行版へ更新済み）。
+- プロジェクト直下の `scripts/entry_triage.sh` が残っているなら移設する。`$U` で `git log --follow --name-only -- agents/skills/issue-rules/scripts/entry_triage.sh` を辿ると、移設前の旧版は `scripts/entry_triage.sh` のパスにいる。現地の旧コピーと上流の旧版（そのパスの HEAD 直前内容）の差分が取れる。一致するなら現行版はスキル配下に展開済みなので、プロジェクト直下の旧 `scripts/entry_triage.sh` を削除するだけで移設完了である。ローカル編集が入っていたなら項目単位で採否をユーザーに尋ね、採用分をスキル配下現行版へ融合してから旧コピーを消す。
+- AGENTS.md、docs、よく使う Prompt、夜間プラグイン等のローカル運用コードが旧パス `scripts/entry_triage.sh` を参照していたなら、新パスへ書き換えて追従させる（リネーム反映と同じ 4 条件の思想）。
+- triage を自作している場合は、差分に含まれる固定文言の変化を grep し、自作側を追従させる。
 
 ```bash
 git -C "$U" diff -U0 "$OLD".."$SHA" -- agents/skills/ | grep '^-'
@@ -60,7 +69,7 @@ git -C "$U" diff -U0 "$OLD".."$SHA" -- agents/skills/ | grep '^-'
 
 ### 手順 7: 検証する
 
-- プロジェクトの全 entry に対して `scripts/entry_triage.sh`（または同等品）がエラーなく走ること。
+- プロジェクトの全 entry に対して `issue-rules/scripts/entry_triage.sh`（展開済みスキル配下。または同等品）がエラーなく走ること。
 - 差分で消えた旧語（frontmatter キー、セクション名、固定文言）がプロジェクト内に残存していないことを grep で確認すること（手順 6 で抽出した削除行の語が候補）。
 
 ### 手順 8: 記録して報告する
